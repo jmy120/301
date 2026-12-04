@@ -1,0 +1,27 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const {chromium}=require('C:/Users/MECHREVO/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const root=path.resolve(__dirname,'../src/main/resources/static'),out=path.resolve(__dirname,'../../_work/activity-view-20261113');fs.mkdirSync(out,{recursive:true});
+const model=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../../_work/compartment-fix-20261112/distiller.parsed.json.enriched.json'),'utf8'));
+const diagram=model.diagrams.find(d=>d.id==='_12_1_32d0110_1177731125812_289210_3517');
+let app=fs.readFileSync(path.join(root,'js/app.js'),'utf8'),boundary=app.lastIndexOf('if (document.readyState === "loading")');
+app=app.slice(0,boundary)+`window.activityTest={snapshot:()=>JSON.stringify(currentModel),all:()=>currentModel.diagrams.map(d=>({id:d.id,svg:buildDiagramSvg(d)}))};\n`+app.slice(boundary);
+(async()=>{const browser=await chromium.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless:true});try{
+const page=await browser.newPage({viewport:{width:1580,height:1000}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.addInitScript(({model,diagram})=>{localStorage.setItem('sysml.currentModel',JSON.stringify(model));localStorage.setItem('sysml.openDocs',JSON.stringify({tabs:[{id:diagram.id,name:diagram.name}],active:diagram.id}));},{model,diagram});
+await page.route('http://activity.test/**',route=>{const n=new URL(route.request().url()).pathname;if(n.startsWith('/api/'))return route.fulfill({json:{data:[]}});const f=path.join(root,n==='/'?'index.html':n);if(!fs.existsSync(f))return route.fulfill({status:404,body:''});let body=n==='/js/app.js'?app:fs.readFileSync(f,'utf8');if(n==='/')body=body.replace('<script src="js/workspace.js"></script>','');return route.fulfill({contentType:n.endsWith('.js')?'text/javascript':n.endsWith('.css')?'text/css':'text/html',body});});
+await page.goto('http://activity.test/');await page.waitForSelector('#viewer-svg');
+const original=await page.evaluate(()=>activityTest.snapshot());
+assert.equal(await page.locator('.source-swimlane-boundary').count(),4);
+assert.equal(await page.locator('[data-vid="_12_1_32d0110_1177731125906_932362_3652"] rect').getAttribute('stroke-dasharray'),'8 5');
+for(const name of ['a3 : Condense Steam','a1 : Heat Water','a2 : Boil Water','a4 : Drain Residue','a5 : Divert Feed'])assert.ok((await page.locator('#viewer-svg').textContent()).includes(name),name);
+for(const text of ['cold dirty : H2O','external : Heat','pure : H2O','discharge : Residue','bypass : H2O'])assert.ok((await page.locator('#viewer-svg').textContent()).includes(text),text);
+assert.equal(await page.locator('.source-pin-label').count(),15);
+assert.ok((await page.locator('.source-pin-label').allTextContents()).every(t=>t.includes('{stream}')));
+const label=page.locator('.source-pin-label[data-label-for="_14_0_32d0110_1198264265000_629923_13977"] text').first();assert.equal(await label.getAttribute('x'),'403.5');assert.equal(await label.getAttribute('y'),'120');
+assert.equal(await page.evaluate(()=>activityTest.snapshot()),original);
+await page.locator('#viewer-svg').screenshot({path:path.join(out,'activity-fixed.png')});
+const report=await page.evaluate(()=>activityTest.all().map(({id,svg})=>({id,invalid:!!new DOMParser().parseFromString(svg,'image/svg+xml').querySelector('parsererror')})));
+assert.ok(report.every(r=>!r.invalid));assert.deepEqual(errors,[]);
+fs.writeFileSync(path.join(out,'browser-verification.json'),JSON.stringify({diagrams:report.length,swimlanes:4,sourcePinLabels:15,errors},null,2));
+console.log('PASS source swimlane cells, dashed region, five behavior names, five parameter names/types, 15 source stream labels, exact label coordinates, immutable model, all '+report.length+' diagram SVGs valid');
+}finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

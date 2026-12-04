@@ -14,6 +14,7 @@ public class ModelRelation {
     private String metaClass;
     private String kind;
     private String name;
+    private String qualifiedName;
     private String ownerId;
     private List<String> childrenIds = new ArrayList<>();
     private List<String> stereotypes = new ArrayList<>();
@@ -21,6 +22,8 @@ public class ModelRelation {
     private String sourceXPath;
     private String sourceId;
     private String targetId;
+    private List<String> sourceIds = new ArrayList<>();
+    private List<String> targetIds = new ArrayList<>();
     private List<String> endIds = new ArrayList<>();
     private String direction;
 
@@ -57,6 +60,14 @@ public class ModelRelation {
 
     public void setName(String name) {
         this.name = name;
+    }
+
+    public String getQualifiedName() {
+        return qualifiedName;
+    }
+
+    public void setQualifiedName(String qualifiedName) {
+        this.qualifiedName = qualifiedName;
     }
 
     public String getOwnerId() {
@@ -113,6 +124,22 @@ public class ModelRelation {
 
     public void setTargetId(String targetId) {
         this.targetId = targetId;
+    }
+
+    public List<String> getSourceIds() {
+        return sourceIds;
+    }
+
+    public void setSourceIds(List<String> sourceIds) {
+        this.sourceIds = sourceIds != null ? sourceIds : new ArrayList<>();
+    }
+
+    public List<String> getTargetIds() {
+        return targetIds;
+    }
+
+    public void setTargetIds(List<String> targetIds) {
+        this.targetIds = targetIds != null ? targetIds : new ArrayList<>();
     }
 
     public List<String> getEndIds() {

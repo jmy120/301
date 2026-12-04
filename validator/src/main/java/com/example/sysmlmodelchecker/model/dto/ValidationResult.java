@@ -15,8 +15,10 @@ public class ValidationResult {
     private ModelStatistics statistics;
     /** 规则脚本实际执行次数（每条规则 × 每个命中对象） */
     private int rulesExecuted;
-    /** 命中的规则数量 */
+    /** 有可检对象、实际参与执行的规则数量 */
     private int rulesMatched;
+    /** 规则库中已启用的规则总数；与 rulesMatched 的差值＝本次没有可检对象、未执行的规则 */
+    private int rulesEnabled;
     /** 校验耗时（毫秒） */
     private long durationMs;
     /** 按严重程度统计的问题数量，如 ERROR: 3, WARNING: 5 */
@@ -63,6 +65,14 @@ public class ValidationResult {
 
     public void setRulesMatched(int rulesMatched) {
         this.rulesMatched = rulesMatched;
+    }
+
+    public int getRulesEnabled() {
+        return rulesEnabled;
+    }
+
+    public void setRulesEnabled(int rulesEnabled) {
+        this.rulesEnabled = rulesEnabled;
     }
 
     public long getDurationMs() {

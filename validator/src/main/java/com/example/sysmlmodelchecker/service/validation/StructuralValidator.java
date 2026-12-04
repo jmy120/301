@@ -8,6 +8,7 @@ import com.example.sysmlmodelchecker.model.dto.ModelStatistics;
 import com.example.sysmlmodelchecker.model.dto.ModelView;
 import com.example.sysmlmodelchecker.model.dto.ParsedModel;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -104,22 +105,45 @@ public class StructuralValidator {
         for (String rid : relationById.keySet()) {
             elementAndRelationIds.put(rid, "relation");
         }
+        Map<String, String> allObjectIds = new HashMap<>(elementAndRelationIds);
+        for (String did : diagramById.keySet()) {
+            allObjectIds.put(did, "diagram");
+        }
+        for (String vid : viewById.keySet()) {
+            allObjectIds.put(vid, "view");
+        }
+        // 外部库引用（如 UML Standard Profile 中的元素）不在本文件的 elements/relations 里，
+        // 解析模块已在 indexes.externalReferences 中登记，不应报为悬空引用。
+        for (String refId : externalReferenceIds(model)) {
+            elementAndRelationIds.putIfAbsent(refId, "external");
+            allObjectIds.putIfAbsent(refId, "external");
+        }
 
         for (ModelRelation r : model.getRelations()) {
-            checkReference(issues, r.getId(), r.getSourceId(), "关系起点", r.getSourceXPath(),
-                    elementAndRelationIds);
-            checkReference(issues, r.getId(), r.getTargetId(), "关系终点", r.getSourceXPath(),
-                    elementAndRelationIds);
-            for (String endId : r.getEndIds()) {
-                checkReference(issues, r.getId(), endId, "关系端点", r.getSourceXPath(),
-                        elementAndRelationIds);
+            java.util.Set<String> checkedEndpoints = new java.util.HashSet<>();
+            checkEndpointReference(issues, r, r.getSourceId(), "关系起点",
+                    elementAndRelationIds, checkedEndpoints);
+            checkEndpointReference(issues, r, r.getTargetId(), "关系终点",
+                    elementAndRelationIds, checkedEndpoints);
+            addEndpointReferences(issues, r, r.getSourceIds(), "关系起点",
+                    elementAndRelationIds, checkedEndpoints);
+            addEndpointReferences(issues, r, r.getTargetIds(), "关系终点",
+                    elementAndRelationIds, checkedEndpoints);
+            addEndpointReferences(issues, r, r.getEndIds(), "关系端点",
+                    elementAndRelationIds, checkedEndpoints);
+            if (isConnectorLike(r)) {
+                // Connector 未显式给出端点时，其 ConnectorEnd 子元素即端点引用
+                addEndpointReferences(issues, r, r.getChildrenIds(), "关系端点",
+                        elementAndRelationIds, checkedEndpoints);
             }
         }
 
         for (ModelElement e : model.getElements()) {
-            checkReference(issues, e.getId(), e.getOwnerId(), "父元素", e.getSourceXPath(), elementById);
+            checkReference(issues, e.getId(), e.getOwnerId(), "父元素", e.getSourceXPath(),
+                    elementAndRelationIds);
             for (String childId : e.getChildrenIds()) {
-                checkReference(issues, e.getId(), childId, "子元素", e.getSourceXPath(), elementById);
+                checkReference(issues, e.getId(), childId, "子元素", e.getSourceXPath(),
+                        allObjectIds);
             }
         }
 
@@ -132,7 +156,8 @@ public class StructuralValidator {
 
         for (ModelView v : model.getViews()) {
             checkReference(issues, v.getId(), v.getDiagramId(), "所属图", v.getSourceXPath(), diagramById);
-            checkReference(issues, v.getId(), v.getModelElementId(), "模型元素", v.getSourceXPath(), elementAndRelationIds);
+            checkReference(issues, v.getId(), v.getModelElementId(), "模型元素", v.getSourceXPath(),
+                    allObjectIds);
         }
 
         int danglingCount = 0;
@@ -145,9 +170,19 @@ public class StructuralValidator {
 
         // ---------- 关系端点缺失 ----------
         for (ModelRelation r : model.getRelations()) {
-            boolean noSourceTarget = blank(r.getSourceId()) && blank(r.getTargetId());
-            boolean noEnds = r.getEndIds() == null || r.getEndIds().isEmpty();
-            if (noSourceTarget && noEnds) {
+            boolean hasEndpoint = !blank(r.getSourceId()) || !blank(r.getTargetId())
+                    || listHasText(r.getSourceIds()) || listHasText(r.getTargetIds())
+                    || listHasText(r.getEndIds())
+                    || (isMessage(r) && (messageEventRef(r, "sendEvent") != null
+                    || messageEventRef(r, "receiveEvent") != null))
+                    || (isConnectorLike(r) && listHasText(r.getChildrenIds()));
+            if (isMessage(r)) {
+                checkEndpointReference(issues, r, messageEventRef(r, "sendEvent"), "发送事件",
+                        elementAndRelationIds, new java.util.HashSet<>());
+                checkEndpointReference(issues, r, messageEventRef(r, "receiveEvent"), "接收事件",
+                        elementAndRelationIds, new java.util.HashSet<>());
+            }
+            if (!hasEndpoint && !isImportRelation(r)) {
                 issues.add(issue(CODE_RELATION_ENDPOINT_MISSING, "ERROR",
                         "关系缺少起点/终点：" + display(r.getId(), r.getName()),
                         r.getSourceXPath(), r.getId(), null, "builtin"));
@@ -182,6 +217,33 @@ public class StructuralValidator {
         return result;
     }
 
+    /**
+     * 解析模块在 indexes.externalReferences 中登记的外部库引用 ID 列表，
+     * 元素形如 {"href": "#id", "id": "id"}，也兼容纯字符串形式。
+     */
+    private static List<String> externalReferenceIds(ParsedModel model) {
+        List<String> ids = new ArrayList<>();
+        Map<String, Object> indexes = model.getIndexes();
+        if (indexes == null) {
+            return ids;
+        }
+        Object raw = indexes.get("externalReferences");
+        if (!(raw instanceof List<?> list)) {
+            return ids;
+        }
+        for (Object item : list) {
+            if (item instanceof Map<?, ?> map) {
+                Object id = map.get("id");
+                if (id != null && !id.toString().isBlank()) {
+                    ids.add(id.toString());
+                }
+            } else if (item != null && !item.toString().isBlank()) {
+                ids.add(item.toString());
+            }
+        }
+        return ids;
+    }
+
     private void checkReference(List<ModelIssue> issues, String elementId, String referenceId,
                                 String role, String xpath, Map<String, ?> index) {
         if (blank(referenceId)) {
@@ -193,9 +255,75 @@ public class StructuralValidator {
         }
     }
 
+    /** 检查单个关系端点引用（同一关系内按引用 ID 去重，避免单端点与多端点数组重复报告） */
+    private void checkEndpointReference(List<ModelIssue> issues, ModelRelation relation, String referenceId,
+                                        String role, Map<String, ?> index, java.util.Set<String> checked) {
+        if (blank(referenceId) || !checked.add(referenceId)) {
+            return;
+        }
+        checkReference(issues, relation.getId(), referenceId, role,
+                relation.getSourceXPath(), index);
+    }
+
+    private void addEndpointReferences(List<ModelIssue> issues, ModelRelation relation,
+                                       List<String> referenceIds, String role,
+                                       Map<String, ?> index, java.util.Set<String> checked) {
+        if (referenceIds == null) {
+            return;
+        }
+        for (String id : referenceIds) {
+            checkEndpointReference(issues, relation, id, role, index, checked);
+        }
+    }
+
+    /** 导入类关系（如 PackageImport）本身不携带模型元素端点，豁免“端点缺失”检查 */
+    private boolean isImportRelation(ModelRelation relation) {
+        return containsIgnoreCase(relation.getMetaClass(), "Import")
+                || containsIgnoreCase(relation.getKind(), "Import");
+    }
+
+    /** Connector 等连接器关系：端点未显式给出时以其 ConnectorEnd 子元素作为端点 */
+    private boolean isConnectorLike(ModelRelation relation) {
+        return containsIgnoreCase(relation.getMetaClass(), "Connector")
+                || containsIgnoreCase(relation.getKind(), "Connector");
+    }
+
+    private boolean isMessage(ModelRelation relation) {
+        return containsIgnoreCase(relation.getMetaClass(), "Message")
+                || containsIgnoreCase(relation.getKind(), "Message");
+    }
+
+    /** UML Message uses sendEvent/receiveEvent references instead of sourceId/targetId. */
+    private String messageEventRef(ModelRelation relation, String attribute) {
+        Object value = relation.getAttributes() == null ? null : relation.getAttributes().get(attribute);
+        if (value == null || value.toString().isBlank()) return null;
+        String token = value.toString().trim().split("\\s+")[0];
+        int hash = token.lastIndexOf('#');
+        String reference = (hash >= 0 ? token.substring(hash + 1) : token).trim();
+        return reference.isEmpty() ? null : reference;
+    }
+
+    private boolean containsIgnoreCase(String text, String token) {
+        return text != null && text.toLowerCase(java.util.Locale.ROOT)
+                .contains(token.toLowerCase(java.util.Locale.ROOT));
+    }
+
+    private boolean listHasText(List<String> list) {
+        if (list == null) {
+            return false;
+        }
+        for (String s : list) {
+            if (!blank(s)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     private ModelIssue issue(String code, String severity, String message, String xpath,
                              String elementId, String referenceId, String source) {
         ModelIssue issue = new ModelIssue();
+        issue.setStage("validate");
         issue.setCode(code);
         issue.setSeverity(severity);
         issue.setMessage(message);

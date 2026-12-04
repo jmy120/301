@@ -14,12 +14,14 @@ public class ModelDiagram {
     private String metaClass;
     private String type;
     private String name;
+    private String qualifiedName;
     private String ownerId;
     private List<String> childrenIds = new ArrayList<>();
     private List<String> stereotypes = new ArrayList<>();
     private Map<String, Object> attributes = new LinkedHashMap<>();
     private String sourceXPath;
     private String imageRef;
+    private String rootViewId;
     private List<String> viewIds = new ArrayList<>();
 
     public ModelDiagram() {
@@ -55,6 +57,14 @@ public class ModelDiagram {
 
     public void setName(String name) {
         this.name = name;
+    }
+
+    public String getQualifiedName() {
+        return qualifiedName;
+    }
+
+    public void setQualifiedName(String qualifiedName) {
+        this.qualifiedName = qualifiedName;
     }
 
     public String getOwnerId() {
@@ -103,6 +113,14 @@ public class ModelDiagram {
 
     public void setImageRef(String imageRef) {
         this.imageRef = imageRef;
+    }
+
+    public String getRootViewId() {
+        return rootViewId;
+    }
+
+    public void setRootViewId(String rootViewId) {
+        this.rootViewId = rootViewId;
     }
 
     public List<String> getViewIds() {

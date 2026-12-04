@@ -3,78 +3,131 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>SysML模型解析与校验系统 - 校验结果</title>
+    <title>MBSE模型检验工具 - 校验结果</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <div class="app">
 
-<header class="topbar">
-    <div class="logo">🛡 SysML模型解析与校验系统 <small>校验结果</small></div>
-    <nav class="topnav">
+    <div class="topbar nav-only">
+
+<header class="titlebar">
+    <span class="brand">
+        <svg class="i"><use href="#i-shield"></use></svg>
+        <b>MBSE模型检验工具</b>
+        <em class="page-tag">校验结果</em>
+    </span>
+    <nav class="doctype-tabs">
         <a href="index.html">模型</a>
         <a href="rule.html">规则</a>
         <a href="result.html" class="active">结果</a>
-        <a href="tasks.html">任务</a>
+        <a href="tasks.html" class="wide">校验记录</a>
     </nav>
-    <span class="spacer" style="flex:1"></span>
-    <span class="muted" id="result-topbar-hint"></span>
-    <button id="btn-back" class="small">📁 返回工作台</button>
+    <span class="spacer"></span>
 </header>
 
-<div class="toolbar">
-    <button id="btn-revalidate">▶ 重新校验</button>
-    <button id="btn-export">📄 导出结果JSON</button>
-    <button id="btn-task-report" class="green">📋 保存为任务并导出报告</button>
+<div class="menubar" id="menubar">
+    <div class="menu">
+        <span class="menu-title">结果</span>
+        <div class="menu-pop">
+            <button data-click="#btn-revalidate"><svg class="i"><use href="#i-refresh"></use></svg>重新校验</button>
+            <button data-click="#btn-task-report"><svg class="i"><use href="#i-save"></use></svg>保存为记录并导出报告</button>
+            <hr>
+            <button data-href="tasks.html"><svg class="i"><use href="#i-print"></use></svg>记录与报告导出</button>
+        </div>
+    </div>
+    <div class="menu">
+        <span class="menu-title">模型</span>
+        <div class="menu-pop">
+            <button data-click="#btn-back"><svg class="i"><use href="#i-tree"></use></svg>返回工作台</button>
+            <button data-href="rule.html"><svg class="i"><use href="#i-check"></use></svg>规则库配置</button>
+        </div>
+    </div>
+    <div class="menu">
+        <span class="menu-title">帮助</span>
+        <div class="menu-pop">
+            <button data-act="shortcuts"><svg class="i"><use href="#i-list"></use></svg>键盘快捷键</button>
+            <button data-act="about"><svg class="i"><use href="#i-info"></use></svg>关于本系统</button>
+        </div>
+    </div>
+    <span class="spacer"></span>
 </div>
-<div class="toolbar" style="border-top:1px solid #eee; min-height:34px; padding:6px 15px;">
+    </div><!-- /topbar -->
+
+<div class="toolbar">
+    <div class="tgroup">
+        <button id="btn-revalidate" title="用当前规则库重新校验"><svg class="i"><use href="#i-refresh"></use></svg><span class="lbl">重新校验</span></button>
+        <button id="btn-task-report" class="green" title="保存为校验记录并导出报告"><svg class="i"><use href="#i-save"></use></svg><span class="lbl">保存为记录并导出报告</span></button>
+    </div>
+    <span class="tsep"></span>
     <span class="muted" id="result-hint"></span>
+    <span class="spacer"></span>
+    <button id="btn-back" class="small" title="返回工作台"><svg class="i"><use href="#i-chevL"></use></svg><span class="lbl">返回工作台</span></button>
 </div>
 
 <div class="page">
     <div class="result-page">
 
         <!-- 左侧模型结构 -->
-        <div class="left box">
-            <h3>模型结构</h3>
-            <input class="search" id="tree-search" placeholder="搜索模型元素">
-            <div class="tree-wrap" id="tree-wrap"></div>
+        <div class="left box" id="result-left-panel">
+            <div class="panel-head"><span><svg class="i"><use href="#i-tree"></use></svg>模型结构</span></div>
+            <input class="search" id="tree-search" placeholder="搜索元素 / 关系 / 图" autocomplete="off" spellcheck="false">
+            <div class="tree-filter-bar"><span id="tree-filter-label" aria-live="polite">全部对象</span><button type="button" id="tree-filter-multi" aria-pressed="false">多选</button><button type="button" id="tree-filter-clear" hidden>清除</button></div>
+            <details id="tree-filter-selection" class="result-scope-selection" hidden><summary>查看已选对象</summary><div id="tree-filter-items"></div></details>
+            <div class="result-scope-hint" id="tree-filter-hint">点击对象筛选自身及后代；多选可点右上方按钮</div>
+            <div class="tree-wrap" id="tree-wrap" data-ctx="tree"></div>
         </div>
+        <div class="splitter-v" id="result-split-left" title="拖动调整项目树宽度"></div>
 
         <!-- 中间统计+问题列表 -->
         <div class="main-col">
             <div class="box">
-                <h3>校验统计</h3>
+                <div class="panel-head"><span><svg class="i"><use href="#i-chart"></use></svg>校验统计</span></div>
                 <div class="cards" id="summary-cards"></div>
             </div>
-                <div class="result-table box" style="flex:1;min-height:0;">
-                <h3>问题列表 <span class="muted" id="issue-count"></span></h3>
+            <div class="result-table box" style="flex:1;min-height:0;">
+                <div class="panel-head"><span><svg class="i"><use href="#i-warn"></use></svg>问题列表 <span class="muted" id="issue-count" aria-live="polite"></span></span></div>
+                <!-- 搜索 + 级别筛选（与服务台右栏同一套控件与实现） -->
+                <div class="issues-bar" id="issues-bar" hidden>
+                    <span class="iss-search">
+                        <input id="issue-search" type="text" placeholder="搜索描述 / 元素 / 编号"
+                               autocomplete="off" spellcheck="false" aria-label="搜索校验问题">
+                        <button type="button" class="iss-clear" id="issue-search-clear" title="清除搜索" hidden>&times;</button>
+                    </span>
+                    <select id="issue-sev" class="iss-sev" title="按问题级别筛选" aria-label="按问题级别筛选">
+                        <option value="all">全部</option>
+                        <option value="BLOCKER">阻断</option>
+                        <option value="ERROR">错误</option>
+                        <option value="WARNING">警告</option>
+                        <option value="INFO">提示</option>
+                    </select>
+                </div>
                 <div class="table-wrap">
-                    <table class="fixed">
+                    <table class="fixed issues-table">
                     <thead>
                     <tr>
-                        <th style="width:70px">等级</th>
-                        <th style="width:110px">规则编号</th>
-                        <th style="width:110px">规则名称</th>
-                        <th style="width:110px">元素</th>
-                        <th>问题描述</th>
-                        <th style="width:200px">定位 (XPath)</th>
+                        <th style="width:7%">等级</th>
+                        <th style="width:10%">规则编号</th>
+                        <th class="left" style="width:14%">规则名称</th>
+                        <th style="width:15%">元素</th>
+                        <th class="left" style="width:33%">问题描述</th>
+                        <th class="left" style="width:21%">定位 (XPath)</th>
                     </tr>
                     </thead>
-                    <tbody id="issues-body"></tbody>
+                    <tbody id="issues-body" data-ctx="issues"></tbody>
                     </table>
                 </div>
             </div>
         </div>
 
-        <!-- 右侧任务信息 -->
-        <div class="right">
-            <div class="box">
-                <h3>任务信息</h3>
+        <!-- 右侧记录信息 -->
+        <div class="right" id="result-right-panel">
+            <div class="box" style="margin-bottom:6px;">
+                <div class="panel-head"><span><svg class="i"><use href="#i-info"></use></svg>记录信息</span><button class="icon-btn result-right-collapse" id="btn-result-right-collapse" title="收起/展开信息栏" aria-label="收起/展开信息栏"><svg class="i"><use href="#i-chevR"></use></svg></button></div>
                 <div id="task-info"></div>
             </div>
             <div class="box">
-                <h3>模型统计</h3>
+                <div class="panel-head"><span><svg class="i"><use href="#i-chart"></use></svg>模型统计</span></div>
                 <div id="model-stats"></div>
             </div>
         </div>
@@ -84,6 +137,9 @@
 </div>
 <script src="js/api.js"></script>
 <script src="js/common.js"></script>
+<script src="js/workspace.js"></script>
 <script src="js/result.js"></script>
 </body>
 </html>
+
+

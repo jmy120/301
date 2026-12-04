@@ -14,6 +14,9 @@ import java.util.Map;
  * if/else、for、return、三元表达式、[]/./下标访问、数组与字符串/数字/布尔/null
  * 字面量，运算符 == != === !== &amp;&amp; || ! &lt; &gt; &lt;= &gt;= + - * / % ++，
  * 以及 .length 与 .trim() 等字符串方法。</p>
+ *
+ * <p>此外支持在脚本中定义辅助函数（如 function isBlock(element){...}）并在
+ * main 中调用，便于把多条件判断拆分为可读的小函数。</p>
  */
 public class RuleScriptEngine {
 
@@ -35,7 +38,7 @@ public class RuleScriptEngine {
         if (script == null || script.isBlank()) {
             throw new IllegalArgumentException("规则脚本为空");
         }
-        List<Token> tokens = new Lexer(script).tokenize();
+        List<Token> tokens = new Lexer(RuleScriptLibrary.standalone(script)).tokenize();
         List<Stmt> program = new Parser(tokens).parseProgram();
         Env env = new Env(null);
         Interpreter interpreter = new Interpreter();
@@ -767,11 +770,24 @@ public class RuleScriptEngine {
                 return indexValue(eval(indexExpr.target(), env), eval(indexExpr.index(), env));
             }
             if (expr instanceof CallExpr callExpr) {
-                if (!(callExpr.target() instanceof MemberExpr memberExpr)) {
-                    throw new ScriptException("仅支持对象方法调用，如 .trim()");
+                if (callExpr.target() instanceof MemberExpr memberExpr) {
+                    Object base = eval(memberExpr.target(), env);
+                    return callMethod(base, memberExpr.name(), callExpr.args(), env);
                 }
-                Object base = eval(memberExpr.target(), env);
-                return callMethod(base, memberExpr.name(), callExpr.args(), env);
+                // 支持调用脚本中定义的辅助函数，如 main 中调用 isBlock(element)
+                if (callExpr.target() instanceof VarExpr varExpr) {
+                    Object value = env.get(varExpr.name());
+                    if (value instanceof FunctionValue function) {
+                        List<Object> args = new ArrayList<>();
+                        for (Expr arg : callExpr.args()) {
+                            args.add(eval(arg, env));
+                        }
+                        return call(function, args);
+                    }
+                    throw new ScriptException("不支持的函数调用: " + varExpr.name()
+                            + "，仅支持脚本内定义的函数或对象方法（如 .trim()）");
+                }
+                throw new ScriptException("仅支持对象方法调用，如 .trim()");
             }
             if (expr instanceof UnaryExpr unary) {
                 Object value = eval(unary.operand(), env);
@@ -865,6 +881,10 @@ public class RuleScriptEngine {
                 if (method.equals("charAt")) {
                     int i = args.isEmpty() ? 0 : (int) toLong(eval(args.get(0), env));
                     return i >= 0 && i < s.length() ? String.valueOf(s.charAt(i)) : "";
+                }
+                if (method.equals("charCodeAt")) {
+                    int i = args.isEmpty() ? 0 : (int) toLong(eval(args.get(0), env));
+                    return i >= 0 && i < s.length() ? (long) s.charAt(i) : -1L;
                 }
                 if (method.equals("indexOf")) {
                     String sub = args.isEmpty() ? "" : toJsString(eval(args.get(0), env));

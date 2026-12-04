@@ -1,0 +1,454 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Handcrafted parser/validator demonstration fixture, not a MagicDraw project export. -->
+<xmi:XMI xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML" xmi:version="2.5">
+<uml:Model xmi:id="gen-demo-fixed" name="GEN通用规则修复与边界对照">
+<packagedElement xmi:type="uml:Package" xmi:id="package-gen001" name="GEN-001_Block 与特化模块名称">
+<packagedElement xmi:type="uml:Class" xmi:id="gen001-block" name="Pump" stereotype="Block">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="gen001-specialized" name="PumpInterface" stereotype="InterfaceBlock">
+</packagedElement>
+<ownedDiagram xmi:type="Diagram" xmi:id="diagram-gen001" name="GEN-001 Block 与特化模块名称（修复对照）" diagramType="Block Definition Diagram" owner="package-gen001">
+<ownedDiagramElement xmi:type="Block" xmi:id="gen-view-1" modelElement="gen001-block" bounds="60,80,100,60"/>
+<ownedDiagramElement xmi:type="InterfaceBlock" xmi:id="gen-view-2" modelElement="gen001-specialized" bounds="300,80,100,60"/>
+</ownedDiagram>
+</packagedElement>
+<packagedElement xmi:type="uml:Package" xmi:id="package-gen002" name="GEN-002_同父级同类型重名">
+<packagedElement xmi:type="uml:Class" xmi:id="gen002-a" name="Engine" stereotype="Block">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="gen002-b" name="BackupEngine" stereotype="Block">
+</packagedElement>
+<ownedDiagram xmi:type="Diagram" xmi:id="diagram-gen002" name="GEN-002 同父级同类型重名（修复对照）" diagramType="Block Definition Diagram" owner="package-gen002">
+<ownedDiagramElement xmi:type="Block" xmi:id="gen-view-3" modelElement="gen002-a" bounds="60,80,100,60"/>
+<ownedDiagramElement xmi:type="Block" xmi:id="gen-view-4" modelElement="gen002-b" bounds="300,80,100,60"/>
+</ownedDiagram>
+</packagedElement>
+<packagedElement xmi:type="uml:Package" xmi:id="package-gen003" name="GEN-003_视图数量阈值">
+<packagedElement xmi:type="uml:Class" xmi:id="gen003-node1" name="Unit1">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="gen003-node2" name="Unit2">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="gen003-node3" name="Unit3">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="gen003-node4" name="Unit4">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="gen003-node5" name="Unit5">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="gen003-node6" name="Unit6">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="gen003-node7" name="Unit7">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="gen003-node8" name="Unit8">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="gen003-node9" name="Unit9">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="gen003-node10" name="Unit10">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="gen003-node11" name="Unit11">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="gen003-node12" name="Unit12">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="gen003-node13" name="Unit13">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="gen003-node14" name="Unit14">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="gen003-node15" name="Unit15">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="gen003-node16" name="Unit16">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="gen003-node17" name="Unit17">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="gen003-node18" name="Unit18">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="gen003-node19" name="Unit19">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="gen003-node20" name="Unit20">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="gen003-node21" name="Unit21">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="gen003-node22" name="Unit22">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="gen003-node23" name="Unit23">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="gen003-node24" name="Unit24">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="gen003-node25" name="Unit25">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="gen003-node26" name="Unit26">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="gen003-node27" name="Unit27">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="gen003-node28" name="Unit28">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="gen003-node29" name="Unit29">
+</packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="gen003-edge" name="gen003Linkedge" source="gen003-node1" target="gen003-node2">
+</packagedElement>
+<ownedDiagram xmi:type="Diagram" xmi:id="diagram-gen003" name="GEN-003 视图数量阈值（修复对照）" diagramType="Block Definition Diagram" owner="package-gen003">
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-5" modelElement="gen003-node1" bounds="60,60,120,60"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-6" modelElement="gen003-node2" bounds="230,60,120,60"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-7" modelElement="gen003-node3" bounds="400,60,120,60"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-8" modelElement="gen003-node4" bounds="570,60,120,60"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-9" modelElement="gen003-node5" bounds="740,60,120,60"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-10" modelElement="gen003-node6" bounds="60,160,120,60"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-11" modelElement="gen003-node7" bounds="230,160,120,60"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-12" modelElement="gen003-node8" bounds="400,160,120,60"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-13" modelElement="gen003-node9" bounds="570,160,120,60"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-14" modelElement="gen003-node10" bounds="740,160,120,60"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-15" modelElement="gen003-node11" bounds="60,260,120,60"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-16" modelElement="gen003-node12" bounds="230,260,120,60"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-17" modelElement="gen003-node13" bounds="400,260,120,60"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-18" modelElement="gen003-node14" bounds="570,260,120,60"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-19" modelElement="gen003-node15" bounds="740,260,120,60"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-20" modelElement="gen003-node16" bounds="60,360,120,60"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-21" modelElement="gen003-node17" bounds="230,360,120,60"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-22" modelElement="gen003-node18" bounds="400,360,120,60"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-23" modelElement="gen003-node19" bounds="570,360,120,60"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-24" modelElement="gen003-node20" bounds="740,360,120,60"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-25" modelElement="gen003-node21" bounds="60,460,120,60"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-26" modelElement="gen003-node22" bounds="230,460,120,60"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-27" modelElement="gen003-node23" bounds="400,460,120,60"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-28" modelElement="gen003-node24" bounds="570,460,120,60"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-29" modelElement="gen003-node25" bounds="740,460,120,60"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-30" modelElement="gen003-node26" bounds="60,560,120,60"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-31" modelElement="gen003-node27" bounds="230,560,120,60"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-32" modelElement="gen003-node28" bounds="400,560,120,60"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-33" modelElement="gen003-node29" bounds="570,560,120,60"/>
+<ownedDiagramElement xmi:type="Association" xmi:id="gen-view-34" modelElement="gen003-edge" bounds="180,90;230,90;"/>
+</ownedDiagram>
+</packagedElement>
+<packagedElement xmi:type="uml:Package" xmi:id="package-gen004" name="GEN-004_需求文本描述">
+<packagedElement xmi:type="uml:Class" xmi:id="gen004-requirement" name="REQ_ResponseTime" stereotype="Requirement" text="从接收有效指令到返回确认消息的时间不超过 2 秒。">
+</packagedElement>
+<ownedDiagram xmi:type="Diagram" xmi:id="diagram-gen004" name="GEN-004 需求文本描述（修复对照）" diagramType="Block Definition Diagram" owner="package-gen004">
+<ownedDiagramElement xmi:type="Requirement" xmi:id="gen-view-35" modelElement="gen004-requirement" bounds="60,80,300,120"/>
+</ownedDiagram>
+</packagedElement>
+<packagedElement xmi:type="uml:Package" xmi:id="package-gen005" name="GEN-005_完全重复的图形视图">
+<packagedElement xmi:type="uml:Class" xmi:id="gen005-unit" name="Controller">
+</packagedElement>
+<ownedDiagram xmi:type="Diagram" xmi:id="diagram-gen005" name="GEN-005 完全重复的图形视图（修复对照）" diagramType="Block Definition Diagram" owner="package-gen005">
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-36" modelElement="gen005-unit" bounds="60,80,120,70"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-37" modelElement="gen005-unit" bounds="300,80,120,70"/>
+</ownedDiagram>
+</packagedElement>
+<packagedElement xmi:type="uml:Package" xmi:id="package-gen006" name="GEN-006_空图">
+<packagedElement xmi:type="uml:Class" xmi:id="gen006-unit" name="Controller">
+</packagedElement>
+<ownedDiagram xmi:type="Diagram" xmi:id="diagram-gen006" name="GEN-006 空图（修复对照）" diagramType="Block Definition Diagram" owner="package-gen006">
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-38" modelElement="gen006-unit" bounds="60,80,120,70"/>
+</ownedDiagram>
+</packagedElement>
+<packagedElement xmi:type="uml:Package" xmi:id="package-gen007" name="GEN-007_独立元素明显重叠">
+<packagedElement xmi:type="uml:Class" xmi:id="gen007-a" name="Sensor">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="gen007-b" name="Controller">
+</packagedElement>
+<ownedDiagram xmi:type="Diagram" xmi:id="diagram-gen007" name="GEN-007 独立元素明显重叠（修复对照）" diagramType="Block Definition Diagram" owner="package-gen007">
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-39" modelElement="gen007-a" bounds="60,80,120,70"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-40" modelElement="gen007-b" bounds="300,80,120,70"/>
+</ownedDiagram>
+</packagedElement>
+<packagedElement xmi:type="uml:Package" xmi:id="package-gen008" name="GEN-008_斜向折弯连线">
+<packagedElement xmi:type="uml:Class" xmi:id="gen008-a" name="Source">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="gen008-b" name="Target">
+</packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="gen008-edge" name="gen008Linkedge" source="gen008-a" target="gen008-b">
+</packagedElement>
+<ownedDiagram xmi:type="Diagram" xmi:id="diagram-gen008" name="GEN-008 斜向折弯连线（修复对照）" diagramType="Block Definition Diagram" owner="package-gen008">
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-41" modelElement="gen008-a" bounds="60,60,100,60"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-42" modelElement="gen008-b" bounds="360,60,100,60"/>
+<ownedDiagramElement xmi:type="Association" xmi:id="gen-view-43" modelElement="gen008-edge" bounds="160,90;250,90;250,110;360,110;"/>
+</ownedDiagram>
+</packagedElement>
+<packagedElement xmi:type="uml:Package" xmi:id="package-gen009" name="GEN-009_同类端口尺寸">
+<packagedElement xmi:type="uml:Interface" xmi:id="gen009-type" name="SignalInterface">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="gen009-host" name="PortHost">
+<packagedElement xmi:type="uml:Port" xmi:id="gen009-a" name="pInput" type="gen009-type">
+</packagedElement>
+<packagedElement xmi:type="uml:Port" xmi:id="gen009-b" name="pOutput" type="gen009-type">
+</packagedElement>
+</packagedElement>
+<packagedElement xmi:type="uml:Connector" xmi:id="gen009-edge" name="gen009Linkedge" source="gen009-a" target="gen009-b">
+</packagedElement>
+<ownedDiagram xmi:type="Diagram" xmi:id="diagram-gen009" name="GEN-009 同类端口尺寸（修复对照）" diagramType="Block Definition Diagram" owner="package-gen009">
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-44" modelElement="gen009-host" bounds="60,60,300,180"/>
+<ownedDiagramElement xmi:type="Port" xmi:id="gen-view-45" modelElement="gen009-a" bounds="54,100,12,12"/>
+<ownedDiagramElement xmi:type="Port" xmi:id="gen-view-46" modelElement="gen009-b" bounds="354,100,12,12"/>
+<ownedDiagramElement xmi:type="Connector" xmi:id="gen-view-47" modelElement="gen009-edge" bounds="66,106;354,106;"/>
+</ownedDiagram>
+</packagedElement>
+<packagedElement xmi:type="uml:Package" xmi:id="package-gen010" name="GEN-010_连线端点吸附">
+<packagedElement xmi:type="uml:Class" xmi:id="gen010-a" name="Source">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="gen010-b" name="Target">
+</packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="gen010-edge" name="gen010Linkedge" source="gen010-a" target="gen010-b">
+</packagedElement>
+<ownedDiagram xmi:type="Diagram" xmi:id="diagram-gen010" name="GEN-010 连线端点吸附（修复对照）" diagramType="Block Definition Diagram" owner="package-gen010">
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-48" modelElement="gen010-a" bounds="60,60,100,60"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-49" modelElement="gen010-b" bounds="360,60,100,60"/>
+<ownedDiagramElement xmi:type="Association" xmi:id="gen-view-50" modelElement="gen010-edge" bounds="160,90;360,90;"/>
+</ownedDiagram>
+</packagedElement>
+<packagedElement xmi:type="uml:Package" xmi:id="package-gen011" name="GEN-011_动作名称格式">
+<packagedElement xmi:type="uml:OpaqueAction" xmi:id="gen011-a" name="loadModel">
+</packagedElement>
+<packagedElement xmi:type="uml:OpaqueAction" xmi:id="gen011-b" name="saveModel">
+</packagedElement>
+<packagedElement xmi:type="uml:ControlFlow" xmi:id="gen011-edge" name="gen011Linkedge" source="gen011-a" target="gen011-b">
+</packagedElement>
+<ownedDiagram xmi:type="Diagram" xmi:id="diagram-gen011" name="GEN-011 动作名称格式（修复对照）" diagramType="Activity Diagram" owner="package-gen011">
+<ownedDiagramElement xmi:type="OpaqueAction" xmi:id="gen-view-51" modelElement="gen011-a" bounds="60,80,120,70"/>
+<ownedDiagramElement xmi:type="OpaqueAction" xmi:id="gen-view-52" modelElement="gen011-b" bounds="300,80,120,70"/>
+<ownedDiagramElement xmi:type="ControlFlow" xmi:id="gen-view-53" modelElement="gen011-edge" bounds="180,115;300,115;"/>
+</ownedDiagram>
+</packagedElement>
+<packagedElement xmi:type="uml:Package" xmi:id="package-gen012" name="GEN-012_三个节点之间没有连线">
+<packagedElement xmi:type="uml:Class" xmi:id="gen012-a" name="Input">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="gen012-b" name="Process">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="gen012-c" name="Output">
+</packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="gen012-edge" name="gen012Linkedge" source="gen012-a" target="gen012-b">
+</packagedElement>
+<ownedDiagram xmi:type="Diagram" xmi:id="diagram-gen012" name="GEN-012 三个节点之间没有连线（修复对照）" diagramType="Block Definition Diagram" owner="package-gen012">
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-54" modelElement="gen012-a" bounds="60,80,120,70"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-55" modelElement="gen012-b" bounds="230,80,120,70"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-56" modelElement="gen012-c" bounds="400,80,120,70"/>
+<ownedDiagramElement xmi:type="Association" xmi:id="gen-view-57" modelElement="gen012-edge" bounds="180,115;230,115;"/>
+</ownedDiagram>
+</packagedElement>
+<packagedElement xmi:type="uml:Package" xmi:id="package-gen013" name="GEN-013_两条关系内部交叉">
+<packagedElement xmi:type="uml:Class" xmi:id="gen013-left" name="LeftUnit">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="gen013-right" name="RightUnit">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="gen013-top" name="TopUnit">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="gen013-bottom" name="BottomUnit">
+</packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="gen013-horizontal" name="gen013Linkhorizontal" source="gen013-left" target="gen013-right">
+</packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="gen013-vertical" name="gen013Linkvertical" source="gen013-top" target="gen013-bottom">
+</packagedElement>
+<ownedDiagram xmi:type="Diagram" xmi:id="diagram-gen013" name="GEN-013 两条关系内部交叉（修复对照）" diagramType="Block Definition Diagram" owner="package-gen013">
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-58" modelElement="gen013-left" bounds="60,220,100,60"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-59" modelElement="gen013-right" bounds="460,220,100,60"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-60" modelElement="gen013-top" bounds="260,40,100,60"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-61" modelElement="gen013-bottom" bounds="260,400,100,60"/>
+<ownedDiagramElement xmi:type="Association" xmi:id="gen-view-62" modelElement="gen013-horizontal" bounds="160,250;460,250;"/>
+<ownedDiagramElement xmi:type="Association" xmi:id="gen-view-63" modelElement="gen013-vertical" bounds="310,100;620,100;620,350;310,350;310,400;"/>
+</ownedDiagram>
+</packagedElement>
+<packagedElement xmi:type="uml:Package" xmi:id="package-gen014" name="GEN-014_同排图形未对齐">
+<packagedElement xmi:type="uml:Class" xmi:id="gen014-a" name="UnitA">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="gen014-b" name="UnitB">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="gen014-c" name="UnitC">
+</packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="gen014-edge" name="gen014Linkedge" source="gen014-a" target="gen014-b">
+</packagedElement>
+<ownedDiagram xmi:type="Diagram" xmi:id="diagram-gen014" name="GEN-014 同排图形未对齐（修复对照）" diagramType="Block Definition Diagram" owner="package-gen014">
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-64" modelElement="gen014-a" bounds="60,80,80,40"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-65" modelElement="gen014-b" bounds="220,80,80,40"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-66" modelElement="gen014-c" bounds="380,80,80,40"/>
+<ownedDiagramElement xmi:type="Association" xmi:id="gen-view-67" modelElement="gen014-edge" bounds="140,100;220,100;"/>
+</ownedDiagram>
+</packagedElement>
+<packagedElement xmi:type="uml:Package" xmi:id="package-gen015" name="GEN-015_同排图形间距不一致">
+<packagedElement xmi:type="uml:Class" xmi:id="gen015-a" name="UnitA">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="gen015-b" name="UnitB">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="gen015-c" name="UnitC">
+</packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="gen015-edge" name="gen015Linkedge" source="gen015-a" target="gen015-b">
+</packagedElement>
+<ownedDiagram xmi:type="Diagram" xmi:id="diagram-gen015" name="GEN-015 同排图形间距不一致（修复对照）" diagramType="Block Definition Diagram" owner="package-gen015">
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-68" modelElement="gen015-a" bounds="60,80,80,40"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-69" modelElement="gen015-b" bounds="180,80,80,40"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-70" modelElement="gen015-c" bounds="300,80,80,40"/>
+<ownedDiagramElement xmi:type="Association" xmi:id="gen-view-71" modelElement="gen015-edge" bounds="140,100;180,100;"/>
+</ownedDiagram>
+</packagedElement>
+<packagedElement xmi:type="uml:Package" xmi:id="package-boundary01" name="BOUNDARY-01_不同命名空间与操作重载">
+<packagedElement xmi:type="uml:Package" xmi:id="boundary01-pa" name="SubsystemA">
+<packagedElement xmi:type="uml:Class" xmi:id="boundary01-ca" name="SharedName">
+</packagedElement>
+</packagedElement>
+<packagedElement xmi:type="uml:Package" xmi:id="boundary01-pb" name="SubsystemB">
+<packagedElement xmi:type="uml:Class" xmi:id="boundary01-cb" name="SharedName">
+</packagedElement>
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="boundary01-host" name="OperationsHost">
+<packagedElement xmi:type="uml:Operation" xmi:id="boundary01-op1" name="calculate">
+</packagedElement>
+<packagedElement xmi:type="uml:Operation" xmi:id="boundary01-op2" name="calculate">
+</packagedElement>
+</packagedElement>
+<packagedElement xmi:type="uml:Interface" xmi:id="boundary01-interface" name="OperationsHost">
+</packagedElement>
+<ownedDiagram xmi:type="Diagram" xmi:id="diagram-boundary01" name="BOUNDARY-01 不同命名空间与操作重载" diagramType="Block Definition Diagram" owner="package-boundary01">
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-72" modelElement="boundary01-ca" bounds="60,80,100,60"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-73" modelElement="boundary01-cb" bounds="300,80,100,60"/>
+</ownedDiagram>
+</packagedElement>
+<packagedElement xmi:type="uml:Package" xmi:id="package-boundary02" name="BOUNDARY-02_合法父子包含">
+<packagedElement xmi:type="uml:Class" xmi:id="boundary02-outer" name="Container">
+<packagedElement xmi:type="uml:Class" xmi:id="boundary02-inner" name="NestedClass">
+</packagedElement>
+</packagedElement>
+<ownedDiagram xmi:type="Diagram" xmi:id="diagram-boundary02" name="BOUNDARY-02 合法父子包含" diagramType="Block Definition Diagram" owner="package-boundary02">
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-74" modelElement="boundary02-outer" bounds="60,60,300,220"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-75" modelElement="boundary02-inner" bounds="100,120,100,60"/>
+</ownedDiagram>
+</packagedElement>
+<packagedElement xmi:type="uml:Package" xmi:id="package-boundary03" name="BOUNDARY-03_小于百分之五的擦边重叠">
+<packagedElement xmi:type="uml:Class" xmi:id="boundary03-a" name="UnitA">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="boundary03-b" name="UnitB">
+</packagedElement>
+<ownedDiagram xmi:type="Diagram" xmi:id="diagram-boundary03" name="BOUNDARY-03 小于百分之五的擦边重叠" diagramType="Block Definition Diagram" owner="package-boundary03">
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-76" modelElement="boundary03-a" bounds="60,80,100,60"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-77" modelElement="boundary03-b" bounds="159,80,100,60"/>
+</ownedDiagram>
+</packagedElement>
+<packagedElement xmi:type="uml:Package" xmi:id="package-boundary04" name="BOUNDARY-04_三个共线点组成斜直线">
+<packagedElement xmi:type="uml:Class" xmi:id="boundary04-a" name="Source">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="boundary04-b" name="Target">
+</packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="boundary04-edge" name="boundary04Linkedge" source="boundary04-a" target="boundary04-b">
+</packagedElement>
+<ownedDiagram xmi:type="Diagram" xmi:id="diagram-boundary04" name="BOUNDARY-04 三个共线点组成斜直线" diagramType="Block Definition Diagram" owner="package-boundary04">
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-78" modelElement="boundary04-a" bounds="60,70,100,60"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-79" modelElement="boundary04-b" bounds="360,270,100,60"/>
+<ownedDiagramElement xmi:type="Association" xmi:id="gen-view-80" modelElement="boundary04-edge" bounds="160,100;260,200;360,300;"/>
+</ownedDiagram>
+</packagedElement>
+<packagedElement xmi:type="uml:Package" xmi:id="package-boundary05" name="BOUNDARY-05_端口尺寸相差两像素">
+<packagedElement xmi:type="uml:Interface" xmi:id="boundary05-type" name="SignalInterface">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="boundary05-host" name="PortHost">
+<packagedElement xmi:type="uml:Port" xmi:id="boundary05-a" name="pInput" type="boundary05-type">
+</packagedElement>
+<packagedElement xmi:type="uml:Port" xmi:id="boundary05-b" name="pOutput" type="boundary05-type">
+</packagedElement>
+</packagedElement>
+<packagedElement xmi:type="uml:Connector" xmi:id="boundary05-edge" name="boundary05Linkedge" source="boundary05-a" target="boundary05-b">
+</packagedElement>
+<ownedDiagram xmi:type="Diagram" xmi:id="diagram-boundary05" name="BOUNDARY-05 端口尺寸相差两像素" diagramType="Block Definition Diagram" owner="package-boundary05">
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-81" modelElement="boundary05-host" bounds="60,60,300,180"/>
+<ownedDiagramElement xmi:type="Port" xmi:id="gen-view-82" modelElement="boundary05-a" bounds="54,100,12,12"/>
+<ownedDiagramElement xmi:type="Port" xmi:id="gen-view-83" modelElement="boundary05-b" bounds="354,100,14,14"/>
+<ownedDiagramElement xmi:type="Connector" xmi:id="gen-view-84" modelElement="boundary05-edge" bounds="66,106;354,106;"/>
+</ownedDiagram>
+</packagedElement>
+<packagedElement xmi:type="uml:Package" xmi:id="package-boundary06" name="BOUNDARY-06_连线点序与关系方向相反">
+<packagedElement xmi:type="uml:Class" xmi:id="boundary06-a" name="Source">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="boundary06-b" name="Target">
+</packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="boundary06-edge" name="boundary06Linkedge" source="boundary06-a" target="boundary06-b">
+</packagedElement>
+<ownedDiagram xmi:type="Diagram" xmi:id="diagram-boundary06" name="BOUNDARY-06 连线点序与关系方向相反" diagramType="Block Definition Diagram" owner="package-boundary06">
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-85" modelElement="boundary06-a" bounds="60,60,100,60"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-86" modelElement="boundary06-b" bounds="360,60,100,60"/>
+<ownedDiagramElement xmi:type="Association" xmi:id="gen-view-87" modelElement="boundary06-edge" bounds="360,90;160,90;"/>
+</ownedDiagram>
+</packagedElement>
+<packagedElement xmi:type="uml:Package" xmi:id="package-boundary07" name="BOUNDARY-07_端点吸附的两像素容差">
+<packagedElement xmi:type="uml:Class" xmi:id="boundary07-a" name="Source">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="boundary07-b" name="Target">
+</packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="boundary07-edge" name="boundary07Linkedge" source="boundary07-a" target="boundary07-b">
+</packagedElement>
+<ownedDiagram xmi:type="Diagram" xmi:id="diagram-boundary07" name="BOUNDARY-07 端点吸附的两像素容差" diagramType="Block Definition Diagram" owner="package-boundary07">
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-88" modelElement="boundary07-a" bounds="60,60,100,60"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-89" modelElement="boundary07-b" bounds="360,60,100,60"/>
+<ownedDiagramElement xmi:type="Association" xmi:id="gen-view-90" modelElement="boundary07-edge" bounds="162,90;358,90;"/>
+</ownedDiagram>
+</packagedElement>
+<packagedElement xmi:type="uml:Package" xmi:id="package-boundary08" name="BOUNDARY-08_动作特化类型的合法名称">
+<packagedElement xmi:type="uml:Activity" xmi:id="boundary08-activity" name="TargetActivity">
+</packagedElement>
+<packagedElement xmi:type="uml:CallBehaviorAction" xmi:id="boundary08-action" name="loadModel2" behavior="boundary08-activity">
+</packagedElement>
+<ownedDiagram xmi:type="Diagram" xmi:id="diagram-boundary08" name="BOUNDARY-08 动作特化类型的合法名称" diagramType="Activity Diagram" owner="package-boundary08">
+<ownedDiagramElement xmi:type="CallBehaviorAction" xmi:id="gen-view-91" modelElement="boundary08-action" bounds="60,80,160,70"/>
+</ownedDiagram>
+</packagedElement>
+<packagedElement xmi:type="uml:Package" xmi:id="package-boundary09" name="BOUNDARY-09_同排对齐的两像素容差">
+<packagedElement xmi:type="uml:Class" xmi:id="boundary09-a" name="UnitA">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="boundary09-b" name="UnitB">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="boundary09-c" name="UnitC">
+</packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="boundary09-edge" name="boundary09Linkedge" source="boundary09-a" target="boundary09-b">
+</packagedElement>
+<ownedDiagram xmi:type="Diagram" xmi:id="diagram-boundary09" name="BOUNDARY-09 同排对齐的两像素容差" diagramType="Block Definition Diagram" owner="package-boundary09">
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-92" modelElement="boundary09-a" bounds="60,80,80,40"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-93" modelElement="boundary09-b" bounds="220,81,80,40"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-94" modelElement="boundary09-c" bounds="380,82,80,40"/>
+<ownedDiagramElement xmi:type="Association" xmi:id="gen-view-95" modelElement="boundary09-edge" bounds="140,100;220,100;"/>
+</ownedDiagram>
+</packagedElement>
+<packagedElement xmi:type="uml:Package" xmi:id="package-boundary10" name="BOUNDARY-10_间距差等于两像素">
+<packagedElement xmi:type="uml:Class" xmi:id="boundary10-a" name="UnitA">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="boundary10-b" name="UnitB">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="boundary10-c" name="UnitC">
+</packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="boundary10-edge" name="boundary10Linkedge" source="boundary10-a" target="boundary10-b">
+</packagedElement>
+<ownedDiagram xmi:type="Diagram" xmi:id="diagram-boundary10" name="BOUNDARY-10 间距差等于两像素" diagramType="Block Definition Diagram" owner="package-boundary10">
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-96" modelElement="boundary10-a" bounds="60,80,80,40"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-97" modelElement="boundary10-b" bounds="150,80,80,40"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-98" modelElement="boundary10-c" bounds="242,80,80,40"/>
+<ownedDiagramElement xmi:type="Association" xmi:id="gen-view-99" modelElement="boundary10-edge" bounds="140,100;150,100;"/>
+</ownedDiagram>
+</packagedElement>
+<packagedElement xmi:type="uml:Package" xmi:id="package-boundary11" name="BOUNDARY-11_关系共用起点">
+<packagedElement xmi:type="uml:Class" xmi:id="boundary11-a" name="Source">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="boundary11-b" name="TargetA">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="boundary11-c" name="TargetB">
+</packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="boundary11-first" name="boundary11Linkfirst" source="boundary11-a" target="boundary11-b">
+</packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="boundary11-second" name="boundary11Linksecond" source="boundary11-a" target="boundary11-c">
+</packagedElement>
+<ownedDiagram xmi:type="Diagram" xmi:id="diagram-boundary11" name="BOUNDARY-11 关系共用起点" diagramType="Block Definition Diagram" owner="package-boundary11">
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-100" modelElement="boundary11-a" bounds="60,100,100,60"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-101" modelElement="boundary11-b" bounds="280,100,100,60"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-102" modelElement="boundary11-c" bounds="280,260,100,60"/>
+<ownedDiagramElement xmi:type="Association" xmi:id="gen-view-103" modelElement="boundary11-first" bounds="160,130;280,130;"/>
+<ownedDiagramElement xmi:type="Association" xmi:id="gen-view-104" modelElement="boundary11-second" bounds="160,130;160,290;280,290;"/>
+</ownedDiagram>
+</packagedElement>
+<packagedElement xmi:type="uml:Package" xmi:id="package-boundary12" name="BOUNDARY-12_对齐列的等间距">
+<packagedElement xmi:type="uml:Class" xmi:id="boundary12-a" name="UnitA">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="boundary12-b" name="UnitB">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="boundary12-c" name="UnitC">
+</packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="boundary12-edge" name="boundary12Linkedge" source="boundary12-a" target="boundary12-b">
+</packagedElement>
+<ownedDiagram xmi:type="Diagram" xmi:id="diagram-boundary12" name="BOUNDARY-12 对齐列的等间距" diagramType="Block Definition Diagram" owner="package-boundary12">
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-105" modelElement="boundary12-a" bounds="100,60,80,40"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-106" modelElement="boundary12-b" bounds="100,140,80,40"/>
+<ownedDiagramElement xmi:type="Class" xmi:id="gen-view-107" modelElement="boundary12-c" bounds="100,220,80,40"/>
+<ownedDiagramElement xmi:type="Association" xmi:id="gen-view-108" modelElement="boundary12-edge" bounds="140,100;140,140;"/>
+</ownedDiagram>
+</packagedElement>
+</uml:Model>
+</xmi:XMI>

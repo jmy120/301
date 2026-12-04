@@ -7,17 +7,31 @@ package com.example.sysmlmodelchecker.model.dto;
  */
 public class ModelIssue {
 
+    /** 问题所属阶段：parse（解析器）或 validate（校验） */
+    private String stage;
     private String code;
     private String severity;
     private String message;
     private String xpath;
     private String elementId;
     private String referenceId;
+    /** 关联的图 ID（仅解析阶段问题可能携带） */
+    private String diagramId;
+    /** 关联的视图 ID（仅解析阶段问题可能携带） */
+    private String viewId;
     private String source;
     private String ruleCode;
     private String ruleName;
 
     public ModelIssue() {
+    }
+
+    public String getStage() {
+        return stage;
+    }
+
+    public void setStage(String stage) {
+        this.stage = stage;
     }
 
     public String getCode() {
@@ -66,6 +80,22 @@ public class ModelIssue {
 
     public void setReferenceId(String referenceId) {
         this.referenceId = referenceId;
+    }
+
+    public String getDiagramId() {
+        return diagramId;
+    }
+
+    public void setDiagramId(String diagramId) {
+        this.diagramId = diagramId;
+    }
+
+    public String getViewId() {
+        return viewId;
+    }
+
+    public void setViewId(String viewId) {
+        this.viewId = viewId;
     }
 
     public String getSource() {

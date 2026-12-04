@@ -1,0 +1,217 @@
+issues.total=213
+ACT-010 | 0:oa-log |  | ERROR | 调用行为动作缺少behavior，或引用未解析为活动
+ACT-010 | 1:oa-log |  | ERROR | 调用行为动作缺少behavior，或引用未解析为活动
+ACT-010 | 2:oa-log |  | ERROR | 调用行为动作缺少behavior，或引用未解析为活动
+BDD-005 | 0:dgm-bdd |  | INFO | 模块定义图命名不符合规范 BDD_<系统名>（如 BDD_AirplanePlatform）
+BDD-005 | 1:dgm-bdd |  | INFO | 模块定义图命名不符合规范 BDD_<系统名>（如 BDD_AirplanePlatform）
+BDD-005 | 2:dgm-bdd |  | INFO | 模块定义图命名不符合规范 BDD_<系统名>（如 BDD_AirplanePlatform）
+BDD-006 | 0:blk-battery |  | INFO | 该Block当前没有子元素，请确认是否为叶级、黑盒或占位定义
+BDD-006 | 0:blk-datalink |  | INFO | 该Block当前没有子元素，请确认是否为叶级、黑盒或占位定义
+BDD-006 | 0:blk-if |  | INFO | 该Block当前没有子元素，请确认是否为叶级、黑盒或占位定义
+BDD-006 | 0:blk-panel |  | INFO | 该Block当前没有子元素，请确认是否为叶级、黑盒或占位定义
+BDD-006 | 0:blk-sys |  | INFO | 该Block当前没有子元素，请确认是否为叶级、黑盒或占位定义
+BDD-006 | 1:blk-battery |  | INFO | 该Block当前没有子元素，请确认是否为叶级、黑盒或占位定义
+BDD-006 | 1:blk-datalink |  | INFO | 该Block当前没有子元素，请确认是否为叶级、黑盒或占位定义
+BDD-006 | 1:blk-if |  | INFO | 该Block当前没有子元素，请确认是否为叶级、黑盒或占位定义
+BDD-006 | 1:blk-panel |  | INFO | 该Block当前没有子元素，请确认是否为叶级、黑盒或占位定义
+BDD-006 | 1:blk-sys |  | INFO | 该Block当前没有子元素，请确认是否为叶级、黑盒或占位定义
+BDD-006 | 2:blk-battery |  | INFO | 该Block当前没有子元素，请确认是否为叶级、黑盒或占位定义
+BDD-006 | 2:blk-datalink |  | INFO | 该Block当前没有子元素，请确认是否为叶级、黑盒或占位定义
+BDD-006 | 2:blk-if |  | INFO | 该Block当前没有子元素，请确认是否为叶级、黑盒或占位定义
+BDD-006 | 2:blk-panel |  | INFO | 该Block当前没有子元素，请确认是否为叶级、黑盒或占位定义
+BDD-006 | 2:blk-sys |  | INFO | 该Block当前没有子元素，请确认是否为叶级、黑盒或占位定义
+DANGLING_REFERENCE | 0:m-root | 0:generated-3 | ERROR | 父元素引用不存在：0:generated-3
+DANGLING_REFERENCE | 1:m-root | 1:generated-3 | ERROR | 父元素引用不存在：1:generated-3
+DANGLING_REFERENCE | 2:m-root | 2:generated-3 | ERROR | 父元素引用不存在：2:generated-3
+GEN-004 | 0:req-mass |  | ERROR | 需求缺少文本描述，无法明确需求内容和验收含义
+GEN-004 | 0:req-point |  | ERROR | 需求缺少文本描述，无法明确需求内容和验收含义
+GEN-004 | 0:req-power |  | ERROR | 需求缺少文本描述，无法明确需求内容和验收含义
+GEN-004 | 0:req-safe |  | ERROR | 需求缺少文本描述，无法明确需求内容和验收含义
+GEN-004 | 1:req-mass |  | ERROR | 需求缺少文本描述，无法明确需求内容和验收含义
+GEN-004 | 1:req-point |  | ERROR | 需求缺少文本描述，无法明确需求内容和验收含义
+GEN-004 | 1:req-power |  | ERROR | 需求缺少文本描述，无法明确需求内容和验收含义
+GEN-004 | 1:req-safe |  | ERROR | 需求缺少文本描述，无法明确需求内容和验收含义
+GEN-004 | 2:req-mass |  | ERROR | 需求缺少文本描述，无法明确需求内容和验收含义
+GEN-004 | 2:req-point |  | ERROR | 需求缺少文本描述，无法明确需求内容和验收含义
+GEN-004 | 2:req-power |  | ERROR | 需求缺少文本描述，无法明确需求内容和验收含义
+GEN-004 | 2:req-safe |  | ERROR | 需求缺少文本描述，无法明确需求内容和验收含义
+GEN-007 | 0:dgm-ibd |  | WARNING | 图中存在相互重叠的元素图形，两个元素压在一起会导致内容不可读
+GEN-007 | 1:dgm-ibd |  | WARNING | 图中存在相互重叠的元素图形，两个元素压在一起会导致内容不可读
+GEN-007 | 2:dgm-ibd |  | WARNING | 图中存在相互重叠的元素图形，两个元素压在一起会导致内容不可读
+GEN-011 | 0:aa-recv |  | INFO | 操作命名不符合小写驼峰格式，例如 loadLayoutRoute
+GEN-011 | 0:oa-check |  | INFO | 操作命名不符合小写驼峰格式，例如 loadLayoutRoute
+GEN-011 | 0:oa-exec |  | INFO | 操作命名不符合小写驼峰格式，例如 loadLayoutRoute
+GEN-011 | 0:oa-log |  | INFO | 操作命名不符合小写驼峰格式，例如 loadLayoutRoute
+GEN-011 | 0:oa-parse |  | INFO | 操作命名不符合小写驼峰格式，例如 loadLayoutRoute
+GEN-011 | 0:ss-rej |  | INFO | 操作命名不符合小写驼峰格式，例如 loadLayoutRoute
+GEN-011 | 1:aa-recv |  | INFO | 操作命名不符合小写驼峰格式，例如 loadLayoutRoute
+GEN-011 | 1:oa-check |  | INFO | 操作命名不符合小写驼峰格式，例如 loadLayoutRoute
+GEN-011 | 1:oa-exec |  | INFO | 操作命名不符合小写驼峰格式，例如 loadLayoutRoute
+GEN-011 | 1:oa-log |  | INFO | 操作命名不符合小写驼峰格式，例如 loadLayoutRoute
+GEN-011 | 1:oa-parse |  | INFO | 操作命名不符合小写驼峰格式，例如 loadLayoutRoute
+GEN-011 | 1:ss-rej |  | INFO | 操作命名不符合小写驼峰格式，例如 loadLayoutRoute
+GEN-011 | 2:aa-recv |  | INFO | 操作命名不符合小写驼峰格式，例如 loadLayoutRoute
+GEN-011 | 2:oa-check |  | INFO | 操作命名不符合小写驼峰格式，例如 loadLayoutRoute
+GEN-011 | 2:oa-exec |  | INFO | 操作命名不符合小写驼峰格式，例如 loadLayoutRoute
+GEN-011 | 2:oa-log |  | INFO | 操作命名不符合小写驼峰格式，例如 loadLayoutRoute
+GEN-011 | 2:oa-parse |  | INFO | 操作命名不符合小写驼峰格式，例如 loadLayoutRoute
+GEN-011 | 2:ss-rej |  | INFO | 操作命名不符合小写驼峰格式，例如 loadLayoutRoute
+GEN-012 | 0:dgm-act |  | INFO | 图中至少有三个内容节点但未绘制连线，请确认是否为清单视图
+GEN-012 | 0:dgm-bdd |  | INFO | 图中至少有三个内容节点但未绘制连线，请确认是否为清单视图
+GEN-012 | 0:dgm-ibd |  | INFO | 图中至少有三个内容节点但未绘制连线，请确认是否为清单视图
+GEN-012 | 0:dgm-req |  | INFO | 图中至少有三个内容节点但未绘制连线，请确认是否为清单视图
+GEN-012 | 0:dgm-stm |  | INFO | 图中至少有三个内容节点但未绘制连线，请确认是否为清单视图
+GEN-012 | 0:dgm-uc |  | INFO | 图中至少有三个内容节点但未绘制连线，请确认是否为清单视图
+GEN-012 | 1:dgm-act |  | INFO | 图中至少有三个内容节点但未绘制连线，请确认是否为清单视图
+GEN-012 | 1:dgm-bdd |  | INFO | 图中至少有三个内容节点但未绘制连线，请确认是否为清单视图
+GEN-012 | 1:dgm-ibd |  | INFO | 图中至少有三个内容节点但未绘制连线，请确认是否为清单视图
+GEN-012 | 1:dgm-req |  | INFO | 图中至少有三个内容节点但未绘制连线，请确认是否为清单视图
+GEN-012 | 1:dgm-stm |  | INFO | 图中至少有三个内容节点但未绘制连线，请确认是否为清单视图
+GEN-012 | 1:dgm-uc |  | INFO | 图中至少有三个内容节点但未绘制连线，请确认是否为清单视图
+GEN-012 | 2:dgm-act |  | INFO | 图中至少有三个内容节点但未绘制连线，请确认是否为清单视图
+GEN-012 | 2:dgm-bdd |  | INFO | 图中至少有三个内容节点但未绘制连线，请确认是否为清单视图
+GEN-012 | 2:dgm-ibd |  | INFO | 图中至少有三个内容节点但未绘制连线，请确认是否为清单视图
+GEN-012 | 2:dgm-req |  | INFO | 图中至少有三个内容节点但未绘制连线，请确认是否为清单视图
+GEN-012 | 2:dgm-stm |  | INFO | 图中至少有三个内容节点但未绘制连线，请确认是否为清单视图
+GEN-012 | 2:dgm-uc |  | INFO | 图中至少有三个内容节点但未绘制连线，请确认是否为清单视图
+GEN-015 | 0:dgm-bdd |  | INFO | 同排或同列的同类图形间距不一致，请复核布局
+GEN-015 | 0:dgm-ibd |  | INFO | 同排或同列的同类图形间距不一致，请复核布局
+GEN-015 | 0:dgm-req |  | INFO | 同排或同列的同类图形间距不一致，请复核布局
+GEN-015 | 1:dgm-bdd |  | INFO | 同排或同列的同类图形间距不一致，请复核布局
+GEN-015 | 1:dgm-ibd |  | INFO | 同排或同列的同类图形间距不一致，请复核布局
+GEN-015 | 1:dgm-req |  | INFO | 同排或同列的同类图形间距不一致，请复核布局
+GEN-015 | 2:dgm-bdd |  | INFO | 同排或同列的同类图形间距不一致，请复核布局
+GEN-015 | 2:dgm-ibd |  | INFO | 同排或同列的同类图形间距不一致，请复核布局
+GEN-015 | 2:dgm-req |  | INFO | 同排或同列的同类图形间距不一致，请复核布局
+IBD-004 | 0:dgm-ibd |  | INFO | 内部块图命名不符合规范 IBD_<用例名>（如 IBD_ucMissionPrepare）
+IBD-004 | 1:dgm-ibd |  | INFO | 内部块图命名不符合规范 IBD_<用例名>（如 IBD_ucMissionPrepare）
+IBD-004 | 2:dgm-ibd |  | INFO | 内部块图命名不符合规范 IBD_<用例名>（如 IBD_ucMissionPrepare）
+IBD-006 | 0:po-sat-tlm |  | INFO | 端口名称应以 p 开头，命名规范为 p<部件名>
+IBD-006 | 1:po-sat-tlm |  | INFO | 端口名称应以 p 开头，命名规范为 p<部件名>
+IBD-006 | 2:po-sat-tlm |  | INFO | 端口名称应以 p 开头，命名规范为 p<部件名>
+IBD-007 | 0:p-adcp |  | INFO | 内部块图中的部件没有按 its<块名> 命名，与建模工具的默认命名约定不一致，部件归属不易辨认
+IBD-007 | 0:p-batt |  | INFO | 内部块图中的部件没有按 its<块名> 命名，与建模工具的默认命名约定不一致，部件归属不易辨认
+IBD-007 | 0:p-payload |  | INFO | 内部块图中的部件没有按 its<块名> 命名，与建模工具的默认命名约定不一致，部件归属不易辨认
+IBD-007 | 0:p-power |  | INFO | 内部块图中的部件没有按 its<块名> 命名，与建模工具的默认命名约定不一致，部件归属不易辨认
+IBD-007 | 0:p-prop |  | INFO | 内部块图中的部件没有按 its<块名> 命名，与建模工具的默认命名约定不一致，部件归属不易辨认
+IBD-007 | 1:p-adcp |  | INFO | 内部块图中的部件没有按 its<块名> 命名，与建模工具的默认命名约定不一致，部件归属不易辨认
+IBD-007 | 1:p-batt |  | INFO | 内部块图中的部件没有按 its<块名> 命名，与建模工具的默认命名约定不一致，部件归属不易辨认
+IBD-007 | 1:p-payload |  | INFO | 内部块图中的部件没有按 its<块名> 命名，与建模工具的默认命名约定不一致，部件归属不易辨认
+IBD-007 | 1:p-power |  | INFO | 内部块图中的部件没有按 its<块名> 命名，与建模工具的默认命名约定不一致，部件归属不易辨认
+IBD-007 | 1:p-prop |  | INFO | 内部块图中的部件没有按 its<块名> 命名，与建模工具的默认命名约定不一致，部件归属不易辨认
+IBD-007 | 2:p-adcp |  | INFO | 内部块图中的部件没有按 its<块名> 命名，与建模工具的默认命名约定不一致，部件归属不易辨认
+IBD-007 | 2:p-batt |  | INFO | 内部块图中的部件没有按 its<块名> 命名，与建模工具的默认命名约定不一致，部件归属不易辨认
+IBD-007 | 2:p-payload |  | INFO | 内部块图中的部件没有按 its<块名> 命名，与建模工具的默认命名约定不一致，部件归属不易辨认
+IBD-007 | 2:p-power |  | INFO | 内部块图中的部件没有按 its<块名> 命名，与建模工具的默认命名约定不一致，部件归属不易辨认
+IBD-007 | 2:p-prop |  | INFO | 内部块图中的部件没有按 its<块名> 命名，与建模工具的默认命名约定不一致，部件归属不易辨认
+IBD-008 | 0:p-adcp |  | INFO | 部件类型及其可解析的父类型未找到端口，请确认外部继承或当前建模阶段
+IBD-008 | 0:p-batt |  | INFO | 部件类型及其可解析的父类型未找到端口，请确认外部继承或当前建模阶段
+IBD-008 | 0:p-payload |  | INFO | 部件类型及其可解析的父类型未找到端口，请确认外部继承或当前建模阶段
+IBD-008 | 0:p-power |  | INFO | 部件类型及其可解析的父类型未找到端口，请确认外部继承或当前建模阶段
+IBD-008 | 0:p-prop |  | INFO | 部件类型及其可解析的父类型未找到端口，请确认外部继承或当前建模阶段
+IBD-008 | 1:p-adcp |  | INFO | 部件类型及其可解析的父类型未找到端口，请确认外部继承或当前建模阶段
+IBD-008 | 1:p-batt |  | INFO | 部件类型及其可解析的父类型未找到端口，请确认外部继承或当前建模阶段
+IBD-008 | 1:p-payload |  | INFO | 部件类型及其可解析的父类型未找到端口，请确认外部继承或当前建模阶段
+IBD-008 | 1:p-power |  | INFO | 部件类型及其可解析的父类型未找到端口，请确认外部继承或当前建模阶段
+IBD-008 | 1:p-prop |  | INFO | 部件类型及其可解析的父类型未找到端口，请确认外部继承或当前建模阶段
+IBD-008 | 2:p-adcp |  | INFO | 部件类型及其可解析的父类型未找到端口，请确认外部继承或当前建模阶段
+IBD-008 | 2:p-batt |  | INFO | 部件类型及其可解析的父类型未找到端口，请确认外部继承或当前建模阶段
+IBD-008 | 2:p-payload |  | INFO | 部件类型及其可解析的父类型未找到端口，请确认外部继承或当前建模阶段
+IBD-008 | 2:p-power |  | INFO | 部件类型及其可解析的父类型未找到端口，请确认外部继承或当前建模阶段
+IBD-008 | 2:p-prop |  | INFO | 部件类型及其可解析的父类型未找到端口，请确认外部继承或当前建模阶段
+IBD-010 | 0:p-adcp |  | WARNING | 部件属性没有声明为组合（composite），在语义上只是普通关联端，表达不出整体与部分的归属
+IBD-010 | 0:p-batt |  | WARNING | 部件属性没有声明为组合（composite），在语义上只是普通关联端，表达不出整体与部分的归属
+IBD-010 | 0:p-payload |  | WARNING | 部件属性没有声明为组合（composite），在语义上只是普通关联端，表达不出整体与部分的归属
+IBD-010 | 0:p-power |  | WARNING | 部件属性没有声明为组合（composite），在语义上只是普通关联端，表达不出整体与部分的归属
+IBD-010 | 0:p-prop |  | WARNING | 部件属性没有声明为组合（composite），在语义上只是普通关联端，表达不出整体与部分的归属
+IBD-010 | 1:p-adcp |  | WARNING | 部件属性没有声明为组合（composite），在语义上只是普通关联端，表达不出整体与部分的归属
+IBD-010 | 1:p-batt |  | WARNING | 部件属性没有声明为组合（composite），在语义上只是普通关联端，表达不出整体与部分的归属
+IBD-010 | 1:p-payload |  | WARNING | 部件属性没有声明为组合（composite），在语义上只是普通关联端，表达不出整体与部分的归属
+IBD-010 | 1:p-power |  | WARNING | 部件属性没有声明为组合（composite），在语义上只是普通关联端，表达不出整体与部分的归属
+IBD-010 | 1:p-prop |  | WARNING | 部件属性没有声明为组合（composite），在语义上只是普通关联端，表达不出整体与部分的归属
+IBD-010 | 2:p-adcp |  | WARNING | 部件属性没有声明为组合（composite），在语义上只是普通关联端，表达不出整体与部分的归属
+IBD-010 | 2:p-batt |  | WARNING | 部件属性没有声明为组合（composite），在语义上只是普通关联端，表达不出整体与部分的归属
+IBD-010 | 2:p-payload |  | WARNING | 部件属性没有声明为组合（composite），在语义上只是普通关联端，表达不出整体与部分的归属
+IBD-010 | 2:p-power |  | WARNING | 部件属性没有声明为组合（composite），在语义上只是普通关联端，表达不出整体与部分的归属
+IBD-010 | 2:p-prop |  | WARNING | 部件属性没有声明为组合（composite），在语义上只是普通关联端，表达不出整体与部分的归属
+INT-001 | 0:po-sat-tlm |  | WARNING | 端口未指定类型，无法确定端口传递的信息与接口
+INT-001 | 1:po-sat-tlm |  | WARNING | 端口未指定类型，无法确定端口传递的信息与接口
+INT-001 | 2:po-sat-tlm |  | WARNING | 端口未指定类型，无法确定端口传递的信息与接口
+INT-002 | 0:po-sat-cmd |  | INFO | 当前模型中未找到该端口的语义连接，请确认是否为预留或对外端口
+INT-002 | 0:po-sat-tlm |  | INFO | 当前模型中未找到该端口的语义连接，请确认是否为预留或对外端口
+INT-002 | 1:po-sat-cmd |  | INFO | 当前模型中未找到该端口的语义连接，请确认是否为预留或对外端口
+INT-002 | 1:po-sat-tlm |  | INFO | 当前模型中未找到该端口的语义连接，请确认是否为预留或对外端口
+INT-002 | 2:po-sat-cmd |  | INFO | 当前模型中未找到该端口的语义连接，请确认是否为预留或对外端口
+INT-002 | 2:po-sat-tlm |  | INFO | 当前模型中未找到该端口的语义连接，请确认是否为预留或对外端口
+INT-003 | 0:po-adcp-in |  | ERROR | 端口指定的类型无法解析，请检查端口类型引用
+INT-003 | 0:po-adcp-out |  | ERROR | 端口指定的类型无法解析，请检查端口类型引用
+INT-003 | 0:po-pl-in |  | ERROR | 端口指定的类型无法解析，请检查端口类型引用
+INT-003 | 0:po-prop-in |  | ERROR | 端口指定的类型无法解析，请检查端口类型引用
+INT-003 | 0:po-pw-out |  | ERROR | 端口指定的类型无法解析，请检查端口类型引用
+INT-003 | 0:po-sat-cmd |  | ERROR | 端口指定的类型无法解析，请检查端口类型引用
+INT-003 | 0:po-sat-proxy |  | ERROR | 端口指定的类型无法解析，请检查端口类型引用
+INT-003 | 1:po-adcp-in |  | ERROR | 端口指定的类型无法解析，请检查端口类型引用
+INT-003 | 1:po-adcp-out |  | ERROR | 端口指定的类型无法解析，请检查端口类型引用
+INT-003 | 1:po-pl-in |  | ERROR | 端口指定的类型无法解析，请检查端口类型引用
+INT-003 | 1:po-prop-in |  | ERROR | 端口指定的类型无法解析，请检查端口类型引用
+INT-003 | 1:po-pw-out |  | ERROR | 端口指定的类型无法解析，请检查端口类型引用
+INT-003 | 1:po-sat-cmd |  | ERROR | 端口指定的类型无法解析，请检查端口类型引用
+INT-003 | 1:po-sat-proxy |  | ERROR | 端口指定的类型无法解析，请检查端口类型引用
+INT-003 | 2:po-adcp-in |  | ERROR | 端口指定的类型无法解析，请检查端口类型引用
+INT-003 | 2:po-adcp-out |  | ERROR | 端口指定的类型无法解析，请检查端口类型引用
+INT-003 | 2:po-pl-in |  | ERROR | 端口指定的类型无法解析，请检查端口类型引用
+INT-003 | 2:po-prop-in |  | ERROR | 端口指定的类型无法解析，请检查端口类型引用
+INT-003 | 2:po-pw-out |  | ERROR | 端口指定的类型无法解析，请检查端口类型引用
+INT-003 | 2:po-sat-cmd |  | ERROR | 端口指定的类型无法解析，请检查端口类型引用
+INT-003 | 2:po-sat-proxy |  | ERROR | 端口指定的类型无法解析，请检查端口类型引用
+INT-004 | 0:blk-if |  | INFO | 接口命名不符合 its<发送者>_its<接收者> 格式
+INT-004 | 1:blk-if |  | INFO | 接口命名不符合 its<发送者>_its<接收者> 格式
+INT-004 | 2:blk-if |  | INFO | 接口命名不符合 its<发送者>_its<接收者> 格式
+PKG-002 | 0:dgm-uc |  | ERROR | 用例图缺少系统边界框，无法明确系统与外部参与者的边界
+PKG-002 | 1:dgm-uc |  | ERROR | 用例图缺少系统边界框，无法明确系统与外部参与者的边界
+PKG-002 | 2:dgm-uc |  | ERROR | 用例图缺少系统边界框，无法明确系统与外部参与者的边界
+RELATION_ENDPOINT_MISSING | 0:gen-cubesat |  | ERROR | 关系缺少起点/终点：0:gen-cubesat
+RELATION_ENDPOINT_MISSING | 0:gen-microsat |  | ERROR | 关系缺少起点/终点：0:gen-microsat
+RELATION_ENDPOINT_MISSING | 0:gen-sys |  | ERROR | 关系缺少起点/终点：0:gen-sys
+RELATION_ENDPOINT_MISSING | 1:gen-cubesat |  | ERROR | 关系缺少起点/终点：1:gen-cubesat
+RELATION_ENDPOINT_MISSING | 1:gen-microsat |  | ERROR | 关系缺少起点/终点：1:gen-microsat
+RELATION_ENDPOINT_MISSING | 1:gen-sys |  | ERROR | 关系缺少起点/终点：1:gen-sys
+RELATION_ENDPOINT_MISSING | 2:gen-cubesat |  | ERROR | 关系缺少起点/终点：2:gen-cubesat
+RELATION_ENDPOINT_MISSING | 2:gen-microsat |  | ERROR | 关系缺少起点/终点：2:gen-microsat
+RELATION_ENDPOINT_MISSING | 2:gen-sys |  | ERROR | 关系缺少起点/终点：2:gen-sys
+STR-003 | 0:at-cost |  | ERROR | 属性指定的类型无法解析，请检查类型引用是否为有效的模型元素
+STR-003 | 0:at-mass |  | ERROR | 属性指定的类型无法解析，请检查类型引用是否为有效的模型元素
+STR-003 | 0:at-res |  | ERROR | 属性指定的类型无法解析，请检查类型引用是否为有效的模型元素
+STR-003 | 0:end-dl |  | ERROR | 属性指定的类型无法解析，请检查类型引用是否为有效的模型元素
+STR-003 | 0:end-pl |  | ERROR | 属性指定的类型无法解析，请检查类型引用是否为有效的模型元素
+STR-003 | 0:p-adcp |  | ERROR | 属性指定的类型无法解析，请检查类型引用是否为有效的模型元素
+STR-003 | 0:p-batt |  | ERROR | 属性指定的类型无法解析，请检查类型引用是否为有效的模型元素
+STR-003 | 0:p-panel |  | ERROR | 属性指定的类型无法解析，请检查类型引用是否为有效的模型元素
+STR-003 | 0:p-payload |  | ERROR | 属性指定的类型无法解析，请检查类型引用是否为有效的模型元素
+STR-003 | 0:p-power |  | ERROR | 属性指定的类型无法解析，请检查类型引用是否为有效的模型元素
+STR-003 | 0:p-prop |  | ERROR | 属性指定的类型无法解析，请检查类型引用是否为有效的模型元素
+STR-003 | 1:at-cost |  | ERROR | 属性指定的类型无法解析，请检查类型引用是否为有效的模型元素
+STR-003 | 1:at-mass |  | ERROR | 属性指定的类型无法解析，请检查类型引用是否为有效的模型元素
+STR-003 | 1:at-res |  | ERROR | 属性指定的类型无法解析，请检查类型引用是否为有效的模型元素
+STR-003 | 1:end-dl |  | ERROR | 属性指定的类型无法解析，请检查类型引用是否为有效的模型元素
+STR-003 | 1:end-pl |  | ERROR | 属性指定的类型无法解析，请检查类型引用是否为有效的模型元素
+STR-003 | 1:p-adcp |  | ERROR | 属性指定的类型无法解析，请检查类型引用是否为有效的模型元素
+STR-003 | 1:p-batt |  | ERROR | 属性指定的类型无法解析，请检查类型引用是否为有效的模型元素
+STR-003 | 1:p-panel |  | ERROR | 属性指定的类型无法解析，请检查类型引用是否为有效的模型元素
+STR-003 | 1:p-payload |  | ERROR | 属性指定的类型无法解析，请检查类型引用是否为有效的模型元素
+STR-003 | 1:p-power |  | ERROR | 属性指定的类型无法解析，请检查类型引用是否为有效的模型元素
+STR-003 | 1:p-prop |  | ERROR | 属性指定的类型无法解析，请检查类型引用是否为有效的模型元素
+STR-003 | 2:at-cost |  | ERROR | 属性指定的类型无法解析，请检查类型引用是否为有效的模型元素
+STR-003 | 2:at-mass |  | ERROR | 属性指定的类型无法解析，请检查类型引用是否为有效的模型元素
+STR-003 | 2:at-res |  | ERROR | 属性指定的类型无法解析，请检查类型引用是否为有效的模型元素
+STR-003 | 2:end-dl |  | ERROR | 属性指定的类型无法解析，请检查类型引用是否为有效的模型元素
+STR-003 | 2:end-pl |  | ERROR | 属性指定的类型无法解析，请检查类型引用是否为有效的模型元素
+STR-003 | 2:p-adcp |  | ERROR | 属性指定的类型无法解析，请检查类型引用是否为有效的模型元素
+STR-003 | 2:p-batt |  | ERROR | 属性指定的类型无法解析，请检查类型引用是否为有效的模型元素
+STR-003 | 2:p-panel |  | ERROR | 属性指定的类型无法解析，请检查类型引用是否为有效的模型元素
+STR-003 | 2:p-payload |  | ERROR | 属性指定的类型无法解析，请检查类型引用是否为有效的模型元素
+STR-003 | 2:p-power |  | ERROR | 属性指定的类型无法解析，请检查类型引用是否为有效的模型元素
+STR-003 | 2:p-prop |  | ERROR | 属性指定的类型无法解析，请检查类型引用是否为有效的模型元素
+rulesMatched=78
+rulesExecuted=1500
+statistics=210/132/18/300/dangling=3/dupId=0

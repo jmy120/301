@@ -1,0 +1,9 @@
+dist*/
+stage/
+runtime-win7/
+prereq/
+node_modules/
+tools/
+*.exe
+*.log
+__pycache__/

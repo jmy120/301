@@ -3,28 +3,93 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>SysML模型解析与校验系统 - 工作台</title>
+    <title>MBSE模型检验工具 - 工作台</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <div class="app">
 
-    <header class="topbar">
-        <div class="logo">🛡 SysML模型解析与校验系统 <small>工作台</small></div>
-        <nav class="topnav">
-            <a href="index.html" class="active">模型</a>
-            <a href="rule.html">规则</a>
-            <a href="result.html">结果</a>
-            <a href="tasks.html">任务</a>
+    <div class="topbar with-toolbar">
+
+    <!-- 品牌条 + 页面导航（导航为定宽标签，切页不跳位） -->
+    <header class="titlebar">
+        <span class="brand">
+            <svg class="i"><use href="#i-shield"></use></svg>
+            <b>MBSE模型检验工具</b>
+            <em class="page-tag">工作台</em>
+        </span>
+        <nav class="doctype-tabs">
+            <a href="index.html" data-workspace="index" class="active">模型</a>
+            <a href="rule.html" data-workspace="rule">规则</a>
+            <a href="result.html" data-workspace="result">结果</a>
+            <a href="tasks.html" data-workspace="tasks" class="wide">校验记录</a>
         </nav>
-        <span class="spacer" style="flex:1"></span>
-        <button id="btn-upload" class="small">📁 导入XML · 解析并校验</button>
-        <input type="file" id="file-input" accept=".xml" class="hidden">
-        <button id="btn-json" class="small">📋 粘贴解析JSON</button>
-        <button id="btn-save-task" class="small">💾 保存为任务</button>
-        <button id="btn-validate" class="small primary">▶ 开始校验</button>
-        <span class="user">admin</span>
+        <span class="spacer"></span>
     </header>
+
+    <!-- 菜单栏：菜单项直接复用工具栏按钮，避免两套逻辑 -->
+    <div class="menubar" id="menubar">
+        <div class="menu">
+            <span class="menu-title">文件</span>
+            <div class="menu-pop">
+                <button data-click="#btn-upload"><svg class="i"><use href="#i-folder"></use></svg>导入模型文件<span class="k">Ctrl+O</span></button>
+                <button data-click="#btn-json"><svg class="i"><use href="#i-paste"></use></svg>导入解析结果</button>
+                <button data-click="#btn-save-task"><svg class="i"><use href="#i-save"></use></svg>保存为校验记录<span class="k">Ctrl+S</span></button>
+                <button data-click="#btn-close-model"><svg class="i"><use href="#i-close"></use></svg>关闭当前模型</button>
+                <hr>
+                <button data-href="tasks.html"><svg class="i"><use href="#i-list"></use></svg>校验记录</button>
+            </div>
+        </div>
+        <div class="menu">
+            <span class="menu-title">校验</span>
+            <div class="menu-pop">
+                <button data-click="#btn-validate"><svg class="i"><use href="#i-play"></use></svg>开始校验<span class="k">Ctrl+Enter</span></button>
+                <button data-click="#modal-validate-builtin"><svg class="i"><use href="#i-wrench"></use></svg>仅内置结构校验</button>
+                <hr>
+                <button data-href="rule.html"><svg class="i"><use href="#i-check"></use></svg>规则库配置</button>
+            </div>
+        </div>
+        <div class="menu">
+            <span class="menu-title">视图</span>
+            <div class="menu-pop">
+                <button data-act="toggle-left"><svg class="i"><use href="#i-tree"></use></svg>收起 / 展开模型栏</button>
+                <button data-act="toggle-right"><svg class="i"><use href="#i-props"></use></svg>收起 / 展开结果栏</button>
+                <hr>
+                <button data-click="#btn-zoom-fit"><svg class="i"><use href="#i-fit"></use></svg>适应窗口</button>
+                <button data-click="#btn-zoom-100"><svg class="i"><use href="#i-box"></use></svg>实际大小</button>
+                <button data-act="layout-reset"><svg class="i"><use href="#i-refresh"></use></svg>恢复默认布局</button>
+            </div>
+        </div>
+        <div class="menu">
+            <span class="menu-title">帮助</span>
+            <div class="menu-pop">
+                <button data-act="shortcuts"><svg class="i"><use href="#i-list"></use></svg>键盘快捷键</button>
+                <button data-act="about"><svg class="i"><use href="#i-info"></use></svg>关于本系统</button>
+            </div>
+        </div>
+        <span class="spacer"></span>
+    </div>
+
+    <!-- 工具栏 -->
+    <div class="toolbar">
+        <div class="tgroup tgroup-model">
+            <label class="model-label" for="model-select"><svg class="i"><use href="#i-box"></use></svg>模型</label>
+            <select id="model-select" title="选择当前工作台载入的模型"></select>
+        </div>
+        <span class="tsep"></span>
+        <div class="tgroup">
+            <button id="btn-upload" title="导入并解析模型文件（.mdzip / .mdxml / XMI）　Ctrl+O"><svg class="i"><use href="#i-folder"></use></svg><span class="lbl">导入模型</span></button>
+            <button id="btn-json" title="导入已有的 ParsedModel JSON"><svg class="i"><use href="#i-paste"></use></svg><span class="lbl">导入解析结果</span></button>
+            <button id="btn-save-task" title="保存为校验记录　Ctrl+S"><svg class="i"><use href="#i-save"></use></svg><span class="lbl">保存记录</span></button>
+            <button id="btn-close-model" title="清空当前工作台，不删除已保存的校验记录"><svg class="i"><use href="#i-close"></use></svg><span class="lbl">关闭模型</span></button>
+        </div>
+        <span class="tsep"></span>
+        <div class="tgroup">
+            <button id="btn-validate" class="primary" title="开始校验　Ctrl+Enter"><svg class="i"><use href="#i-play"></use></svg><span class="lbl">开始校验</span></button>
+        </div>
+        <input type="file" id="file-input" accept=".xml,.mdxml,.xmi,.mdzip,.zip" multiple class="hidden" autocomplete="off" spellcheck="false">
+    </div>
+    </div><!-- /topbar -->
 
     <div class="page">
 
@@ -35,83 +100,104 @@
             <div class="left" id="left-panel">
                 <div class="box" style="flex:1;min-height:0;">
                     <div class="panel-head">
-                        <span>模型结构</span>
+                        <span><svg class="i"><use href="#i-tree"></use></svg>模型结构</span>
                         <span class="tools">
-                            <button class="icon-btn" id="btn-left-collapse" title="收起/展开">◀</button>
+                            <button class="icon-btn" id="btn-left-collapse" title="收起/展开模型栏"><svg class="i"><use href="#i-chevL"></use></svg></button>
                         </span>
                     </div>
                     <div id="left-body">
-                        <input class="search" id="tree-search" placeholder="搜索模型元素">
+                        <input class="search" id="tree-search" placeholder="搜索元素 / 关系 / 图" autocomplete="off" spellcheck="false">
                         <div class="tabs">
                             <span class="active" data-ltab="tree">模型树</span>
                             <span data-ltab="stats">统计</span>
                             <span data-ltab="info">信息</span>
                         </div>
-                        <div class="tree-wrap" id="tree-wrap"></div>
+                        <div class="tree-wrap" id="tree-wrap" data-ctx="tree"></div>
                         <div class="tab-pane" id="ltab-stats" style="display:none;padding:6px 0;"></div>
                         <div class="tab-pane" id="ltab-info" style="display:none;padding:6px 0;"></div>
                     </div>
                 </div>
             </div>
-            <div class="splitter-v" id="split-left" title="拖动调整左右边界"></div>
+            <div class="splitter-v" id="split-left" title="拖动调整模型栏宽度"></div>
 
-            <!-- 中间：图查看器 -->
+            <!-- 中间：图查看器（多标签） -->
             <div class="center" id="center-panel">
                 <div class="box" style="flex:1;min-height:0;">
-                    <div class="panel-head">
-                        <span id="viewer-title">图查看器 <span class="muted">点击左侧模型树中的图或元素查看</span></span>
-                        <span class="tools viewer-toolbar" style="border:none;height:auto;background:transparent;padding:0;">
-                            <button class="small" id="btn-zoom-in" title="放大">🔍+</button>
-                            <button class="small" id="btn-zoom-out" title="缩小">🔍−</button>
-                            <button class="small" id="btn-zoom-fit" title="适应窗口">⤢ 适应</button>
-                            <button class="small" id="btn-zoom-100" title="实际大小">100%</button>
+                    <div class="doctabs-shell"><button type="button" class="doctab-scroll" id="doc-scroll-left" title="向前翻图" aria-label="向前翻图"><svg class="i"><use href="#i-chevL"></use></svg></button><div class="doctabs" id="doc-tabs" data-ctx="docs"></div><button type="button" class="doctab-scroll" id="doc-scroll-right" title="向后翻图" aria-label="向后翻图"><svg class="i"><use href="#i-chevR"></use></svg></button></div>
+                    <div class="canvas-cap"><span id="viewer-title">图查看器</span><span class="canvas-zoom">
+                    <span class="viewer-adjust-tools" role="group" aria-label="临时调整视图">
+                        <button id="btn-adjust-view" type="button" aria-pressed="false" disabled title="拖动元素或线段；双击线添加折弯，双击折点删除；Alt 暂停吸附，Esc 取消">调整视图</button>
+                        <button id="btn-adjust-undo" type="button" disabled title="撤销上一次调整（画布内 Ctrl+Z）">撤销</button>
+                        <button id="btn-adjust-redo" type="button" disabled title="重做上一次调整（画布内 Ctrl+Y）">重做</button>
+                        <button id="btn-adjust-reset" type="button" disabled title="清除当前图的临时调整">恢复原图</button>
+                        <span id="view-adjust-status" role="status" aria-live="polite">原始布局</span>
+                    </span>
+                            <button id="btn-error-marks" type="button" aria-pressed="true" title="关闭后仅在点击问题时显示对应等级标记">关闭错误常亮</button>
+                            <button id="btn-zoom-in" title="放大" aria-label="放大"><svg class="i"><use href="#i-zoomin"></use></svg></button>
+                            <button id="btn-zoom-out" title="缩小" aria-label="缩小"><svg class="i"><use href="#i-zoomout"></use></svg></button>
+                            <button id="btn-zoom-fit" title="适应窗口" aria-label="适应窗口"><svg class="i"><use href="#i-fit"></use></svg></button>
+                            <button id="btn-zoom-100" title="实际大小" aria-label="实际大小"><svg class="i"><use href="#i-box"></use></svg></button>
                             <span class="zoom-info" id="zoom-info"></span>
-                        </span>
-                    </div>
-                    <div class="viewer" id="viewer">
+                        </span></div>
+                    <div class="viewer" id="viewer" data-ctx="viewer">
                         <div class="empty-hint" id="viewer-empty">
-                            <div class="big">🗺</div>
-                            <div>从左侧模型树选择一个图或元素</div>
-                            <div class="muted">支持滚轮缩放、拖拽平移</div>
+                            <svg class="i big"><use href="#i-diagram"></use></svg>
+                            <div>点击左侧模型树中的图或元素</div>
+                            <div class="muted">滚轮缩放 · 拖拽平移 · 双击画布复位</div>
                         </div>
                         <div class="viewer-stage" id="viewer-stage" style="display:none">
-                            <img id="viewer-img" src="img/diagram.png" alt="模型图">
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="splitter-v" id="split-right" title="拖动调整左右边界"></div>
+            <div class="splitter-v" id="split-right" title="拖动调整结果栏宽度"></div>
 
-            <!-- 右侧：校验结果 -->
+            <!-- 右侧：属性 + 校验结果 -->
             <div class="right" id="right-panel">
                 <div class="box" style="flex:1;min-height:0;">
-                    <div class="panel-head">
-                        <span>校验结果</span>
-                        <span class="tools">
-                            <button class="icon-btn" id="btn-right-collapse" title="收起/展开">▶</button>
-                        </span>
-                    </div>
                     <div id="right-body">
                         <div class="tabs">
-                            <span class="active" data-rtab="issues">校验结果</span>
-                            <span data-rtab="rules">规则命中</span>
+                            <span class="active" data-rtab="props">属性</span>
+                            <span data-rtab="issues">校验结果</span>
+                            <span data-rtab="rules">规则统计</span>
                             <span data-rtab="log">执行日志</span>
+                            <button class="icon-btn right-collapse" id="btn-right-collapse" title="收起/展开结果栏" aria-label="收起/展开结果栏"><svg class="i"><use href="#i-chevR"></use></svg></button>
                         </div>
-                        <div class="tab-pane active" id="rtab-issues">
+                        <div class="tab-pane active" id="rtab-props" data-ctx="props"></div>
+                        <div class="tab-pane" id="rtab-issues">
+                            <!-- 搜索 + 级别筛选 + 命中计数（原先这里是「本栏较窄，已折叠…」的纯说明文字） -->
+                            <div class="issues-bar" id="issues-bar" hidden>
+                                <span class="iss-search">
+                                    <input id="issue-search" type="text" placeholder="搜索描述 / 元素 / 编号"
+                                           autocomplete="off" spellcheck="false" aria-label="搜索校验问题">
+                                    <button type="button" class="iss-clear" id="issue-search-clear" title="清除搜索" hidden>&times;</button>
+                                </span>
+                                <select id="issue-sev" class="iss-sev" title="按问题级别筛选" aria-label="按问题级别筛选">
+                                    <option value="all">全部</option>
+                                    <option value="BLOCKER">阻断</option>
+                                    <option value="ERROR">错误</option>
+                                    <option value="WARNING">警告</option>
+                                    <option value="INFO">提示</option>
+                                </select>
+                                <select id="issue-source" class="iss-sev iss-source" title="按问题来源筛选" aria-label="按问题来源筛选">
+                                    <option value="all">全部来源</option>
+                                    <option value="rule">规则命中</option>
+                                    <option value="builtin">结构诊断</option>
+                                    <option value="parser">解析诊断</option>
+                                </select>
+                                <span class="iss-count" id="issue-count"></span>
+                                <span class="issue-source-counts" id="issue-source-counts" aria-label="规则与诊断计数"></span>
+                            </div>
                             <div class="table-wrap">
+                                <!-- 列集按面板宽度自适应（宽 6 列 / 窄 2 列），表头与行由 app.js 的 issueTier 一起生成 -->
                                 <table class="fixed">
-                                    <thead>
-                                    <tr>
-                                        <th style="width:52px">级别</th>
-                                        <th class="left">问题描述</th>
-                                    </tr>
-                                    </thead>
-                                    <tbody id="issues-body"></tbody>
+                                    <thead id="issues-head"></thead>
+                                    <tbody id="issues-body" data-ctx="issues"></tbody>
                                 </table>
                             </div>
                         </div>
                         <div class="tab-pane" id="rtab-rules"></div>
-                        <div class="tab-pane" id="rtab-log"></div>
+                        <div class="tab-pane" id="rtab-log" style="overflow:auto;"></div>
                     </div>
                 </div>
             </div>
@@ -119,26 +205,137 @@
 
         <!-- 底部状态栏 -->
         <div class="statusbar" id="statusbar">
-            <span class="chip" id="sb-model">模型：<b>-</b></span>
             <span class="chip" id="sb-counts">元素 <b>0</b> · 关系 <b>0</b> · 图 <b>0</b> · 视图 <b>0</b></span>
+            <span class="chip" id="sb-sel">未选中对象</span>
+            <span class="chip hidden" id="sb-jobs"></span>
             <span class="spacer"></span>
             <span class="chip" id="sb-sev"></span>
+            <span class="chip" id="sb-build"></span>
             <span class="chip" id="sb-time"></span>
         </div>
     </div>
 </div>
 
-<!-- 粘贴解析 JSON 弹窗 -->
+<!-- 导入模型弹窗：选择文件 → 解析中 → 解析完成 -->
+<div class="modal-mask" id="import-modal">
+    <div class="modal modal-import">
+        <header>
+            <svg class="i"><use href="#i-folder"></use></svg>导入模型文件
+            <span class="muted" id="import-phase-label">第 1 步 / 共 3 步</span>
+        </header>
+        <div class="modal-body">
+            <ol class="imp-steps" id="imp-steps">
+                <li data-step="pick"><span class="n">1</span>导入 XML 文件</li>
+                <li data-step="run"><span class="n">2</span>开始解析</li>
+                <li data-step="done"><span class="n">3</span>解析完成</li>
+            </ol>
+
+            <!-- 第 1 步：选择文件（支持多选，每个文件是一个独立解析任务） -->
+            <section class="imp-pane" id="imp-pane-pick">
+                <div class="dropzone" id="imp-drop" tabindex="0" role="button" aria-label="选择或拖放模型文件">
+                    <div class="dz-main">
+                        <svg class="i"><use href="#i-folder"></use></svg>
+                        <div>
+                            <div class="dz-title">将模型文件拖放到这里</div>
+                            <div class="dz-subtitle">或点击此区域，从电脑中选择一个或多个文件</div>
+                        </div>
+                    </div>
+                    <span class="dz-action">选择文件</span>
+                </div>
+                <div class="imp-formats"><span>支持 MagicDraw 导出格式</span><b>.mdzip</b><b>.mdxml</b><b>.xml</b><b>.xmi</b></div>
+                <div class="imp-filelist hidden" id="imp-filelist"></div>
+            </section>
+
+            <!-- 第 2 步：解析中（每个任务一张进度卡，含真实/预估标注） -->
+            <section class="imp-pane hidden" id="imp-pane-run">
+                <div class="imp-working">
+                    <span class="spinner"></span>
+                    <div>
+                        <div class="wk-title" id="imp-run-title">正在解析…</div>
+                        <div class="muted" id="imp-run-sub">解析期间可以关闭本窗口，任务会继续跑；点状态栏的「解析中」芯片可回到这里</div>
+                    </div>
+                </div>
+                <div class="imp-jobs" id="imp-jobs"></div>
+            </section>
+
+            <!-- 第 3 步：解析完成 / 失败 -->
+            <section class="imp-pane hidden" id="imp-pane-done">
+                <div class="imp-banner hidden" id="imp-banner"></div>
+                <div id="imp-summary"></div>
+                <div class="imp-jobs" id="imp-jobs-done"></div>
+            </section>
+        </div>
+        <footer>
+            <span class="muted" id="imp-hint"></span>
+            <button id="imp-again" class="hidden"><svg class="i"><use href="#i-refresh"></use></svg><span class="lbl">重新导入</span></button>
+            <button id="imp-close">关闭</button>
+            <button id="imp-start" class="primary" disabled><svg class="i"><use href="#i-play"></use></svg><span class="lbl">开始解析</span></button>
+        </footer>
+    </div>
+</div>
+
+<div class="modal-mask" id="validation-scope-modal">
+    <div class="modal modal-category modal-scope">
+        <header><svg class="i"><use href="#i-tree"></use></svg><span>选择校验范围</span></header>
+        <div class="modal-body">
+            <p class="category-intro">左侧项目树独立于工作台展开状态。添加包会包含包内全部对象；添加其他对象时，也会列出其所在图的关联规则。</p>
+            <div class="scope-toolbar">
+                <input id="validation-scope-search" type="search" placeholder="搜索名称、限定名、类型或 ID" autocomplete="off">
+            </div>
+            <div class="category-selection-bar scope-selection-bar">
+                <span class="category-selection-count" id="validation-scope-count"></span>
+            </div>
+            <div class="scope-columns">
+                <section class="scope-pane"><div class="scope-pane-head">模型项目树</div><div class="scope-tree" id="validation-scope-tree"></div></section>
+                <div class="scope-actions"><button type="button" id="validation-scope-add" title="添加到已选范围" aria-label="添加到已选范围">添加&nbsp;›</button></div>
+                <section class="scope-pane"><div class="scope-pane-head">已选校验对象</div><div class="scope-element-list" id="validation-scope-list"><div class="scope-empty">尚未添加对象</div></div></section>
+            </div>
+        </div>
+        <footer>
+            <button id="validation-scope-cancel">取消</button>
+            <button id="validation-scope-next" class="primary"><span>下一步：选择规则</span><svg class="i"><use href="#i-chevR"></use></svg></button>
+        </footer>
+    </div>
+</div>
+
+<div class="modal-mask" id="validation-category-modal">
+    <div class="modal modal-category">
+        <header><svg class="i"><use href="#i-play"></use></svg><span>选择校验规则</span></header>
+        <div class="modal-body">
+            <p class="category-intro">已根据校验对象筛出可执行规则，并按规则类别分组。关联图规则会检查所选对象所在的图；结构完整性检查始终覆盖完整模型。</p>
+            <div class="category-selection-bar">
+                <span class="category-selection-count" id="validation-category-count">正在计算适用规则…</span>
+                <span class="spacer"></span>
+                <button type="button" id="validation-category-all" class="small">全选</button>
+                <button type="button" id="validation-category-clear" class="small">清空</button>
+            </div>
+            <div class="category-options">
+                <div id="validation-category-list" class="validation-category-list">正在加载适用规则…</div>
+                <label class="category-option category-option-structure"><input type="checkbox" value="__builtin__"><span>仅运行结构完整性检查</span></label>
+            </div>
+            <div id="validation-progress" class="validation-progress" hidden aria-live="polite">
+                <div class="validation-progress-track"><span></span></div>
+                <div id="validation-progress-label">正在校验…</div>
+            </div>
+        </div>
+        <footer>
+            <button id="validation-category-cancel">取消</button>
+            <button id="validation-category-run" class="primary" disabled><svg class="i"><use href="#i-play"></use></svg><span>开始校验</span></button>
+        </footer>
+    </div>
+</div>
+
+<!-- 导入解析结果弹窗 -->
 <div class="modal-mask" id="json-modal">
     <div class="modal">
-        <header>粘贴解析 JSON（ParsedModel 结构）</header>
+        <header><svg class="i"><use href="#i-paste"></use></svg>导入解析结果（JSON）</header>
         <div class="modal-body">
             <div class="toolbar-inline" style="margin-bottom:8px;">
-                <button id="modal-sample">📄 载入示例JSON</button>
-                <button id="modal-validate" class="primary">▶ 开始校验</button>
-                <button id="modal-validate-builtin">🔧 仅结构校验</button>
+                <button id="modal-sample"><svg class="i"><use href="#i-diagram"></use></svg>载入示例JSON</button>
+                <button id="modal-validate" class="primary"><svg class="i"><use href="#i-play"></use></svg><span class="lbl">开始校验</span></button>
+                <button id="modal-validate-builtin"><svg class="i"><use href="#i-wrench"></use></svg><span class="lbl">仅结构校验</span></button>
             </div>
-            <textarea id="json-input" class="modal-json" spellcheck="false" placeholder='在此粘贴解析 JSON，例如：&#10;{&#10;  "id": "模型ID",&#10;  "source": { "fileName": "test1.xml", ... },&#10;  "elements": [...],&#10;  "relations": [...],&#10;  "diagrams": [...],&#10;  "views": [...],&#10;  "issues": [...],&#10;  "statistics": { ... }&#10;}'></textarea>
+            <textarea id="json-input" class="modal-json" spellcheck="false" placeholder='在此粘贴 ParsedModel JSON，例如：&#10;{&#10;  "id": "模型ID",&#10;  "source": { "fileName": "test1.xml", ... },&#10;  "elements": [...],&#10;  "relations": [...],&#10;  "diagrams": [...],&#10;  "views": [...],&#10;  "issues": [...],&#10;  "statistics": { ... }&#10;}'></textarea>
         </div>
         <footer>
             <span class="muted" id="json-modal-hint"></span>
@@ -149,6 +346,8 @@
 
 <script src="js/api.js"></script>
 <script src="js/common.js"></script>
+<script src="js/workspace.js"></script>
+<script src="js/diagram-layout.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

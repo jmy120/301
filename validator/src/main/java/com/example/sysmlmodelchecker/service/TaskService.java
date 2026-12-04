@@ -142,7 +142,7 @@ public class TaskService {
 
     public ValidationTask requireTask(Long id) {
         if (id == null) {
-            throw new IllegalArgumentException("任务ID不能为空");
+            throw new IllegalArgumentException("校验记录 ID 不能为空");
         }
         return taskRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("任务不存在：" + id));

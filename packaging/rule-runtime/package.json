@@ -1,0 +1,10 @@
+{
+  "name": "sysml-restricted-rule-runtime",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline, allowlisted dependencies for SysML validation scripts",
+  "dependencies": {
+    "dayjs": "1.11.19",
+    "lodash": "4.17.21"
+  }
+}

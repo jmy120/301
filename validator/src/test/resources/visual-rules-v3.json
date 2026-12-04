@@ -1,0 +1,62 @@
+[
+  {
+    "id": "name",
+    "targetType": "Block",
+    "script": "/* 可视化规则定义\n{\n  \"version\": 3,\n  \"steps\": [],\n  \"conditions\": [\n    {\n      \"field\": \"name\",\n      \"op\": \"notEmpty\"\n    }\n  ],\n  \"groups\": [],\n  \"join\": \"AND\",\n  \"aggregate\": \"exists\",\n  \"countOp\": \"gt\",\n  \"countValue\": 0,\n  \"appliesMetaClass\": \"Block\",\n  \"outcome\": \"pass\"\n}\n*/\nfunction main(element, context) {\n    if (!ruleIsType(element, \"Block\")) return true;\n\n    return String(element?.name ?? \"\").trim() !== \"\";\n}"
+  },
+  {
+    "id": "portType",
+    "targetType": "Port",
+    "script": "/* 可视化规则定义\n{\n  \"version\": 3,\n  \"steps\": [],\n  \"conditions\": [\n    {\n      \"field\": \"type\",\n      \"op\": \"notEmpty\"\n    }\n  ],\n  \"groups\": [],\n  \"join\": \"AND\",\n  \"aggregate\": \"exists\",\n  \"countOp\": \"gt\",\n  \"countValue\": 0,\n  \"appliesMetaClass\": \"Port\",\n  \"outcome\": \"pass\"\n}\n*/\nfunction main(element, context) {\n    if (!ruleIsType(element, \"Port\")) return true;\n\n    return String(element?.type ?? \"\").trim() !== \"\";\n}"
+  },
+  {
+    "id": "validType",
+    "targetType": "Property",
+    "script": "/* 可视化规则定义\n{\n  \"version\": 3,\n  \"steps\": [],\n  \"conditions\": [\n    {\n      \"field\": \"type\",\n      \"op\": \"referenceValid\"\n    }\n  ],\n  \"groups\": [],\n  \"join\": \"AND\",\n  \"aggregate\": \"exists\",\n  \"countOp\": \"gt\",\n  \"countValue\": 0,\n  \"appliesMetaClass\": \"Property\",\n  \"outcome\": \"pass\"\n}\n*/\nfunction main(element, context) {\n    if (!ruleIsType(element, \"Property\")) return true;\n\n    return ruleReferencesValid(element?.type, context);\n}"
+  },
+  {
+    "id": "duplicate",
+    "targetType": "Model Element",
+    "script": "/* 可视化规则定义\n{\n  \"version\": 3,\n  \"steps\": [],\n  \"conditions\": [\n    {\n      \"field\": \"name\",\n      \"op\": \"duplicateTypedSiblingName\"\n    }\n  ],\n  \"groups\": [],\n  \"join\": \"AND\",\n  \"aggregate\": \"exists\",\n  \"countOp\": \"gt\",\n  \"countValue\": 0,\n  \"outcome\": \"issue\"\n}\n*/\nfunction main(element, context) {\n    return !(element.name != null && String(element.name).trim() !== \"\" && Number(((context.typedSiblingNameCount || {})[String(element.ownerId)] || {})[String(element.siblingNameKey)] || 0) > 1);\n}"
+  },
+  {
+    "id": "requirement",
+    "targetType": "Requirement",
+    "script": "/* 可视化规则定义\n{\n  \"version\": 3,\n  \"steps\": [],\n  \"conditions\": [\n    {\n      \"field\": \"text\",\n      \"op\": \"notEmpty\"\n    }\n  ],\n  \"groups\": [],\n  \"join\": \"AND\",\n  \"aggregate\": \"exists\",\n  \"countOp\": \"gt\",\n  \"countValue\": 0,\n  \"appliesMetaClass\": \"Requirement\",\n  \"outcome\": \"pass\"\n}\n*/\nfunction main(element, context) {\n    if (!ruleIsType(element, \"Requirement\")) return true;\n\n    return String(element?.text ?? \"\").trim() !== \"\";\n}"
+  },
+  {
+    "id": "diagramBlock",
+    "targetType": "Block Definition Diagram",
+    "script": "/* 可视化规则定义\n{\n  \"version\": 3,\n  \"steps\": [\n    {\n      \"kind\": \"diagramElements\",\n      \"targetType\": \"Block\"\n    }\n  ],\n  \"conditions\": [],\n  \"groups\": [],\n  \"join\": \"AND\",\n  \"aggregate\": \"exists\",\n  \"countOp\": \"gt\",\n  \"countValue\": 0,\n  \"outcome\": \"pass\"\n}\n*/\nfunction main(element, context) {\n\n    var nodes = [element];\n    nodes = ruleQuery(nodes, context, {\"kind\":\"diagramElements\",\"targetType\":\"Block\"});\n\n    return nodes.length > 0;\n}"
+  },
+  {
+    "id": "blockPort",
+    "targetType": "Block",
+    "script": "/* 可视化规则定义\n{\n  \"version\": 3,\n  \"steps\": [\n    {\n      \"kind\": \"children\",\n      \"targetType\": \"Port\"\n    }\n  ],\n  \"conditions\": [],\n  \"groups\": [],\n  \"join\": \"AND\",\n  \"aggregate\": \"exists\",\n  \"countOp\": \"gt\",\n  \"countValue\": 0,\n  \"appliesMetaClass\": \"Block\",\n  \"outcome\": \"pass\"\n}\n*/\nfunction main(element, context) {\n    if (!ruleIsType(element, \"Block\")) return true;\n\n    var nodes = [element];\n    nodes = ruleQuery(nodes, context, {\"kind\":\"children\",\"targetType\":\"Port\"});\n\n    return nodes.length > 0;\n}"
+  },
+  {
+    "id": "allPorts",
+    "targetType": "Block",
+    "script": "/* 可视化规则定义\n{\n  \"version\": 3,\n  \"steps\": [\n    {\n      \"kind\": \"children\",\n      \"targetType\": \"Port\"\n    }\n  ],\n  \"conditions\": [\n    {\n      \"field\": \"type\",\n      \"op\": \"notEmpty\"\n    }\n  ],\n  \"groups\": [],\n  \"join\": \"AND\",\n  \"aggregate\": \"all\",\n  \"countOp\": \"gt\",\n  \"countValue\": 0,\n  \"appliesMetaClass\": \"Block\",\n  \"outcome\": \"pass\"\n}\n*/\nfunction main(element, context) {\n    if (!ruleIsType(element, \"Block\")) return true;\n\n    var nodes = [element];\n    nodes = ruleQuery(nodes, context, {\"kind\":\"children\",\"targetType\":\"Port\"});\n\n    return nodes.length > 0 && nodes.every(item => String(item?.type ?? \"\").trim() !== \"\");\n}"
+  },
+  {
+    "id": "outgoing",
+    "targetType": "Action",
+    "script": "/* 可视化规则定义\n{\n  \"version\": 3,\n  \"steps\": [\n    {\n      \"kind\": \"relations\",\n      \"relationType\": \"ControlFlow\",\n      \"direction\": \"out\"\n    }\n  ],\n  \"conditions\": [],\n  \"groups\": [],\n  \"join\": \"AND\",\n  \"aggregate\": \"count\",\n  \"countOp\": \"lte\",\n  \"countValue\": 1,\n  \"appliesMetaClass\": \"Action\",\n  \"outcome\": \"pass\"\n}\n*/\nfunction main(element, context) {\n    if (!ruleIsType(element, \"Action\")) return true;\n\n    var nodes = [element];\n    nodes = ruleQuery(nodes, context, {\"kind\":\"relations\",\"relationType\":\"ControlFlow\",\"direction\":\"out\"});\n\n    return nodes.length <= 1;\n}"
+  },
+  {
+    "id": "association",
+    "targetType": "Property",
+    "script": "/* 可视化规则定义\n{\n  \"version\": 3,\n  \"steps\": [],\n  \"conditions\": [\n    {\n      \"field\": \"name\",\n      \"op\": \"notEmpty\"\n    }\n  ],\n  \"groups\": [],\n  \"join\": \"AND\",\n  \"aggregate\": \"exists\",\n  \"countOp\": \"gt\",\n  \"countValue\": 0,\n  \"appliesMetaClass\": \"Property\",\n  \"applicability\": {\n    \"conditions\": [\n      {\n        \"field\": \"association\",\n        \"op\": \"notEmpty\"\n      }\n    ]\n  },\n  \"outcome\": \"pass\"\n}\n*/\nfunction main(element, context) {\n    if (!ruleIsType(element, \"Property\")) return true;\n    if (!(String(element?.association ?? \"\").trim() !== \"\")) return true;\n\n    return String(element?.name ?? \"\").trim() !== \"\";\n}"
+  },
+  {
+    "id": "camelCase",
+    "targetType": "Action",
+    "script": "/* 可视化规则定义\n{\n  \"version\": 3,\n  \"steps\": [],\n  \"conditions\": [\n    {\n      \"field\": \"name\",\n      \"op\": \"matches\",\n      \"value\": \"^[a-z][A-Za-z0-9]*$\"\n    }\n  ],\n  \"groups\": [],\n  \"join\": \"AND\",\n  \"aggregate\": \"exists\",\n  \"countOp\": \"gt\",\n  \"countValue\": 0,\n  \"appliesMetaClass\": \"Action\",\n  \"outcome\": \"pass\"\n}\n*/\nfunction main(element, context) {\n    if (!ruleIsType(element, \"Action\")) return true;\n\n    return new RegExp(\"^[a-z][A-Za-z0-9]*$\").test(String(element?.name ?? \"\"));\n}"
+  },
+  {
+    "id": "multiplicity",
+    "targetType": "Property",
+    "script": "/* 可视化规则定义\n{\n  \"version\": 3,\n  \"steps\": [],\n  \"conditions\": [\n    {\n      \"field\": \"upper\",\n      \"op\": \"equals\",\n      \"value\": \"*\"\n    }\n  ],\n  \"groups\": [\n    {\n      \"conditions\": [\n        {\n          \"field\": \"upper\",\n          \"op\": \"greaterOrEqual\",\n          \"valueSource\": \"field\",\n          \"value\": \"lower\"\n        }\n      ]\n    }\n  ],\n  \"join\": \"OR\",\n  \"aggregate\": \"exists\",\n  \"countOp\": \"gt\",\n  \"countValue\": 0,\n  \"appliesMetaClass\": \"Property\",\n  \"outcome\": \"pass\"\n}\n*/\nfunction main(element, context) {\n    if (!ruleIsType(element, \"Property\")) return true;\n\n    return (String(element?.upper ?? \"\") === String(\"*\" ?? \"\")) || (element?.upper != null && String(element?.upper).trim() !== \"\" && Number.isFinite(Number(element?.upper)) && element?.lower != null && String(element?.lower).trim() !== \"\" && Number.isFinite(Number(element?.lower)) && Number(element?.upper) >= Number(element?.lower));\n}"
+  }
+]

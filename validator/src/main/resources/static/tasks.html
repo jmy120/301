@@ -3,86 +3,122 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>SysML模型解析与校验系统 - 校验任务</title>
+    <title>MBSE模型检验工具 - 校验记录</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <div class="app">
 
-<header class="topbar">
-    <div class="logo">🛡 SysML模型解析与校验系统 <small>校验任务</small></div>
-    <nav class="topnav">
+    <div class="topbar nav-only">
+
+<header class="titlebar">
+    <span class="brand">
+        <svg class="i"><use href="#i-shield"></use></svg>
+        <b>MBSE模型检验工具</b>
+        <em class="page-tag">校验记录</em>
+    </span>
+    <nav class="doctype-tabs">
         <a href="index.html">模型</a>
         <a href="rule.html">规则</a>
         <a href="result.html">结果</a>
-        <a href="tasks.html" class="active">任务</a>
+        <a href="tasks.html" class="active wide">校验记录</a>
     </nav>
-    <span class="spacer" style="flex:1"></span>
-    <span class="muted" id="tasks-topbar-hint">校验历史 · 模型/规则/结果快照 · 报告导出</span>
-    <button id="btn-back" class="small">← 返回工作台</button>
+    <span class="spacer"></span>
 </header>
 
+<div class="menubar" id="menubar">
+    <div class="menu">
+        <span class="menu-title">记录</span>
+        <div class="menu-pop">
+            <button data-click="#btn-search"><svg class="i"><use href="#i-search"></use></svg>查询</button>
+            <button data-click="#btn-reset"><svg class="i"><use href="#i-refresh"></use></svg>重置条件</button>
+            <hr>
+            <button data-href="index.html"><svg class="i"><use href="#i-play"></use></svg>在工作台发起新校验</button>
+        </div>
+    </div>
+    <div class="menu">
+        <span class="menu-title">模型</span>
+        <div class="menu-pop">
+            <button data-click="#btn-back"><svg class="i"><use href="#i-tree"></use></svg>返回工作台</button>
+            <button data-href="result.html"><svg class="i"><use href="#i-list"></use></svg>查看校验结果</button>
+            <button data-href="rule.html"><svg class="i"><use href="#i-check"></use></svg>规则库配置</button>
+        </div>
+    </div>
+    <div class="menu">
+        <span class="menu-title">帮助</span>
+        <div class="menu-pop">
+            <button data-act="shortcuts"><svg class="i"><use href="#i-list"></use></svg>键盘快捷键</button>
+            <button data-act="about"><svg class="i"><use href="#i-info"></use></svg>关于本系统</button>
+        </div>
+    </div>
+    <span class="spacer"></span>
+</div>
+    </div><!-- /topbar -->
+
 <div class="toolbar">
-    <select id="filt-status" style="width:110px;">
-        <option value="">全部状态</option>
-        <option value="PENDING">待执行</option>
-        <option value="RUNNING">执行中</option>
-        <option value="SUCCESS">成功</option>
-        <option value="FAILED">失败</option>
-        <option value="CANCELLED">已取消</option>
-    </select>
-    <input id="keyword" placeholder="搜索任务名称/模型文件名" style="width:220px;">
-    <button id="btn-search" class="primary">🔍 查询</button>
-    <button id="btn-reset">重置</button>
-    <span style="flex:1"></span>
-    <span class="muted" id="tasks-hint">在工作台「▶ 开始校验」后可将结果保存为任务</span>
+    <div class="tgroup">
+        <select id="filt-status" style="width:110px;">
+            <option value="">全部状态</option>
+            <option value="PENDING">待执行</option>
+            <option value="RUNNING">执行中</option>
+            <option value="SUCCESS">成功</option>
+            <option value="FAILED">失败</option>
+            <option value="CANCELLED">已取消</option>
+        </select>
+        <input id="keyword" placeholder="搜索记录名称/模型文件名" style="width:220px;" autocomplete="off" spellcheck="false">
+        <button id="btn-search" class="primary" title="查询"><svg class="i"><use href="#i-search"></use></svg><span class="lbl">查询</span></button>
+        <button id="btn-reset" title="重置筛选"><svg class="i"><use href="#i-refresh"></use></svg><span class="lbl">重置</span></button>
+    </div>
+    <span class="spacer"></span>
+    <span class="muted" id="tasks-hint">在工作台「开始校验」后可将结果保存为校验记录</span>
+    <button id="btn-back" class="small" title="返回工作台"><svg class="i"><use href="#i-chevL"></use></svg><span class="lbl">返回工作台</span></button>
 </div>
 
 <div class="page">
-    <div class="box" style="flex:1;display:flex;flex-direction:column;min-height:0;">
+    <div class="box" style="flex:1;display:flex;flex-direction:column;min-height:0;margin:6px;">
         <div class="panel-head">
-            <span>任务列表 <span class="muted" id="task-count"></span></span>
-            <span class="muted" id="page-info"></span>
+            <span><svg class="i"><use href="#i-layers"></use></svg>校验记录 <span class="muted" id="task-count" aria-live="polite"></span></span>
+            <span class="muted" id="page-info" aria-live="polite"></span>
         </div>
         <div class="table-wrap">
-            <table class="fixed">
+            <table class="fixed tasks-table">
                 <thead>
                 <tr>
-                    <th style="width:64px">ID</th>
-                    <th class="left">任务名称</th>
-                    <th class="left" style="width:150px">模型文件</th>
-                    <th style="width:70px">状态</th>
-                    <th style="width:60px">问题数</th>
-                    <th style="width:130px">严重程度</th>
-                    <th style="width:70px">耗时</th>
-                    <th style="width:140px">创建时间</th>
-                    <th style="width:150px">操作</th>
+                    <th style="width:4.5%">ID</th>
+                    <th class="left" style="width:13%">记录名称</th>
+                    <th class="left" style="width:13%">模型文件</th>
+                    <th style="width:7%">状态</th>
+                    <th style="width:6.5%">问题数</th>
+                    <th style="width:15%">严重程度</th>
+                    <th style="width:7%">耗时</th>
+                    <th style="width:12%">创建时间</th>
+                    <th class="op-head">操作</th>
                 </tr>
                 </thead>
-                <tbody id="task-body"></tbody>
+                <tbody id="task-body" data-ctx="tasks"></tbody>
             </table>
         </div>
         <div class="pager">
-            <button id="page-prev">◀ 上一页</button>
-            <button id="page-next">下一页 ▶</button>
+            <button id="page-prev"><svg class="i"><use href="#i-chevL"></use></svg><span class="lbl">上一页</span></button>
+            <button id="page-next"><span class="lbl">下一页</span><svg class="i"><use href="#i-chevR"></use></svg></button>
         </div>
     </div>
 </div>
 
 </div>
 
-<!-- 任务详情弹窗 -->
+<!-- 校验记录详情弹窗 -->
 <div class="modal-mask" id="detail-modal">
     <div class="modal" style="width:860px;">
-        <header>任务详情 <span class="muted" id="detail-title"></span></header>
+        <header><svg class="i"><use href="#i-info"></use></svg>校验记录详情 <span class="muted" id="detail-title"></span></header>
         <div class="modal-body" id="detail-body" style="max-height:70vh;"></div>
         <footer>
             <span class="muted" id="detail-hint"></span>
-            <button id="detail-rerun" class="green">↻ 重跑</button>
+            <button id="detail-rerun" class="green"><svg class="i"><use href="#i-refresh"></use></svg>重跑</button>
             <span class="toolbar-inline" style="gap:6px;">
-                <button id="report-html">🖨 HTML报告</button>
-                <button id="report-word">⬇ 导出Word</button>
-                <button id="report-json">⬇ 导出JSON</button>
+                <button id="report-html"><svg class="i"><use href="#i-print"></use></svg>HTML报告</button>
+                <button id="report-word" title="导出为 Word 文档，可自选保存位置"><svg class="i"><use href="#i-download"></use></svg><span class="lbl">导出Word</span></button>
+                <button id="report-json" title="导出为 JSON 文件，可自选保存位置"><svg class="i"><use href="#i-download"></use></svg><span class="lbl">导出JSON</span></button>
             </span>
             <button id="detail-close">关闭</button>
         </footer>
@@ -91,6 +127,8 @@
 
 <script src="js/api.js"></script>
 <script src="js/common.js"></script>
+<script src="js/workspace.js"></script>
 <script src="js/tasks.js"></script>
 </body>
 </html>
+

@@ -31,6 +31,21 @@ public class ValidationRule {
     @Column(nullable = false, length = 128)
     private String ruleName;
 
+    /**
+     * 规则内容：用自然语言说明这条规则到底查什么、怎么判、为什么这样判。
+     *
+     * <p>为什么单独立一个字段（2026-10-22 领导提出）：规则名称只够表达简单规则
+     * （「Block名称不能为空」一眼就懂），一旦规则涉及"判据 + 适用范围 + 依据"三层意思，
+     * 名称就压缩不下了。规则名称写**规范**、求解脚本写**判据**，中间那句
+     * "为什么这个判据代表那种不规范"原本只存在于写规则的人脑子里，
+     * 换个人看规则库就无从判断该不该启用 —— 规则内容就是补这一段。</p>
+     *
+     * <p>与相邻字段的分工：{@code condition} 是机器判据的短标签（"type不能为空"），
+     * {@code message} 是命中后写给用户的一句结果，{@code description} 是给规则维护者看的完整说明。</p>
+     */
+    @Column(name = "rule_description", length = 1000)
+    private String description;
+
     /** 适用范围：模型、包、图或指定元素集合 */
     @Column(length = 64)
     private String scope;
@@ -99,6 +114,14 @@ public class ValidationRule {
 
     public void setRuleName(String ruleName) {
         this.ruleName = ruleName;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
     }
 
     public String getScope() {

@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Deliberately invalid coverage fixture, not an engineering model. -->
+<xmi:XMI xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML" xmi:version="2.5">
+<uml:Model xmi:id="all-rules-root" name="全部内置规则测试模型_故意违规">
+<packagedElement xmi:type="uml:Package" xmi:id="pkg-common" name="01_通用与结构_故意违规">
+<packagedElement xmi:type="uml:Class" xmi:id="block-blank" name="" stereotype="Block">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="duplicate-a" name="Duplicate" stereotype="Block">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="duplicate-b" name="Duplicate" stereotype="Block">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="requirement-empty" name="REQ_MissingText" stereotype="Requirement">
+</packagedElement>
+<packagedElement xmi:type="uml:Interface" xmi:id="interface-bad" name="BadInterface">
+</packagedElement>
+<packagedElement xmi:type="uml:Port" xmi:id="port-blank" name="">
+</packagedElement>
+<packagedElement xmi:type="uml:Port" xmi:id="port-missing-type" name="wrongPort">
+</packagedElement>
+<packagedElement xmi:type="uml:Port" xmi:id="port-broken-type" name="pBroken" type="MISSING_PORT_TYPE">
+</packagedElement>
+<packagedElement xmi:type="uml:Property" xmi:id="property-broken" name="brokenProperty" type="MISSING_PROPERTY_TYPE">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="cycle-a" name="CycleA" stereotype="Block">
+<packagedElement xmi:type="uml:Property" xmi:id="cycle-part-a" name="itsB" aggregation="composite" type="cycle-b">
+</packagedElement>
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="cycle-b" name="CycleB" stereotype="Block">
+<packagedElement xmi:type="uml:Property" xmi:id="cycle-part-b" name="itsA" aggregation="composite" type="cycle-a">
+</packagedElement>
+</packagedElement>
+<packagedElement xmi:type="uml:Dependency" xmi:id="dependency-a" name="" source="cycle-a" target="cycle-b">
+</packagedElement>
+<packagedElement xmi:type="uml:Dependency" xmi:id="dependency-b" name="" source="cycle-b" target="cycle-a">
+</packagedElement>
+<packagedElement xmi:type="uml:Generalization" xmi:id="generalization-a" name="" source="cycle-a" target="cycle-b">
+</packagedElement>
+<packagedElement xmi:type="uml:Generalization" xmi:id="generalization-b" name="" source="cycle-b" target="cycle-a">
+</packagedElement>
+<packagedElement xmi:type="uml:Include" xmi:id="include-self" name="" source="usecase-blank" target="usecase-blank">
+</packagedElement>
+<packagedElement xmi:type="uml:Connector" xmi:id="connector-missing" name="">
+</packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="association-roles" name="" source="cycle-a" target="cycle-b">
+<packagedElement xmi:type="uml:Property" xmi:id="role-blank" name="" association="association-roles" type="cycle-a">
+</packagedElement>
+</packagedElement>
+<packagedElement xmi:type="uml:Package" xmi:id="package-empty" name="EmptyPackage">
+</packagedElement>
+</packagedElement>
+<packagedElement xmi:type="uml:Package" xmi:id="pkg-bdd" name="02_模块定义图与几何_故意违规">
+<packagedElement xmi:type="uml:Class" xmi:id="leaf-block" name="LeafBlock" stereotype="Block">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="outer-block" name="OuterBlock" stereotype="Block">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="inner-block" name="InnerBlock" stereotype="Block">
+</packagedElement>
+<ownedDiagram xmi:type="Diagram" xmi:id="BDD_Empty" name="BDD_Empty" diagramType="Block Definition Diagram">
+</ownedDiagram>
+<ownedDiagram xmi:type="Diagram" xmi:id="bad-bdd-name" name="bad-bdd-name" diagramType="Block Definition Diagram">
+<ownedDiagramElement xmi:type="Block" xmi:id="view-1" modelElement="outer-block" bounds="40,40,300,240"/>
+<ownedDiagramElement xmi:type="Block" xmi:id="view-2" modelElement="inner-block" bounds="80,90,100,60"/>
+<ownedDiagramElement xmi:type="Port" xmi:id="view-3" modelElement="port-missing-type" bounds="400,80,16,16"/>
+</ownedDiagram>
+<ownedDiagram xmi:type="Diagram" xmi:id="GEN_DuplicateOverlap" name="GEN_DuplicateOverlap" diagramType="Block Definition Diagram">
+<ownedDiagramElement xmi:type="Block" xmi:id="view-4" modelElement="outer-block" bounds="40,40,140,90"/>
+<ownedDiagramElement xmi:type="Block" xmi:id="view-5" modelElement="outer-block" bounds="40,40,140,90"/>
+<ownedDiagramElement xmi:type="Block" xmi:id="view-6" modelElement="inner-block" bounds="110,70,140,90"/>
+</ownedDiagram>
+<ownedDiagram xmi:type="Diagram" xmi:id="GEN_DifferentPortSizes" name="GEN_DifferentPortSizes" diagramType="Internal Block Diagram">
+<ownedDiagramElement xmi:type="Port" xmi:id="view-7" modelElement="port-blank" bounds="40,40,12,12"/>
+<ownedDiagramElement xmi:type="Port" xmi:id="view-8" modelElement="port-missing-type" bounds="120,40,26,26"/>
+</ownedDiagram>
+<packagedElement xmi:type="uml:Association" xmi:id="detached-association" name="" source="outer-block" target="inner-block">
+</packagedElement>
+<ownedDiagram xmi:type="Diagram" xmi:id="GEN_DiagonalDetachedEdge" name="GEN_DiagonalDetachedEdge" diagramType="Block Definition Diagram">
+<ownedDiagramElement xmi:type="Block" xmi:id="view-9" modelElement="outer-block" bounds="40,40,100,60"/>
+<ownedDiagramElement xmi:type="Block" xmi:id="view-10" modelElement="inner-block" bounds="400,40,100,60"/>
+<ownedDiagramElement xmi:type="Association" xmi:id="view-11" modelElement="detached-association" bounds="200,200;260,260;340,200;"/>
+</ownedDiagram>
+<packagedElement xmi:type="uml:Class" xmi:id="many-0" name="Node0" stereotype="Block">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="many-1" name="Node1" stereotype="Block">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="many-2" name="Node2" stereotype="Block">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="many-3" name="Node3" stereotype="Block">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="many-4" name="Node4" stereotype="Block">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="many-5" name="Node5" stereotype="Block">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="many-6" name="Node6" stereotype="Block">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="many-7" name="Node7" stereotype="Block">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="many-8" name="Node8" stereotype="Block">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="many-9" name="Node9" stereotype="Block">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="many-10" name="Node10" stereotype="Block">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="many-11" name="Node11" stereotype="Block">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="many-12" name="Node12" stereotype="Block">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="many-13" name="Node13" stereotype="Block">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="many-14" name="Node14" stereotype="Block">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="many-15" name="Node15" stereotype="Block">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="many-16" name="Node16" stereotype="Block">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="many-17" name="Node17" stereotype="Block">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="many-18" name="Node18" stereotype="Block">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="many-19" name="Node19" stereotype="Block">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="many-20" name="Node20" stereotype="Block">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="many-21" name="Node21" stereotype="Block">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="many-22" name="Node22" stereotype="Block">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="many-23" name="Node23" stereotype="Block">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="many-24" name="Node24" stereotype="Block">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="many-25" name="Node25" stereotype="Block">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="many-26" name="Node26" stereotype="Block">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="many-27" name="Node27" stereotype="Block">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="many-28" name="Node28" stereotype="Block">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="many-29" name="Node29" stereotype="Block">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="many-30" name="Node30" stereotype="Block">
+</packagedElement>
+<ownedDiagram xmi:type="Diagram" xmi:id="BDD_TooManyDisconnected" name="BDD_TooManyDisconnected" diagramType="Block Definition Diagram">
+<ownedDiagramElement xmi:type="Block" xmi:id="view-12" modelElement="many-0" bounds="40,40,120,60"/>
+<ownedDiagramElement xmi:type="Block" xmi:id="view-13" modelElement="many-1" bounds="190,40,120,60"/>
+<ownedDiagramElement xmi:type="Block" xmi:id="view-14" modelElement="many-2" bounds="340,40,120,60"/>
+<ownedDiagramElement xmi:type="Block" xmi:id="view-15" modelElement="many-3" bounds="490,40,120,60"/>
+<ownedDiagramElement xmi:type="Block" xmi:id="view-16" modelElement="many-4" bounds="640,40,120,60"/>
+<ownedDiagramElement xmi:type="Block" xmi:id="view-17" modelElement="many-5" bounds="790,40,120,60"/>
+<ownedDiagramElement xmi:type="Block" xmi:id="view-18" modelElement="many-6" bounds="40,130,120,60"/>
+<ownedDiagramElement xmi:type="Block" xmi:id="view-19" modelElement="many-7" bounds="190,130,120,60"/>
+<ownedDiagramElement xmi:type="Block" xmi:id="view-20" modelElement="many-8" bounds="340,130,120,60"/>
+<ownedDiagramElement xmi:type="Block" xmi:id="view-21" modelElement="many-9" bounds="490,130,120,60"/>
+<ownedDiagramElement xmi:type="Block" xmi:id="view-22" modelElement="many-10" bounds="640,130,120,60"/>
+<ownedDiagramElement xmi:type="Block" xmi:id="view-23" modelElement="many-11" bounds="790,130,120,60"/>
+<ownedDiagramElement xmi:type="Block" xmi:id="view-24" modelElement="many-12" bounds="40,220,120,60"/>
+<ownedDiagramElement xmi:type="Block" xmi:id="view-25" modelElement="many-13" bounds="190,220,120,60"/>
+<ownedDiagramElement xmi:type="Block" xmi:id="view-26" modelElement="many-14" bounds="340,220,120,60"/>
+<ownedDiagramElement xmi:type="Block" xmi:id="view-27" modelElement="many-15" bounds="490,220,120,60"/>
+<ownedDiagramElement xmi:type="Block" xmi:id="view-28" modelElement="many-16" bounds="640,220,120,60"/>
+<ownedDiagramElement xmi:type="Block" xmi:id="view-29" modelElement="many-17" bounds="790,220,120,60"/>
+<ownedDiagramElement xmi:type="Block" xmi:id="view-30" modelElement="many-18" bounds="40,310,120,60"/>
+<ownedDiagramElement xmi:type="Block" xmi:id="view-31" modelElement="many-19" bounds="190,310,120,60"/>
+<ownedDiagramElement xmi:type="Block" xmi:id="view-32" modelElement="many-20" bounds="340,310,120,60"/>
+<ownedDiagramElement xmi:type="Block" xmi:id="view-33" modelElement="many-21" bounds="490,310,120,60"/>
+<ownedDiagramElement xmi:type="Block" xmi:id="view-34" modelElement="many-22" bounds="640,310,120,60"/>
+<ownedDiagramElement xmi:type="Block" xmi:id="view-35" modelElement="many-23" bounds="790,310,120,60"/>
+<ownedDiagramElement xmi:type="Block" xmi:id="view-36" modelElement="many-24" bounds="40,400,120,60"/>
+<ownedDiagramElement xmi:type="Block" xmi:id="view-37" modelElement="many-25" bounds="190,400,120,60"/>
+<ownedDiagramElement xmi:type="Block" xmi:id="view-38" modelElement="many-26" bounds="340,400,120,60"/>
+<ownedDiagramElement xmi:type="Block" xmi:id="view-39" modelElement="many-27" bounds="490,400,120,60"/>
+<ownedDiagramElement xmi:type="Block" xmi:id="view-40" modelElement="many-28" bounds="640,400,120,60"/>
+<ownedDiagramElement xmi:type="Block" xmi:id="view-41" modelElement="many-29" bounds="790,400,120,60"/>
+<ownedDiagramElement xmi:type="Block" xmi:id="view-42" modelElement="many-30" bounds="40,490,120,60"/>
+</ownedDiagram>
+</packagedElement>
+<packagedElement xmi:type="uml:Package" xmi:id="pkg-ibd" name="03_内部块图_故意违规">
+<packagedElement xmi:type="uml:Class" xmi:id="part-type-no-port" name="PartTypeNoPort" stereotype="Block">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="ibd-host" name="IbdHost" stereotype="Block">
+<packagedElement xmi:type="uml:Property" xmi:id="part-untyped" name="badPart">
+</packagedElement>
+<packagedElement xmi:type="uml:Property" xmi:id="part-no-port" name="wrongName" type="part-type-no-port" aggregation="none">
+</packagedElement>
+</packagedElement>
+<packagedElement xmi:type="uml:Connector" xmi:id="connector-nonport" name="" source="part-untyped" target="part-no-port">
+</packagedElement>
+<ownedDiagram xmi:type="Diagram" xmi:id="IBD_Empty" name="IBD_Empty" diagramType="Internal Block Diagram">
+</ownedDiagram>
+<ownedDiagram xmi:type="Diagram" xmi:id="bad-ibd-name" name="bad-ibd-name" diagramType="Internal Block Diagram" owner="ibd-host">
+<ownedDiagramElement xmi:type="Part" xmi:id="view-43" modelElement="part-untyped" bounds="40,60,120,70"/>
+<ownedDiagramElement xmi:type="Part" xmi:id="view-44" modelElement="part-no-port" bounds="300,60,120,70"/>
+<ownedDiagramElement xmi:type="Connector" xmi:id="view-45" modelElement="connector-nonport" bounds="160,95;300,95;"/>
+</ownedDiagram>
+</packagedElement>
+<packagedElement xmi:type="uml:Package" xmi:id="pkg-use" name="04_用例图_故意违规">
+<packagedElement xmi:type="uml:UseCase" xmi:id="usecase-blank" name="">
+</packagedElement>
+<packagedElement xmi:type="uml:Actor" xmi:id="actor-alone" name="ExternalUser">
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="system-boundary" name="SystemBoundary">
+</packagedElement>
+<ownedDiagram xmi:type="Diagram" xmi:id="USE_Empty" name="USE_Empty" diagramType="Use Case Diagram">
+</ownedDiagram>
+<ownedDiagram xmi:type="Diagram" xmi:id="USE_WrongBoundary" name="USE_WrongBoundary" diagramType="Use Case Diagram">
+<ownedDiagramElement xmi:type="SystemBoundary" xmi:id="view-46" modelElement="system-boundary" bounds="200,40,300,240"/>
+<ownedDiagramElement xmi:type="UseCase" xmi:id="view-47" modelElement="usecase-blank" bounds="40,100,120,70"/>
+<ownedDiagramElement xmi:type="Actor" xmi:id="view-48" modelElement="actor-alone" bounds="300,100,40,90"/>
+</ownedDiagram>
+</packagedElement>
+<packagedElement xmi:type="uml:Package" xmi:id="pkg-act" name="05_活动图_故意违规">
+<packagedElement xmi:type="uml:Activity" xmi:id="activity-main" name="ActivityMain">
+<packagedElement xmi:type="uml:OpaqueAction" xmi:id="action-blank" name="">
+</packagedElement>
+<packagedElement xmi:type="uml:OpaqueAction" xmi:id="action-bad" name="Bad_Action">
+</packagedElement>
+<packagedElement xmi:type="uml:OpaqueAction" xmi:id="action-target-a" name="targetA">
+</packagedElement>
+<packagedElement xmi:type="uml:OpaqueAction" xmi:id="action-target-b" name="targetB">
+</packagedElement>
+<packagedElement xmi:type="uml:CallBehaviorAction" xmi:id="call-missing" name="callMissing" behavior="MISSING_ACTIVITY">
+</packagedElement>
+<packagedElement xmi:type="uml:InitialNode" xmi:id="activity-initial" name="Initial">
+</packagedElement>
+<packagedElement xmi:type="uml:ActivityFinalNode" xmi:id="activity-final" name="Final">
+</packagedElement>
+<packagedElement xmi:type="uml:ControlFlow" xmi:id="flow-a" name="" source="action-bad" target="action-target-a" trigger="event-test">
+</packagedElement>
+<packagedElement xmi:type="uml:ControlFlow" xmi:id="flow-b" name="" source="action-bad" target="action-target-b">
+</packagedElement>
+<packagedElement xmi:type="uml:ControlFlow" xmi:id="flow-final-out" name="" source="activity-final" target="action-target-a">
+</packagedElement>
+</packagedElement>
+<packagedElement xmi:type="uml:SignalEvent" xmi:id="event-test" name="TestEvent">
+</packagedElement>
+<ownedDiagram xmi:type="Diagram" xmi:id="ACT_Empty" name="ACT_Empty" diagramType="Activity Diagram">
+</ownedDiagram>
+<ownedDiagram xmi:type="Diagram" xmi:id="ACT_BadTopology" name="ACT_BadTopology" diagramType="Activity Diagram" owner="activity-main">
+<ownedDiagramElement xmi:type="InitialNode" xmi:id="view-49" modelElement="activity-initial" bounds="60,280,16,16"/>
+<ownedDiagramElement xmi:type="Action" xmi:id="view-50" modelElement="action-bad" bounds="40,130,120,60"/>
+<ownedDiagramElement xmi:type="ActivityFinalNode" xmi:id="view-51" modelElement="activity-final" bounds="60,40,20,20"/>
+<ownedDiagramElement xmi:type="Action" xmi:id="view-52" modelElement="action-blank" bounds="300,130,120,60"/>
+<ownedDiagramElement xmi:type="CallBehaviorAction" xmi:id="view-53" modelElement="call-missing" bounds="300,250,120,60"/>
+<ownedDiagramElement xmi:type="Action" xmi:id="view-54" modelElement="action-target-a" bounds="530,130,120,60"/>
+<ownedDiagramElement xmi:type="Action" xmi:id="view-55" modelElement="action-target-b" bounds="530,250,120,60"/>
+<ownedDiagramElement xmi:type="ControlFlow" xmi:id="view-56" modelElement="flow-a" bounds="160,160;530,160;"/>
+<ownedDiagramElement xmi:type="ControlFlow" xmi:id="view-57" modelElement="flow-b" bounds="160,170;220,170;220,280;530,280;"/>
+<ownedDiagramElement xmi:type="ControlFlow" xmi:id="view-58" modelElement="flow-final-out" bounds="80,50;590,50;590,130;"/>
+</ownedDiagram>
+</packagedElement>
+<packagedElement xmi:type="uml:Package" xmi:id="pkg-seq" name="06_顺序图_故意违规">
+<packagedElement xmi:type="uml:Interaction" xmi:id="interaction-main" name="InteractionMain">
+<packagedElement xmi:type="uml:Lifeline" xmi:id="lifeline-a" name="Sender">
+</packagedElement>
+<packagedElement xmi:type="uml:Lifeline" xmi:id="lifeline-b" name="Receiver">
+</packagedElement>
+<packagedElement xmi:type="uml:Message" xmi:id="message-bad-name" name="BadMessage" source="lifeline-a" target="lifeline-b">
+</packagedElement>
+<packagedElement xmi:type="uml:Message" xmi:id="message-missing-end" name="reqMissing" source="lifeline-a">
+</packagedElement>
+<packagedElement xmi:type="uml:Message" xmi:id="message-blank" name="" source="lifeline-a" target="lifeline-b">
+</packagedElement>
+</packagedElement>
+<ownedDiagram xmi:type="Diagram" xmi:id="SEQ_Empty" name="SEQ_Empty" diagramType="Sequence Diagram">
+</ownedDiagram>
+<ownedDiagram xmi:type="Diagram" xmi:id="SEQ_BadGeometry" name="SEQ_BadGeometry" diagramType="Sequence Diagram" owner="interaction-main">
+<ownedDiagramElement xmi:type="Lifeline" xmi:id="view-59" modelElement="lifeline-a" bounds="80,80;100,350;"/>
+<ownedDiagramElement xmi:type="Lifeline" xmi:id="view-60" modelElement="lifeline-b" bounds="380,80;380,350;"/>
+<ownedDiagramElement xmi:type="Message" xmi:id="view-61" modelElement="message-bad-name" bounds="90,150;380,190;"/>
+<ownedDiagramElement xmi:type="Message" xmi:id="view-62" modelElement="message-blank" bounds="95,250;380,250;"/>
+</ownedDiagram>
+</packagedElement>
+<packagedElement xmi:type="uml:Package" xmi:id="pkg-stm" name="07_状态机图_故意违规">
+<packagedElement xmi:type="uml:StateMachine" xmi:id="sm-main" name="MainStateMachine">
+<packagedElement xmi:type="uml:Region" xmi:id="sm-region" name="MainRegion">
+<packagedElement xmi:type="uml:Pseudostate" xmi:id="sm-initial" name="Initial" kind="initial">
+</packagedElement>
+<packagedElement xmi:type="uml:FinalState" xmi:id="sm-final" name="Final">
+</packagedElement>
+<packagedElement xmi:type="uml:State" xmi:id="state-blank" name="">
+</packagedElement>
+<packagedElement xmi:type="uml:State" xmi:id="state-alone" name="IsolatedState">
+</packagedElement>
+<packagedElement xmi:type="uml:Transition" xmi:id="transition-final-out" name="" source="sm-final" target="state-blank">
+</packagedElement>
+</packagedElement>
+</packagedElement>
+<packagedElement xmi:type="uml:StateMachine" xmi:id="sm-other" name="OtherMachine">
+<packagedElement xmi:type="uml:Region" xmi:id="other-region" name="OtherRegion">
+<packagedElement xmi:type="uml:State" xmi:id="state-foreign" name="ForeignState">
+</packagedElement>
+</packagedElement>
+</packagedElement>
+<ownedDiagram xmi:type="Diagram" xmi:id="STM_Empty" name="STM_Empty" diagramType="State Machine Diagram" owner="sm-main">
+</ownedDiagram>
+<ownedDiagram xmi:type="Diagram" xmi:id="STM_WrongNameAndTopology" name="STM_WrongNameAndTopology" diagramType="State Machine Diagram" owner="sm-main">
+<ownedDiagramElement xmi:type="Pseudostate" xmi:id="view-63" modelElement="sm-initial" bounds="60,300,16,16"/>
+<ownedDiagramElement xmi:type="FinalState" xmi:id="view-64" modelElement="sm-final" bounds="60,40,20,20"/>
+<ownedDiagramElement xmi:type="State" xmi:id="view-65" modelElement="state-blank" bounds="40,140,130,70"/>
+<ownedDiagramElement xmi:type="State" xmi:id="view-66" modelElement="state-alone" bounds="300,140,130,70"/>
+<ownedDiagramElement xmi:type="State" xmi:id="view-67" modelElement="state-foreign" bounds="520,140,130,70"/>
+<ownedDiagramElement xmi:type="Transition" xmi:id="view-68" modelElement="transition-final-out" bounds="80,50;105,50;105,140;"/>
+</ownedDiagram>
+</packagedElement>
+<packagedElement xmi:type="uml:Package" xmi:id="pkg-other" name="08_需求参数包图_故意违规">
+<ownedDiagram xmi:type="Diagram" xmi:id="REQ_Empty" name="REQ_Empty" diagramType="Requirement Diagram">
+</ownedDiagram>
+<ownedDiagram xmi:type="Diagram" xmi:id="PAR_Empty" name="PAR_Empty" diagramType="Parametric Diagram">
+</ownedDiagram>
+<ownedDiagram xmi:type="Diagram" xmi:id="PKG_Empty" name="PKG_Empty" diagramType="Package Diagram">
+</ownedDiagram>
+</packagedElement>
+<!-- Additional direct-check coverage: deliberately invalid source geometry and explicit references. -->
+<packagedElement xmi:type="uml:Package" xmi:id="pkg-direct-checks" name="09_新增绘图与交互_故意违规">
+  <packagedElement xmi:type="uml:Actor" xmi:id="direct-actor" name="ExternalActor"/>
+  <packagedElement xmi:type="uml:Activity" xmi:id="direct-activity" name="DirectChecks">
+    <partition xmi:type="uml:ActivityPartition" xmi:id="direct-partition" name="ActorLane" represents="direct-actor"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="direct-a" name="firstAction"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="direct-b" name="secondAction"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="direct-c" name="thirdAction"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="direct-flow-a" source="direct-a" target="direct-b"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="direct-flow-b" source="direct-a" target="direct-c"/>
+  </packagedElement>
+  <ownedDiagram xmi:type="Diagram" xmi:id="ACT_DirectChecks" name="ACT_DirectChecks" diagramType="Activity Diagram" owner="direct-activity">
+    <ownedDiagramElement xmi:type="Action" xmi:id="direct-va" modelElement="direct-a" bounds="0,0,80,40"/>
+    <ownedDiagramElement xmi:type="Action" xmi:id="direct-vb" modelElement="direct-b" bounds="130,0,80,40"/>
+    <ownedDiagramElement xmi:type="Action" xmi:id="direct-vc" modelElement="direct-c" bounds="260,7,80,40"/>
+    <ownedDiagramElement xmi:type="ControlFlow" xmi:id="direct-vflow-a" modelElement="direct-flow-a" bounds="50,100;250,200;"/>
+    <ownedDiagramElement xmi:type="ControlFlow" xmi:id="direct-vflow-b" modelElement="direct-flow-b" bounds="50,200;250,100;"/>
+  </ownedDiagram>
+  <packagedElement xmi:type="uml:Interaction" xmi:id="direct-interaction" name="RecursiveInteraction">
+    <fragment xmi:type="uml:InteractionUse" xmi:id="direct-use" refersTo="direct-interaction"/>
+    <lifeline xmi:type="uml:Lifeline" xmi:id="direct-line" name="Self"/>
+    <message xmi:type="uml:Message" xmi:id="direct-message" name="reqSelf" source="direct-line" target="direct-line" messageSort="asynchSignal"/>
+  </packagedElement>
+</packagedElement>
+</uml:Model>
+</xmi:XMI>

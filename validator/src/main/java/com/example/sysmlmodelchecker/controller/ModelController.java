@@ -6,6 +6,7 @@ import com.example.sysmlmodelchecker.model.Result;
 import com.example.sysmlmodelchecker.service.ModelService;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -15,6 +16,10 @@ import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.UUID;
 import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 
 
 @RestController
@@ -26,6 +31,32 @@ public class ModelController {
     @Autowired
     private ModelService modelService;
 
+    /**
+     * 存储根目录。单机交付包装在 Program Files 下时 user.dir 不可写，
+     * 所以优先取配置项 app.storage-dir；没配则落到 %APPDATA%\SysMLModelChecker。
+     */
+    @Value("${app.storage-dir:}")
+    private String storageDir;
+
+
+    private Path resolveStorageDir() throws IOException {
+
+        String appData = System.getenv("APPDATA");
+
+        String base = (storageDir != null && !storageDir.isBlank())
+                ? storageDir
+                : (appData != null && !appData.isBlank())
+                    ? appData + File.separator + "SysMLModelChecker"
+                    : System.getProperty("user.dir") + File.separator + "data";
+
+        Path p = Paths.get(base).toAbsolutePath().normalize();
+
+        Files.createDirectories(p);
+
+        return p;
+
+    }
+
 
 
     /**
@@ -34,7 +65,7 @@ public class ModelController {
     @GetMapping("/test")
     public String test(){
 
-        return "SysML模型校验系统运行正常";
+        return "MBSE模型检验工具运行正常";
 
     }
 
@@ -59,35 +90,20 @@ public class ModelController {
 
 
 
-            if(originalName==null ||
-                    !originalName.toLowerCase().endsWith(".xml")){
+            if(originalName==null || !isSupportedModelFile(originalName)){
 
 
                 return Result.error(
-                        "只支持XML文件"
+                        "只支持 .xml / .mdxml / .xmi 模型文件与 .mdzip 工程包"
                 );
 
             }
 
 
 
-            // 创建保存目录
+            // 创建保存目录（单机包走 resolveStorageDir，不写安装目录）
 
-            String uploadDir =
-                    System.getProperty("user.dir")
-                            +"\\uploads\\";
-
-
-
-            File dir=new File(uploadDir);
-
-
-            if(!dir.exists()){
-
-                dir.mkdirs();
-
-            }
-
+            Path dir = resolveStorageDir();
 
 
             // 防止重名
@@ -101,7 +117,8 @@ public class ModelController {
             // 文件完整路径
 
             String filePath =
-                    uploadDir+newFileName;
+                    dir.resolve(newFileName)
+                            .toString();
 
 
 
@@ -193,6 +210,22 @@ public class ModelController {
             );
 
         }
+
+    }
+
+    /**
+     * 可导入的模型文件：单文件 XMI 变体（.xml / .mdxml / .xmi），
+     * 以及 MagicDraw 工程包（.mdzip 本质是 zip，内部就是 XMI）。
+     */
+    static boolean isSupportedModelFile(String fileName) {
+
+        String lower = fileName.toLowerCase();
+
+        return lower.endsWith(".xml")
+                || lower.endsWith(".mdxml")
+                || lower.endsWith(".xmi")
+                || lower.endsWith(".mdzip")
+                || lower.endsWith(".zip");
 
     }
 

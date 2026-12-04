@@ -100,6 +100,50 @@ class ModelValidationServiceTest {
     }
 
     @Test
+    void sequenceMessageEventReferencesSatisfyAndValidateMessageEndpoints() {
+        ParsedModel model = new ParsedModel();
+        ModelElement send = new ModelElement();
+        send.setId("send-event");
+        send.setMetaClass("uml:MessageOccurrenceSpecification");
+        ModelElement receive = new ModelElement();
+        receive.setId("receive-event");
+        receive.setMetaClass("uml:MessageOccurrenceSpecification");
+
+        ModelRelation message = new ModelRelation();
+        message.setId("message-1");
+        message.setMetaClass("uml:Message");
+        message.setKind("uml:Message");
+        message.setAttributes(java.util.Map.of("sendEvent", "send-event", "receiveEvent", "receive-event"));
+        model.setElements(List.of(send, receive));
+        model.setRelations(List.of(message));
+
+        ValidationResult result = service.validateBuiltin(model);
+
+        assertEquals(0, count(result, "RELATION_ENDPOINT_MISSING"));
+        assertEquals(0, count(result, "DANGLING_REFERENCE"));
+        assertTrue(result.getIssues().stream().noneMatch(i -> "builtin".equals(i.getSource())
+                && "message-1".equals(i.getElementId())));
+    }
+
+    @Test
+    void sequenceMessageWithUnknownEventReferenceReportsDanglingReference() {
+        ParsedModel model = new ParsedModel();
+        ModelElement send = new ModelElement();
+        send.setId("send-event");
+        ModelRelation message = new ModelRelation();
+        message.setId("message-1");
+        message.setMetaClass("uml:Message");
+        message.setAttributes(java.util.Map.of("sendEvent", "send-event", "receiveEvent", "missing-event"));
+        model.setElements(List.of(send));
+        model.setRelations(List.of(message));
+
+        ValidationResult result = service.validateBuiltin(model);
+
+        assertEquals(0, count(result, "RELATION_ENDPOINT_MISSING"));
+        assertEquals(1, count(result, "DANGLING_REFERENCE"));
+    }
+
+    @Test
     void parentChildMismatchReported() {
         ParsedModel model = new ParsedModel();
 
@@ -137,6 +181,111 @@ class ModelValidationServiceTest {
                 "启用规则应执行并产生问题");
         assertTrue(result.getIssues().stream().noneMatch(i -> "DIS-001".equals(i.getRuleCode())),
                 "停用规则不应执行");
+    }
+
+    @Test
+    void selectionScopeFiltersEveryRuleCandidateButKeepsFullModelDiagnostics() {
+        RuleRepository repo = mock(RuleRepository.class);
+        ValidationRule rule = buildTestRule("TST-001", "元素范围测试", "Block", Severity.ERROR,
+                "function main(element) { return false; }", true);
+        when(repo.findAll()).thenReturn(List.of(rule));
+        ModelValidationService svc = new ModelValidationService(repo);
+        ParsedModel model = sampleModel();
+
+        ValidationResult selected = svc.validate(model, List.of("TST"), java.util.Set.of("e1"), true);
+        assertEquals(2, selected.getRulesExecuted(), "仅执行 ID 在所选范围内的模型元素候选");
+        assertEquals(2, selected.getIssues().stream().filter(i -> "TST-001".equals(i.getRuleCode())).count());
+        assertTrue(selected.getIssues().stream().anyMatch(i -> "DANGLING_REFERENCE".equals(i.getCode())),
+                "结构完整性检查仍针对完整模型执行");
+
+        ValidationResult none = svc.validate(model, List.of("TST"), java.util.Set.of(), true);
+        assertEquals(0, none.getRulesExecuted(), "空范围不执行规则候选；完整模型诊断仍保留");
+        assertTrue(none.getIssues().stream().anyMatch(i -> "DANGLING_REFERENCE".equals(i.getCode())));
+    }
+
+    @Test
+    void selectionScopeCanTargetDiagramsAndRelations() {
+        RuleRepository repo = mock(RuleRepository.class);
+        ValidationRule all = buildTestRule("TST-002", "全部对象范围测试", "*", Severity.ERROR,
+                "function main(element) { return false; }", true);
+        ValidationRule relations = buildTestRule("TST-003", "关系范围测试", "Relation", Severity.ERROR,
+                "function main(element) { return false; }", true);
+        when(repo.findAll()).thenReturn(List.of(all, relations));
+        ModelValidationService svc = new ModelValidationService(repo);
+        ParsedModel model = sampleModel();
+
+        ValidationResult diagram = svc.validate(model, List.of("TST"), java.util.Set.of("d1"), true);
+        assertTrue(diagram.getIssues().stream().anyMatch(i -> "TST-002".equals(i.getRuleCode()) && "d1".equals(i.getElementId())));
+        assertTrue(diagram.getIssues().stream().noneMatch(i -> "TST-003".equals(i.getRuleCode())));
+
+        ValidationResult relation = svc.validate(model, List.of("TST"), java.util.Set.of("r2"), true);
+        assertTrue(relation.getIssues().stream().anyMatch(i -> "TST-003".equals(i.getRuleCode()) && "r2".equals(i.getElementId())));
+        assertTrue(relation.getIssues().stream().noneMatch(i -> "TST-002".equals(i.getRuleCode())));
+    }
+
+    @Test
+    void packageScopeIncludesDescendantsAndTheirOwningDiagrams() {
+        RuleRepository repo = mock(RuleRepository.class);
+        ValidationRule portRule = buildTestRule("TST-PORT", "端口规则", "Port", Severity.ERROR,
+                "function main(element) { return true; }", true);
+        ValidationRule diagramRule = buildTestRule("TST-DIAGRAM", "图规则", "Block Definition Diagram", Severity.ERROR,
+                "function main(element) { return true; }", true);
+        when(repo.findAll()).thenReturn(List.of(portRule, diagramRule));
+        ModelValidationService svc = new ModelValidationService(repo);
+        ParsedModel model = sampleModel();
+        ModelElement pkg = model.getElements().get(0);
+        pkg.setMetaClass("uml:Package");
+        pkg.setChildrenIds(List.of("e2"));
+        model.getElements().get(1).setStereotypes(List.of("Port"));
+        model.getDiagrams().get(0).setType("Block Definition Diagram");
+        model.getViews().get(0).setModelElementId("e2");
+        model.getViews().get(0).setKind("Block Definition Diagram");
+
+        java.util.Map<String, Object> available = svc.applicableRules(model, java.util.Set.of("e1"));
+        @SuppressWarnings("unchecked")
+        List<java.util.Map<String, Object>> rules = (List<java.util.Map<String, Object>>) available.get("rules");
+
+        assertEquals(3, available.get("scopeObjectCount"), "范围应包含包本身、包内端口及关联图");
+        assertEquals(2, rules.size(), "包范围应显示后代元素规则和关联图规则");
+        assertTrue(rules.stream().anyMatch(rule -> "TST-PORT".equals(rule.get("ruleCode"))
+                && Integer.valueOf(1).equals(rule.get("candidateCount"))));
+        assertTrue(rules.stream().anyMatch(rule -> "TST-DIAGRAM".equals(rule.get("ruleCode"))
+                && Integer.valueOf(1).equals(rule.get("candidateCount"))));
+    }
+
+    @Test
+    void targetTypeMatchesWholeUmlNamesAndCamelCaseSegments() {
+        RuleRepository repo = mock(RuleRepository.class);
+        ValidationRule portRule = buildTestRule("TST-PORT", "端口规则", "Port", Severity.ERROR,
+                "function main(element) { return true; }", true);
+        ValidationRule actionRule = buildTestRule("TST-ACTION", "操作规则", "Action", Severity.ERROR,
+                "function main(element) { return true; }", true);
+        when(repo.findAll()).thenReturn(List.of(portRule, actionRule));
+        ModelValidationService svc = new ModelValidationService(repo);
+
+        ParsedModel model = new ParsedModel();
+        ModelElement port = new ModelElement();
+        port.setId("port");
+        port.setMetaClass("uml:Port");
+        ModelElement action = new ModelElement();
+        action.setId("action");
+        action.setMetaClass("uml:OpaqueAction");
+        ModelRelation packageImport = new ModelRelation();
+        packageImport.setId("package-import");
+        packageImport.setMetaClass("uml:PackageImport");
+        model.setElements(List.of(port, action));
+        model.setRelations(List.of(packageImport));
+
+        @SuppressWarnings("unchecked")
+        List<java.util.Map<String, Object>> rules = (List<java.util.Map<String, Object>>) svc
+                .applicableRules(model, null).get("rules");
+
+        assertTrue(rules.stream().anyMatch(rule -> "TST-PORT".equals(rule.get("ruleCode"))
+                && Integer.valueOf(1).equals(rule.get("candidateCount"))),
+                "Port 规则只应匹配 uml:Port，不能把 uml:PackageImport 当端口");
+        assertTrue(rules.stream().anyMatch(rule -> "TST-ACTION".equals(rule.get("ruleCode"))
+                && Integer.valueOf(1).equals(rule.get("candidateCount"))),
+                "Action 仍应匹配组合元类 uml:OpaqueAction");
     }
 
     private ValidationRule buildTestRule(String code, String name, String target, Severity severity,

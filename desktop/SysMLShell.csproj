@@ -1,0 +1,64 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- WinExe = 无黑控制台窗口；这是验收硬要求 -->
+    <OutputType>WinExe</OutputType>
+
+    <!-- ★ 2026-10-19：目标框架从 net8.0-windows 降到 net48。
+         原因：目标机是 Windows 7，.NET 8 最低要求 Win10 1607，装不上。
+         net48 在 Win7 SP1 上是可安装的（已实测：KB4490628 + KB4474419 + ndp48）。 -->
+    <TargetFramework>net48</TargetFramework>
+
+    <!-- net48 下 SetProcessDpiAwarenessContext 等仍走 P/Invoke，语言版本保持最新即可 -->
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <AssemblyName>SysML模型解析与校验系统</AssemblyName>
+    <Product>MBSE模型检验工具</Product>
+    <Title>MBSE模型检验工具</Title>
+    <RootNamespace>SysMLShell</RootNamespace>
+
+    <!-- 应用图标。不设这一项，桌面快捷方式 / 任务栏 / Alt-Tab 全是默认空白图标。
+         图标由 make-icon.py 生成（16~256 七档），别手改 app.ico，
+         要改设计就改那个脚本重新跑一遍。 -->
+    <ApplicationIcon>app.ico</ApplicationIcon>
+
+    <!-- DPI 感知改由 app.manifest 声明（net48 没有 ApplicationHighDpiMode 那个 MSBuild 属性）。
+         默认字体在 MainForm 构造函数里显式设置，不依赖 ApplicationDefaultFont。 -->
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+
+    <!-- net48 没有单文件/自包含发布；exe 依赖系统 .NET Framework 4.8，
+         随包的只有 WebView2Loader.dll（x64）与几个托管 DLL。 -->
+    <PlatformTarget>x64</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+
+    <!-- System.Text.Json 8.x 在 net48 下会拉 System.Memory 等依赖，必须让 MSBuild 生成绑定重定向，
+         否则运行时报 "Could not load file or assembly ... Version=x.y.z.0"。 -->
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <GenerateBindingRedirectsOutputType>true</GenerateBindingRedirectsOutputType>
+
+    <SatelliteResourceLanguages>zh-Hans;en</SatelliteResourceLanguages>
+    <DebugType>none</DebugType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" />
+    <PackageReference Include="System.Text.Json" Version="8.0.5" />
+    <!-- 让 dotnet build 在没有装 Visual Studio 的机器上也能编译 net48（提供引用程序集） -->
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Net.Http" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 标题栏和加载页要按 16/32/56 三档尺寸取图标，所以图标必须进程序集：
+         发布后 exe 旁边没有 app.ico，AppIcon 只能从嵌入资源里读。 -->
+    <EmbeddedResource Include="app.ico" LogicalName="SysMLShell.app.ico" />
+  </ItemGroup>
+
+</Project>

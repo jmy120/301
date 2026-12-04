@@ -2,6 +2,8 @@ package com.example.sysmlmodelchecker.service.validation;
 
 import org.junit.jupiter.api.Test;
 
+import com.example.sysmlmodelchecker.service.RuleService;
+
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -178,6 +180,50 @@ class RuleScriptEngineTest {
     }
 
     @Test
+    void nameRuleNonAsciiSkipUsesCharCodeAt() {
+        String script = """
+                function hasNonAscii(text) {
+                  var s = "" + (text || "");
+                  for (var i = 0; i < s.length; i++) {
+                    if (s.charCodeAt(i) > 127) { return true; }
+                  }
+                  return false;
+                }
+                function main(element) {
+                  var name = "" + (element.name || "");
+                  if (hasNonAscii(name)) { return true; }
+                  return name.toUpperCase().startsWith("BDD_");
+                }
+                """;
+        // 中文图名：规则跳过，视为通过
+        assertEquals(true, engine.execute(script, element("name", "架构模型"), context()));
+        assertEquals(true, engine.execute(script, element("name", "BDD_Platform"), context()));
+        assertEquals(false, engine.execute(script, element("name", "Architecture"), context()));
+        // 越界的 charCodeAt 返回 -1，不抛异常
+        assertEquals(true, engine.execute("""
+                function main(element) {
+                  return "".charCodeAt(0) === -1;
+                }
+                """, element(), context()));
+        // 中文字符的码点大于 127
+        assertEquals(true, engine.execute("""
+                function main(element) {
+                  return "低".charCodeAt(0) > 127;
+                }
+                """, element(), context()));
+    }
+
+    @Test
+    void unsupportedStringMethodThrows() {
+        assertThrows(RuleScriptEngine.ScriptException.class,
+                () -> engine.execute("""
+                        function main(element) {
+                          return element.name.padStart(3, "0") === "abc";
+                        }
+                        """, element("name", "abc"), context()));
+    }
+
+    @Test
     void missingMainThrows() {
         assertThrows(IllegalArgumentException.class,
                 () -> engine.execute("var x = 1;", element(), context()));
@@ -221,5 +267,52 @@ class RuleScriptEngineTest {
         Map<String, Object> ctx = context("items", items);
         assertTrue((Boolean) engine.execute(script, element(), ctx));
         assertEquals(false, engine.execute(script, element(), context("items", List.of())));
+    }
+
+    /**
+     * GEN-007 的误报边界。
+     *
+     * <p>真实模型里，块内部的文字标签（TextBox / TextBoxWithIcon）本身就是独立 mdElement
+     * 但没有 elementID，且与所属元素外框天然相交；两个标签上下贴边时还会压下 1~2px。
+     * 这些都曾被判成「两个元素重叠」。本测试锁住三条边界：文字碎片不参与、无 elementID
+     * 的视图不参与、重叠面积占较小外框不足 5% 不算重叠。</p>
+     */
+    @Test
+    void gen007_ignoresTextFragmentsAndMinorOverlap() {
+        String script = new RuleService(null).defaultRules().stream()
+                .filter(r -> "GEN-007".equals(r.getRuleCode()))
+                .findFirst().orElseThrow().getScript();
+
+        Map<String, Object> diagram = element("id", "d1", "viewIds", List.of("v1", "v2"));
+
+        // 1) 两个 Block 重叠一半 → 判定为问题
+        assertEquals(false, engine.execute(script, diagram, gen007Context(
+                view("v1", "e1", "Class", "0,0,200,100"),
+                view("v2", "e2", "Class", "100,0,200,100"))));
+
+        // 2) 文字标签压在 Block 上 → 文字碎片不参与比较
+        assertEquals(true, engine.execute(script, diagram, gen007Context(
+                view("v1", "e1", "Class", "0,0,200,100"),
+                view("v2", "e2", "TextBox", "0,0,50,12"))));
+
+        // 3) 两个 Block 只擦边 2px → 占比 1%，不算重叠
+        assertEquals(true, engine.execute(script, diagram, gen007Context(
+                view("v1", "e1", "Class", "0,0,200,100"),
+                view("v2", "e2", "Class", "198,0,200,100"))));
+
+        // 4) 没有 elementID 的绘制碎片即使大面积压在一起也不参与
+        assertEquals(true, engine.execute(script, diagram, gen007Context(
+                view("v1", null, "Class", "0,0,200,100"),
+                view("v2", "e2", "Class", "0,0,200,100"))));
+    }
+
+    private static Map<String, Object> view(String id, String modelElementId, String kind, String bounds) {
+        return element("id", id, "modelElementId", modelElementId, "kind", kind, "bounds", bounds);
+    }
+
+    private static Map<String, Object> gen007Context(Map<String, Object>... views) {
+        return context(
+                "graphicViewsByDiagram", Map.of("d1", List.of(views)),
+                "elementsById", Map.of());
     }
 }

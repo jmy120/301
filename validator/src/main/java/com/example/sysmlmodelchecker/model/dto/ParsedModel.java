@@ -1,7 +1,9 @@
 package com.example.sysmlmodelchecker.model.dto;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * 解析器输出的完整模型结构，对应学长解析模块产出的 JSON。
@@ -9,6 +11,7 @@ import java.util.List;
  */
 public class ParsedModel {
 
+    private String schemaVersion;
     private String id;
     private SourceInfo source;
     private List<ModelElement> elements = new ArrayList<>();
@@ -17,8 +20,20 @@ public class ParsedModel {
     private List<ModelView> views = new ArrayList<>();
     private List<ModelIssue> issues = new ArrayList<>();
     private ModelStatistics statistics;
+    /** 解析模块新增的扩展记录（图形表示等），校验不使用但需原样接收 */
+    private List<Map<String, Object>> extensions = new ArrayList<>();
+    /** 解析模块的索引：idsByFilePart / externalReferences，用于区分外部库引用 */
+    private Map<String, Object> indexes = new LinkedHashMap<>();
 
     public ParsedModel() {
+    }
+
+    public String getSchemaVersion() {
+        return schemaVersion;
+    }
+
+    public void setSchemaVersion(String schemaVersion) {
+        this.schemaVersion = schemaVersion;
     }
 
     public String getId() {
@@ -83,5 +98,21 @@ public class ParsedModel {
 
     public void setStatistics(ModelStatistics statistics) {
         this.statistics = statistics;
+    }
+
+    public List<Map<String, Object>> getExtensions() {
+        return extensions;
+    }
+
+    public void setExtensions(List<Map<String, Object>> extensions) {
+        this.extensions = extensions != null ? extensions : new ArrayList<>();
+    }
+
+    public Map<String, Object> getIndexes() {
+        return indexes;
+    }
+
+    public void setIndexes(Map<String, Object> indexes) {
+        this.indexes = indexes != null ? indexes : new LinkedHashMap<>();
     }
 }

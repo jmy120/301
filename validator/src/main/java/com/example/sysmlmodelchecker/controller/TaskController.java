@@ -44,11 +44,11 @@ public class TaskController {
         try {
             ValidationTask task = taskService.create(
                     req.getTaskName(), req.getModelName(), req.getModelJson(), req.isBuiltinOnly());
-            return Result.success(taskService.toDetail(task), "任务创建并执行完成");
+            return Result.success(taskService.toDetail(task), "校验记录已创建并执行完成");
         } catch (IllegalArgumentException e) {
             return Result.error(e.getMessage());
         } catch (Exception e) {
-            return Result.error("创建任务失败：" + e.getMessage());
+            return Result.error("创建校验记录失败：" + e.getMessage());
         }
     }
 
@@ -83,7 +83,7 @@ public class TaskController {
     public Result<Map<String, Object>> rerun(@PathVariable Long id) {
         try {
             ValidationTask task = taskService.rerun(id);
-            return Result.success(taskService.toDetail(task), "任务已重新执行");
+            return Result.success(taskService.toDetail(task), "校验记录已重新执行");
         } catch (IllegalArgumentException e) {
             return Result.error(e.getMessage());
         } catch (Exception e) {
@@ -96,7 +96,7 @@ public class TaskController {
     public Result<Void> delete(@PathVariable Long id) {
         try {
             taskService.delete(id);
-            return Result.success(null, "任务已删除");
+            return Result.success(null, "校验记录已删除");
         } catch (IllegalArgumentException e) {
             return Result.error(e.getMessage());
         } catch (Exception e) {

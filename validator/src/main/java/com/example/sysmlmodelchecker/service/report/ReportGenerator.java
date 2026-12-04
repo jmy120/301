@@ -5,6 +5,7 @@ import com.example.sysmlmodelchecker.model.dto.ModelIssue;
 import com.example.sysmlmodelchecker.model.dto.ModelStatistics;
 import com.example.sysmlmodelchecker.model.dto.ValidationResult;
 import tools.jackson.databind.ObjectMapper;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.io.ByteArrayOutputStream;
@@ -14,14 +15,16 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
 /**
  * 报告生成器：把校验任务渲染为 HTML / JSON / CSV / Word(.docx) 格式。
- * 一期零新增依赖：HTML 报告可直接在浏览器打印为 PDF；Word 报告用最小化 OOXML 打包。
+ * HTML 报告可直接在浏览器打印为 PDF；Word 报告用最小化 OOXML 打包。
  */
 @Service
 public class ReportGenerator {
@@ -29,9 +32,13 @@ public class ReportGenerator {
     private static final DateTimeFormatter FMT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
     private static final String[] SEV_ORDER = {"BLOCKER", "ERROR", "WARNING", "INFO"};
     private static final String DOC_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+    /** 对外软件名，固定写法（验收红线要求）。 */
+    private static final String TOOL_NAME = "SysML模型解析与校验系统";
+    private static final String TOOL_VERSION = "1.0";
 
     private final ObjectMapper objectMapper;
 
+    @Autowired
     public ReportGenerator(ObjectMapper objectMapper) {
         this.objectMapper = objectMapper;
     }
@@ -45,6 +52,7 @@ public class ReportGenerator {
         m.put("generatedAt", LocalDateTime.now().format(FMT));
         return m;
     }
+
 
     /** 问题清单 CSV（开头带 UTF-8 BOM，Excel 可直接打开不乱码） */
     public String renderCsv(ValidationTask task) {
@@ -106,6 +114,7 @@ public class ReportGenerator {
                     .append("</div><div class=\"l\">").append(sevLabel(sev)).append("</div></div>\n");
         }
         sb.append("</div>\n");
+
         sb.append("<p>").append(h(conclusion(task, result))).append("</p>\n");
 
         sb.append("<h2>二、模型统计</h2>\n<table>\n<tr><th>元素</th><th>关系</th><th>图</th><th>视图</th><th>悬空引用</th><th>重复ID</th></tr>\n<tr>");
@@ -150,9 +159,14 @@ public class ReportGenerator {
 
         sb.append("<h2>四、规则执行情况</h2>\n");
         if (result != null) {
-            sb.append("<p>规则脚本执行 ").append(result.getRulesExecuted()).append(" 次，命中规则 ")
-                    .append(result.getRulesMatched()).append(" 条；校验耗时 ")
-                    .append(result.getDurationMs()).append(" ms。</p>\n");
+            sb.append("<p>规则脚本执行 ").append(result.getRulesExecuted()).append(" 次，参与执行规则 ")
+                    .append(result.getRulesMatched()).append(" 条");
+            // 参与执行 < 启用条数，差额是「本模型里没有该规则要检的对象」，不是漏跑
+            if (result.getRulesEnabled() > 0) {
+                sb.append("（规则库启用 ").append(result.getRulesEnabled()).append(" 条，其余 ")
+                        .append(result.getRulesEnabled() - result.getRulesMatched()).append(" 条无对应对象、未执行）");
+            }
+            sb.append("；校验耗时 ").append(result.getDurationMs()).append(" ms。</p>\n");
         } else {
             sb.append("<p>-</p>\n");
         }
@@ -162,7 +176,7 @@ public class ReportGenerator {
             for (Map<String, Object> r : rules) {
                 sb.append("<tr><td>").append(h(String.valueOf(r.get("ruleCode"))))
                         .append("</td><td>").append(h(String.valueOf(r.get("ruleName"))))
-                        .append("</td><td>").append(h(String.valueOf(r.get("severity"))))
+                        .append("</td><td>").append(h(severityText(r.get("severity"))))
                         .append("</td><td>").append(Boolean.TRUE.equals(r.get("enabled")) ? "启用" : "停用")
                         .append("</td></tr>\n");
             }
@@ -191,8 +205,8 @@ public class ReportGenerator {
         // 一、校验结论
         b.append(heading("一、校验结论"));
         b.append(para("阻断 " + counts.getOrDefault("BLOCKER", 0L) + "，错误 " + counts.getOrDefault("ERROR", 0L)
-                + "，警告 " + counts.getOrDefault("WARNING", 0L) + "，提示 " + counts.getOrDefault("INFO", 0L), 21, false, null));
-        b.append(para("结论：" + conclusion(task, result), 21, true, null));
+                + "，警告 " + counts.getOrDefault("WARNING", 0L) + "，提示 " + counts.getOrDefault("INFO", 0L), 21, true, null));
+        b.append(para("结论：" + conclusion(task, result), 21, false, null));
 
         // 二、基本信息
         b.append(heading("二、基本信息"));
@@ -204,7 +218,7 @@ public class ReportGenerator {
                 new String[]{"发现问题", String.valueOf(task.getIssueCount())},
                 new String[]{"校验耗时", task.getDurationMs() + " ms"},
                 new String[]{"创建时间", nvl(task.getCreateTime() != null ? task.getCreateTime().format(FMT) : null)},
-                new String[]{"失败原因", nvl(task.getErrorMessage())})));
+                new String[]{"失败原因", nvl(task.getErrorMessage())}), new int[]{1500, 8138}));
 
         // 三、模型统计
         b.append(heading("三、模型统计"));
@@ -214,7 +228,8 @@ public class ReportGenerator {
             statRows.add(new String[]{String.valueOf(st.getElements()), String.valueOf(st.getRelations()),
                     String.valueOf(st.getDiagrams()), String.valueOf(st.getViews()),
                     String.valueOf(st.getDanglingReferences()), String.valueOf(st.getDuplicateIds())});
-            b.append(table(new String[]{"元素", "关系", "图", "视图", "悬空引用", "重复ID"}, statRows));
+            b.append(table(new String[]{"元素", "关系", "图", "视图", "悬空引用", "重复ID"}, statRows,
+                    new int[]{1500, 1500, 1500, 1500, 1819, 1819}));
         } else {
             b.append(para("暂无模型统计数据。", 21, false, null));
         }
@@ -238,15 +253,21 @@ public class ReportGenerator {
                     continue;
                 }
                 b.append(para(sevLabel(sev) + "（" + rows.size() + "）", 24, true, null));
-                b.append(table(new String[]{"编号", "规则名称", "来源", "元素", "问题描述", "定位(XPath)"}, rows));
+                b.append(table(new String[]{"编号", "规则名称", "来源", "元素", "问题描述", "定位(XPath)"}, rows,
+                        new int[]{700, 1450, 750, 1700, 2200, 2838}));
             }
         }
 
         // 五、规则执行情况
         b.append(heading("五、规则执行情况"));
         if (result != null) {
-            b.append(para("规则脚本执行 " + result.getRulesExecuted() + " 次，命中规则 " + result.getRulesMatched()
-                    + " 条；校验耗时 " + result.getDurationMs() + " ms。", 21, false, null));
+            String ruleLine = "规则脚本执行 " + result.getRulesExecuted() + " 次，参与执行规则 " + result.getRulesMatched()
+                    + " 条";
+            if (result.getRulesEnabled() > 0) {
+                ruleLine += "（规则库启用 " + result.getRulesEnabled() + " 条，其余 "
+                        + (result.getRulesEnabled() - result.getRulesMatched()) + " 条无对应对象、未执行）";
+            }
+            b.append(para(ruleLine + "；校验耗时 " + result.getDurationMs() + " ms。", 21, false, null));
         } else {
             b.append(para("-", 21, false, null));
         }
@@ -257,10 +278,11 @@ public class ReportGenerator {
                 ruleRows.add(new String[]{
                         nvl(String.valueOf(r.get("ruleCode"))),
                         nvl(String.valueOf(r.get("ruleName"))),
-                        nvl(String.valueOf(r.get("severity"))),
+                        severityText(r.get("severity")),
                         Boolean.TRUE.equals(r.get("enabled")) ? "启用" : "停用"});
             }
-            b.append(table(new String[]{"规则编号", "规则名称", "严重度", "执行时状态"}, ruleRows));
+            b.append(table(new String[]{"规则编号", "规则名称", "严重度", "执行时状态"}, ruleRows,
+                    new int[]{1200, 5000, 1500, 1938}));
         }
 
         // 六、附录
@@ -348,32 +370,49 @@ public class ReportGenerator {
 
     /** 带边框的表格：首行为表头 */
     private String table(String[] header, List<String[]> rows) {
-        StringBuilder b = new StringBuilder("<w:tbl><w:tblPr><w:tblW w:w=\"0\" w:type=\"auto\"/>");
+        int[] widths = new int[header.length];
+        int base = 9638 / Math.max(1, header.length);
+        for (int i = 0; i < widths.length; i++) {
+            widths[i] = base;
+        }
+        return table(header, rows, widths);
+    }
+
+    private String table(String[] header, List<String[]> rows, int[] widths) {
+        StringBuilder b = new StringBuilder("<w:tbl><w:tblPr><w:tblW w:w=\"9638\" w:type=\"dxa\"/>");
+        b.append("<w:tblLayout w:type=\"fixed\"/><w:tblCellMar>")
+                .append("<w:top w:w=\"70\" w:type=\"dxa\"/><w:left w:w=\"90\" w:type=\"dxa\"/>")
+                .append("<w:bottom w:w=\"70\" w:type=\"dxa\"/><w:right w:w=\"90\" w:type=\"dxa\"/>")
+                .append("</w:tblCellMar>");
         b.append("<w:tblBorders>");
         for (String edge : new String[]{"top", "left", "bottom", "right", "insideH", "insideV"}) {
             b.append("<w:").append(edge).append(" w:val=\"single\" w:sz=\"4\" w:space=\"0\" w:color=\"BFBFBF\"/>");
         }
-        b.append("</w:tblBorders></w:tblPr>");
-        b.append(tr(header, true));
+        b.append("</w:tblBorders></w:tblPr><w:tblGrid>");
+        for (int width : widths) {
+            b.append("<w:gridCol w:w=\"").append(width).append("\"/>");
+        }
+        b.append("</w:tblGrid>");
+        b.append(tr(header, true, widths));
         for (String[] row : rows) {
-            b.append(tr(row, false));
+            b.append(tr(row, false, widths));
         }
         b.append("</w:tbl>");
         return b.toString();
     }
 
-    private String tr(String[] cells, boolean header) {
-        StringBuilder b = new StringBuilder("<w:tr>");
-        for (String cell : cells) {
-            b.append(tc(cell, header));
+    private String tr(String[] cells, boolean header, int[] widths) {
+        StringBuilder b = new StringBuilder("<w:tr><w:trPr><w:cantSplit/></w:trPr>");
+        for (int i = 0; i < cells.length; i++) {
+            b.append(tc(cells[i], header, widths[Math.min(i, widths.length - 1)]));
         }
         b.append("</w:tr>");
         return b.toString();
     }
 
-    private String tc(String text, boolean header) {
+    private String tc(String text, boolean header, int width) {
         String pr = header ? rpr(18, true, "1F5FBF") : rpr(18, false, null);
-        StringBuilder b = new StringBuilder("<w:tc><w:tcPr><w:tcW w:w=\"0\" w:type=\"auto\"/>");
+        StringBuilder b = new StringBuilder("<w:tc><w:tcPr><w:tcW w:w=\"").append(width).append("\" w:type=\"dxa\"/>");
         if (header) {
             b.append("<w:shd w:val=\"clear\" w:color=\"auto\" w:fill=\"EAF0FA\"/>");
         }
@@ -475,6 +514,11 @@ public class ReportGenerator {
             case "WARNING": return "警告";
             default: return "提示";
         }
+    }
+
+    /** 规则快照里的 severity 可能是 null，这里统一转成中文显示，别把 "null" 打进报告。 */
+    private String severityText(Object sev) {
+        return sev == null ? "—" : sevLabel(String.valueOf(sev));
     }
 
     private String sourceLabel(String source) {

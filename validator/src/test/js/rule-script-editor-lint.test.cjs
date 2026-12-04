@@ -1,0 +1,32 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+
+const sourcePath = path.resolve(__dirname, "../../main/resources/static/js/rule-script-editor.js");
+const window = {};
+const document = { readyState: "loading", addEventListener() {} };
+vm.runInNewContext(fs.readFileSync(sourcePath, "utf8"), { window, document, setTimeout, clearTimeout, Event });
+const lint = window.RuleScriptEditor.lint;
+const codes = script => lint(script).map(problem => problem.id);
+
+assert.ok(codes("function main(element, context) { return element.attributes.type; }").includes("attributes"));
+assert.ok(!codes("// element.attributes.type\nfunction main(element, context) { return element.type; }").includes("attributes"));
+assert.ok(codes("function main(element, context) { return context.diagramsByI; }").some(id => id === "context"));
+assert.ok(!codes("function main(element, context) { return context.diagramsById; }").includes("context"));
+assert.ok(codes("function main(element, context) { return context.relations.length > 0; }").includes("diagram-links"));
+assert.ok(!codes("function main(element, context) { return context.relations.some(r => r.diagramLink !== true); }").includes("diagram-links"));
+assert.ok(codes("function main(element, context) { return context.elements.filter(Boolean).length; }").includes("full-scan"));
+assert.ok(codes("function main(element, context) { for (let i = 0; i < context.views.length; i++) {} return true; }").includes("full-scan"));
+assert.ok(!codes("function main(element, context) { return context.elementsById[element.id] || []; }").includes("full-scan"));
+assert.ok(!codes("function scan(context) { return context.elements.filter(Boolean); } function main(element, context) { return true; }").includes("full-scan"));
+assert.ok(codes("function main(element, context) { return dict[element.id] || {}; }").includes("empty-fallback"));
+assert.ok(!codes("function main(element, context) { return (dict || {})[element.id]; }").includes("empty-fallback"));
+assert.ok(codes("function main(element, context) { return context.elementsById[element.id].name; }").includes("array-index"));
+assert.ok(codes("function main(element, context) { return context.elementsById[ids[i]].name; }").includes("array-index"));
+assert.ok(!codes("function main(element, context) { return context.elementsById[element.id][0].name; }").includes("array-index"));
+assert.ok(codes("return true;").includes("main"));
+assert.ok(!codes("function main(element, context) { return true; }").includes("main"));
+const visualComment = "/* 可视化规则定义\n{\\\"attributes\\\":\\\"context.unknown\\\"}\n*/\nfunction main(element, context) { return true; }";
+assert.equal(codes(visualComment).length, 0);
+console.log("PASS rule-script-editor lint (15 checks)");
