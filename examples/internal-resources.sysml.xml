@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmlns:xmi="http://www.omg.org/XMI" xmlns:uml="urn:uml" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <uml:Model xmi:id="main" name="ResourceBindingExample">
+    <packagedElement xmi:type="uml:Class" xmi:id="T" name="LocalType"/>
+    <ownedAttribute xmi:id="value" name="Value"><type href="libs/a.uml#T"/></ownedAttribute>
+    <ownedAttribute xmi:id="missing" name="Unavailable"><type href="absent.uml#T"/></ownedAttribute>
+  </uml:Model>
+  <filePart name="libs/a.uml">
+    <uml:Package xmi:id="library-a" name="LibraryA">
+      <packagedElement xsi:type="uml:Class" xmi:id="T" name="LibraryType"/>
+      <ownedAttribute xmi:id="next" name="Next"><type href="../shared/b.uml#T"/></ownedAttribute>
+    </uml:Package>
+  </filePart>
+  <filePart name="shared/b.uml">
+    <packagedElement xmi:type="uml:Class" xmi:id="T" name="OtherLibraryType"/>
+  </filePart>
+  <filePart name="unused.uml">
+    <packagedElement xmi:type="uml:Class" xmi:id="T" name="NotLoaded"/>
+  </filePart>
+</xmi:XMI>

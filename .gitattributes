@@ -1,0 +1,3 @@
+# Verification compares original input bytes; checkout must not rewrite XML.
+examples/*.xml -text
+verification/fixtures/* -text

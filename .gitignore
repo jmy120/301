@@ -4,3 +4,15 @@ data/
 *.log
 coverage/
 .vscode/
+downloads/
+portable/
+runtime/node.exe
+*.zip
+verification/runtime-report.json
+verification/development-runtime-report.json
+verification/real-model-report.json
+verification/portable-package-report.json
+verification/便携 验证/
+verification/real-models-*/
+verification/business/
+virtualbox/

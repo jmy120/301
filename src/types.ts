@@ -100,4 +100,28 @@ export interface Indexes {
   idsByFilePart: Record<string, string[]>;
   /** References outside the imported model; these are not local dangling references. */
   externalReferences: Array<{ href: string; file?: string; id: string }>;
+  /** URI-qualified bindings; fragment IDs alone never identify library objects. */
+  resourceBindings?: ResourceBinding[];
+  /** Only resources reached from the main model, isolated from its statistics. */
+  resourceModels?: ResourceModel[];
+}
+
+export interface ResourceBinding {
+  href: string;
+  sourceFilePart?: string;
+  file: string;
+  id: string;
+  status: 'resolved' | 'missing-resource' | 'missing-object' | 'ambiguous' | 'unsupported-object' | 'invalid-resource';
+  candidates: string[];
+  target?: { filePart: string; id: string; collection: 'element' | 'relation' | 'diagram' };
+}
+
+export interface ResourceModel {
+  filePart: string;
+  elements: ModelElement[];
+  relations: Relation[];
+  diagrams: Diagram[];
+  views: View[];
+  extensions?: ExtensionNode[];
+  issues: Issue[];
 }

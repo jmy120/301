@@ -429,6 +429,46 @@
       },
       "additionalProperties": false
     },
+    "resourceBinding": {
+      "type": "object",
+      "required": ["href", "file", "id", "status", "candidates"],
+      "properties": {
+        "href": { "type": "string" },
+        "sourceFilePart": { "type": "string" },
+        "file": { "type": "string" },
+        "id": { "type": "string" },
+        "status": { "enum": ["resolved", "missing-resource", "missing-object", "ambiguous", "unsupported-object", "invalid-resource"] },
+        "candidates": { "type": "array", "items": { "type": "string" } },
+        "target": {
+          "type": "object",
+          "required": ["filePart", "id", "collection"],
+          "properties": {
+            "filePart": { "type": "string" },
+            "id": { "type": "string" },
+            "collection": { "enum": ["element", "relation", "diagram"] }
+          },
+          "additionalProperties": false
+        }
+      },
+      "if": { "properties": { "status": { "const": "resolved" } }, "required": ["status"] },
+      "then": { "required": ["target"] },
+      "else": { "not": { "required": ["target"] } },
+      "additionalProperties": false
+    },
+    "resourceModel": {
+      "type": "object",
+      "required": ["filePart", "elements", "relations", "diagrams", "views", "issues"],
+      "properties": {
+        "filePart": { "type": "string" },
+        "elements": { "type": "array", "items": { "$ref": "#/$defs/modelElement", "unevaluatedProperties": false } },
+        "relations": { "type": "array", "items": { "$ref": "#/$defs/relation" } },
+        "diagrams": { "type": "array", "items": { "$ref": "#/$defs/diagram" } },
+        "views": { "type": "array", "items": { "$ref": "#/$defs/view" } },
+        "extensions": { "type": "array", "items": { "$ref": "#/$defs/extensionNode" } },
+        "issues": { "type": "array", "items": { "$ref": "#/$defs/parseIssue" } }
+      },
+      "additionalProperties": false
+    },
     "indexes": {
       "type": "object",
       "required": [
@@ -444,6 +484,16 @@
               "type": "string"
             }
           }
+        },
+        "resourceBindings": {
+          "description": "Bindings by full resource URI and filePart scope; only resolved bindings have a target.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/resourceBinding" }
+        },
+        "resourceModels": {
+          "description": "On-demand internal resources; isolated from main model IDs and statistics.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/resourceModel" }
         },
         "externalReferences": {
           "type": "array",

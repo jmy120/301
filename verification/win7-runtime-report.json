@@ -1,0 +1,122 @@
+{
+  "timestamp": "2026-11-25T08:26:54.624Z",
+  "node": "v12.22.12",
+  "arch": "x64",
+  "platform": "win32",
+  "osRelease": "6.1.7601",
+  "win7KernelAndX64": true,
+  "osDetails": "\r\r\n\r\r\nCaption=Microsoft Windows 7 Professional \r\r\nOSArchitecture=64-bit\r\r\nServicePackMajorVersion=1\r\r\nVersion=6.1.7601\r\r\n\r\r\n\r\r\n\r\r\n",
+  "executableSha256": "b014e4ec5ca810b2fb54cdbf6ab8d6acc488285c98469606efb8b412472bec2a",
+  "passed": 27,
+  "failed": 0,
+  "results": [
+    {
+      "name": "runtime version and architecture",
+      "passed": true
+    },
+    {
+      "name": "baseline: examples/clean-xmi-semantics.sysml.xml",
+      "passed": true
+    },
+    {
+      "name": "baseline: examples/internal-resources.sysml.xml",
+      "passed": true
+    },
+    {
+      "name": "baseline: examples/nine-diagrams.sysml.xml",
+      "passed": true
+    },
+    {
+      "name": "baseline: examples/sample.sysml.xml",
+      "passed": true
+    },
+    {
+      "name": "baseline: examples/semantic-details.sysml.xml",
+      "passed": true
+    },
+    {
+      "name": "baseline: verification/fixtures/latin1.xml",
+      "passed": true
+    },
+    {
+      "name": "baseline: verification/fixtures/resources-deflated.mdzip",
+      "passed": true
+    },
+    {
+      "name": "baseline: verification/fixtures/resources-stored.mdzip",
+      "passed": true
+    },
+    {
+      "name": "baseline: verification/fixtures/sample.xmi",
+      "passed": true
+    },
+    {
+      "name": "baseline: verification/fixtures/utf16be.xml",
+      "passed": true
+    },
+    {
+      "name": "baseline: verification/fixtures/utf16le.xml",
+      "passed": true
+    },
+    {
+      "name": "baseline: verification/business/test1.xml",
+      "passed": true
+    },
+    {
+      "name": "baseline: verification/business/test2.xml",
+      "passed": true
+    },
+    {
+      "name": "baseline: verification/business/spacecraft.mdzip",
+      "passed": true
+    },
+    {
+      "name": "UUID v4 without global Web Crypto",
+      "passed": true
+    },
+    {
+      "name": "invalid XML rejected",
+      "passed": true
+    },
+    {
+      "name": "truncated MDZIP rejected",
+      "passed": true
+    },
+    {
+      "name": "CLI JSON: Chinese paths, spaces and different working directory",
+      "passed": true
+    },
+    {
+      "name": "CLI ES module export can be imported by Node 12",
+      "passed": true
+    },
+    {
+      "name": "CLI errors return nonzero exit codes",
+      "passed": true
+    },
+    {
+      "name": "parse.cmd launcher works from another working directory",
+      "passed": true
+    },
+    {
+      "name": "headless parser API starts under Node 12",
+      "passed": true
+    },
+    {
+      "name": "API health",
+      "passed": true
+    },
+    {
+      "name": "API import and export: examples/clean-xmi-semantics.sysml.xml",
+      "passed": true
+    },
+    {
+      "name": "API import and export: verification/fixtures/resources-deflated.mdzip",
+      "passed": true
+    },
+    {
+      "name": "API invalid XML and unknown route",
+      "passed": true
+    }
+  ]
+}

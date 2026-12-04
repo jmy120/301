@@ -1,8 +1,10 @@
 import { XMLParser, XMLValidator } from 'fast-xml-parser';
+import { randomUuid } from './uuid.js';
 import { attribute, isDiagram, isRelation, isView, localName, metaClass, normalizedType } from './adapter.js';
 import { canonicalDiagramType, RULE_REQUIRED_METACLASSES } from './sysml-whitelist.js';
 import type { Diagram, ExtensionNode, Issue, ModelElement, ParsedModel, Relation, View } from './types.js';
 import { extractSemanticFeatures, referenceTokens } from './semantic-features.js';
+import { resolveInternalResources } from './resource-resolver.js';
 
 type RawNode = { id: string; tag: string; attrs: Record<string, string>; path: string; parentId?: string; parent?: RawNode; children: RawNode[]; exportedId?: string; diagramId?: string; filePartName?: string; text?: string };
 const idNames = ['xmi:id', 'id', 'ID'];
@@ -476,7 +478,7 @@ export function parseSysmlXml(xml: string, fileName = 'model.xml'): ParsedModel 
     view.targetViewId = resolveEndpoint(targetRefs);
   }
   const rootAttrs = raw.find(node => node.tag === rootTag)?.attrs ?? {};
-  const idsByFilePart: Record<string, string[]> = {};
+  const idsByFilePart: Record<string, string[]> = Object.create(null);
   for (const node of raw) if (node.filePartName && !node.id.startsWith('generated-') && !attribute(node.attrs, 'xmi:idref', 'href')) (idsByFilePart[node.filePartName] ??= []).push(node.id);
   for (const ids of Object.values(idsByFilePart)) { const unique = [...new Set(ids)]; ids.splice(0, ids.length, ...unique); }
   const featureReferences = [...allObjects.values()].flatMap(object => Object.values(object.references ?? {}).flat());
@@ -487,12 +489,17 @@ export function parseSysmlXml(xml: string, fileName = 'model.xml'): ParsedModel 
     const hash = href.lastIndexOf('#');
     return [{ href, file: href.slice(0, hash) || undefined, id }];
   });
-  const exporterVersion = /<xmi:exporterVersion>([^<]+)<\/xmi:exporterVersion>/.exec(xml)?.[1];
+  // MagicDraw has emitted compact and pretty-printed documentation blocks
+  // across releases. Keep version detection independent of indentation,
+  // optional namespace spelling, and XML tag case.
+  const exporterVersion = /<[^:>]*:?exporterVersion(?:\s[^>]*)?>([^<]*)<\/[^:>]*:?exporterVersion\s*>/i.exec(xml)?.[1]?.trim() || undefined;
   const extensions: ExtensionNode[] = raw.filter(node => {
     const type = normalizedType(metaClass(node.tag, node.attrs));
     if (!node.filePartName && isStereotypeApplication(node)) return true;
     return !node.id.startsWith('generated-') && !node.filePartName && !attribute(node.attrs, 'xmi:idref', 'href') && !knownMetaClasses.has(type) && !structuralTags.has(localName(node.tag)) && !isDiagram(metaClass(node.tag, node.attrs), node.tag, node.attrs) && !isView(metaClass(node.tag, node.attrs), node.tag, node.attrs);
   }).map(node => ({ id: node.id, tag: node.tag, metaClass: metaClass(node.tag, node.attrs), attributes: node.attrs, sourceXPath: node.path, ...extractSemanticFeatures(node, metaClass(node.tag, node.attrs)) }));
-  return { schemaVersion: '1.2.0', id: crypto.randomUUID(), source: { fileName, encoding: /^\s*<\?xml[^>]*encoding=["']([^"']+)/i.exec(xml)?.[1] ?? 'UTF-8', xmiVersion: attribute(rootAttrs, 'xmi:version', 'xmiVersion'), productVersion: attribute(rootAttrs, 'productVersion') ?? exporterVersion }, elements: [...elements.values()], relations: [...relations.values()], diagrams: [...diagrams.values()], views: [...views.values()], extensions: extensions.length ? extensions : undefined, indexes: { idsByFilePart, externalReferences }, issues, statistics: { elements: elements.size, relations: relations.size, diagrams: diagrams.size, views: views.size, danglingReferences: issues.filter(x => x.code === 'DANGLING_REFERENCE').length, duplicateIds: duplicateIds.size } };
+  const model: ParsedModel = { schemaVersion: '1.2.0', id: randomUuid(), source: { fileName, encoding: /^\s*<\?xml[^>]*encoding=["']([^"']+)/i.exec(xml)?.[1] ?? 'UTF-8', xmiVersion: attribute(rootAttrs, 'xmi:version', 'xmiVersion'), productVersion: attribute(rootAttrs, 'productVersion') ?? exporterVersion }, elements: [...elements.values()], relations: [...relations.values()], diagrams: [...diagrams.values()], views: [...views.values()], extensions: extensions.length ? extensions : undefined, indexes: { idsByFilePart, externalReferences }, issues, statistics: { elements: elements.size, relations: relations.size, diagrams: diagrams.size, views: views.size, danglingReferences: issues.filter(x => x.code === 'DANGLING_REFERENCE').length, duplicateIds: duplicateIds.size } };
+  resolveInternalResources(model, doc, parseSysmlXml);
+  return model;
 }
 function qualifiedName(item: ModelElement, all: Map<string, ModelElement | Relation | Diagram>): string | undefined { const names: string[] = []; let current: ModelElement | Relation | Diagram | undefined = item; const seen = new Set<string>(); while (current && !seen.has(current.id)) { seen.add(current.id); if (current.name) names.unshift(current.name); current = current.ownerId ? all.get(current.ownerId) : undefined; } return names.length ? names.join('::') : undefined; }

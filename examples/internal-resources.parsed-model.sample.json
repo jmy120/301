@@ -1,0 +1,267 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "50d49c58-cc7b-4df4-b71c-6e13c2638b95",
+  "source": {
+    "fileName": "internal-resources.sysml.xml",
+    "encoding": "UTF-8"
+  },
+  "elements": [
+    {
+      "id": "main",
+      "metaClass": "uml:Model",
+      "name": "ResourceBindingExample",
+      "childrenIds": [
+        "T",
+        "value",
+        "missing"
+      ],
+      "stereotypes": [],
+      "attributes": {
+        "xmi:id": "main",
+        "name": "ResourceBindingExample"
+      },
+      "sourceXPath": "/xmi:XMI/uml:Model",
+      "references": {
+        "ownedAttribute": [
+          "value",
+          "missing"
+        ]
+      },
+      "qualifiedName": "ResourceBindingExample"
+    },
+    {
+      "id": "T",
+      "metaClass": "uml:Class",
+      "name": "LocalType",
+      "ownerId": "main",
+      "childrenIds": [],
+      "stereotypes": [],
+      "attributes": {
+        "xmi:type": "uml:Class",
+        "xmi:id": "T",
+        "name": "LocalType"
+      },
+      "sourceXPath": "/xmi:XMI/uml:Model/packagedElement",
+      "qualifiedName": "ResourceBindingExample::LocalType"
+    },
+    {
+      "id": "value",
+      "metaClass": "uml:Property",
+      "name": "Value",
+      "ownerId": "main",
+      "childrenIds": [],
+      "stereotypes": [],
+      "attributes": {
+        "xmi:id": "value",
+        "name": "Value"
+      },
+      "sourceXPath": "/xmi:XMI/uml:Model/ownedAttribute",
+      "references": {
+        "type": [
+          "libs/a.uml#T"
+        ]
+      },
+      "qualifiedName": "ResourceBindingExample::Value"
+    },
+    {
+      "id": "missing",
+      "metaClass": "uml:Property",
+      "name": "Unavailable",
+      "ownerId": "main",
+      "childrenIds": [],
+      "stereotypes": [],
+      "attributes": {
+        "xmi:id": "missing",
+        "name": "Unavailable"
+      },
+      "sourceXPath": "/xmi:XMI/uml:Model/ownedAttribute",
+      "references": {
+        "type": [
+          "absent.uml#T"
+        ]
+      },
+      "qualifiedName": "ResourceBindingExample::Unavailable"
+    }
+  ],
+  "relations": [],
+  "diagrams": [],
+  "views": [],
+  "indexes": {
+    "idsByFilePart": {
+      "libs/a.uml": [
+        "library-a",
+        "T",
+        "next"
+      ],
+      "shared/b.uml": [
+        "T"
+      ],
+      "unused.uml": [
+        "T"
+      ]
+    },
+    "externalReferences": [
+      {
+        "href": "libs/a.uml#T",
+        "file": "libs/a.uml",
+        "id": "T"
+      },
+      {
+        "href": "absent.uml#T",
+        "file": "absent.uml",
+        "id": "T"
+      },
+      {
+        "href": "../shared/b.uml#T",
+        "file": "../shared/b.uml",
+        "id": "T"
+      },
+      {
+        "href": "libs/a.uml#T",
+        "file": "libs/a.uml",
+        "id": "T"
+      },
+      {
+        "href": "absent.uml#T",
+        "file": "absent.uml",
+        "id": "T"
+      }
+    ],
+    "resourceBindings": [
+      {
+        "href": "libs/a.uml#T",
+        "file": "libs/a.uml",
+        "id": "T",
+        "status": "resolved",
+        "candidates": [
+          "libs/a.uml"
+        ],
+        "target": {
+          "filePart": "libs/a.uml",
+          "id": "T",
+          "collection": "element"
+        }
+      },
+      {
+        "href": "absent.uml#T",
+        "file": "absent.uml",
+        "id": "T",
+        "status": "missing-resource",
+        "candidates": []
+      },
+      {
+        "href": "../shared/b.uml#T",
+        "sourceFilePart": "libs/a.uml",
+        "file": "../shared/b.uml",
+        "id": "T",
+        "status": "resolved",
+        "candidates": [
+          "shared/b.uml"
+        ],
+        "target": {
+          "filePart": "shared/b.uml",
+          "id": "T",
+          "collection": "element"
+        }
+      }
+    ],
+    "resourceModels": [
+      {
+        "filePart": "libs/a.uml",
+        "elements": [
+          {
+            "id": "library-a",
+            "metaClass": "uml:Package",
+            "name": "LibraryA",
+            "childrenIds": [
+              "T",
+              "next"
+            ],
+            "stereotypes": [],
+            "attributes": {
+              "xmi:id": "library-a",
+              "name": "LibraryA"
+            },
+            "sourceXPath": "/xmi:XMI/uml:Package",
+            "references": {
+              "ownedAttribute": [
+                "next"
+              ]
+            },
+            "qualifiedName": "LibraryA"
+          },
+          {
+            "id": "T",
+            "metaClass": "uml:Class",
+            "name": "LibraryType",
+            "ownerId": "library-a",
+            "childrenIds": [],
+            "stereotypes": [],
+            "attributes": {
+              "xsi:type": "uml:Class",
+              "xmi:id": "T",
+              "name": "LibraryType"
+            },
+            "sourceXPath": "/xmi:XMI/uml:Package/packagedElement",
+            "qualifiedName": "LibraryA::LibraryType"
+          },
+          {
+            "id": "next",
+            "metaClass": "uml:Property",
+            "name": "Next",
+            "ownerId": "library-a",
+            "childrenIds": [],
+            "stereotypes": [],
+            "attributes": {
+              "xmi:id": "next",
+              "name": "Next"
+            },
+            "sourceXPath": "/xmi:XMI/uml:Package/ownedAttribute",
+            "references": {
+              "type": [
+                "../shared/b.uml#T"
+              ]
+            },
+            "qualifiedName": "LibraryA::Next"
+          }
+        ],
+        "relations": [],
+        "diagrams": [],
+        "views": [],
+        "issues": []
+      },
+      {
+        "filePart": "shared/b.uml",
+        "elements": [
+          {
+            "id": "T",
+            "metaClass": "uml:Class",
+            "name": "OtherLibraryType",
+            "childrenIds": [],
+            "stereotypes": [],
+            "attributes": {
+              "xmi:type": "uml:Class",
+              "xmi:id": "T",
+              "name": "OtherLibraryType"
+            },
+            "sourceXPath": "/xmi:XMI/packagedElement",
+            "qualifiedName": "OtherLibraryType"
+          }
+        ],
+        "relations": [],
+        "diagrams": [],
+        "views": [],
+        "issues": []
+      }
+    ]
+  },
+  "issues": [],
+  "statistics": {
+    "elements": 4,
+    "relations": 0,
+    "diagrams": 0,
+    "views": 0,
+    "danglingReferences": 0,
+    "duplicateIds": 0
+  }
+}

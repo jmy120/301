@@ -1,4 +1,4 @@
-import { inflateRawSync } from 'node:zlib';
+import { inflateRawSync } from 'zlib';
 import { decodeXmlBody } from './encoding.js';
 
 export interface ArchiveModelXml {
@@ -53,23 +53,45 @@ export function extractMagicDrawModel(data: Buffer): ArchiveModelXml {
   // MagicDraw stores diagram presentations in separate BINARY-* XML parts.
   // They are fragments (mdOwnedViews), so attach their children to the main
   // XMI document and let the normal parser resolve modelElement references.
-  if (entry.name === 'com.nomagic.magicdraw.uml_model.model') {
+  {
     const fragments: string[] = [];
-    for (const part of entries.filter(e => e.name.startsWith('BINARY-'))) {
+    for (const part of entries.filter(e => /^BINARY-/i.test(e.name))) {
       const raw = readEntry(data, part);
       if (part.method !== 0 && part.method !== 8) continue;
       let fragment: Buffer;
       try { fragment = part.method === 0 ? raw : inflateRawSync(raw); } catch { continue; }
       const text = decodeXmlBody(fragment).replace(/^\s*<\?xml[^>]*\?>\s*/i, '');
       const match = /^<mdOwnedViews(?:\s[^>]*)?>([\s\S]*)<\/mdOwnedViews>\s*$/i.exec(text);
-      if (match && match[1].trim()) fragments.push(`<filePart name="${part.name}">${match[1]}</filePart>`);
+      if (match && match[1].trim()) fragments.push(`<filePart name="${escapeXmlAttribute(part.name)}">${match[1]}</filePart>`);
+    }
+    // Resource snapshots stored in the same MDZIP contain definitions for
+    // profiles and shared libraries. They are not merged into the user's
+    // semantic model, but retaining their IDs in filePart nodes lets the
+    // parser index their provenance without requiring a second input file.
+    for (const resource of entries.filter(e => !/^BINARY-/i.test(e.name) && e !== entry)) {
+      let resourceBody: Buffer;
+      try {
+        const raw = readEntry(data, resource);
+        if (resource.method === 0) resourceBody = raw;
+        else if (resource.method === 8) resourceBody = inflateRawSync(raw);
+        else continue;
+      } catch { continue; }
+      const resourceXml = decodeXmlBody(resourceBody).replace(/^\s*<\?xml[^>]*\?>\s*/i, '').trim();
+      if (!/^<[^!?][\s\S]*>\s*$/.test(resourceXml)) continue;
+      fragments.push(`<filePart name="${escapeXmlAttribute(resource.name)}">${resourceXml}</filePart>`);
     }
     if (fragments.length) {
-      const close = modelXml.lastIndexOf('</xmi:XMI>');
-      if (close >= 0) return { xml: `${modelXml.slice(0, close)}${fragments.join('')}\n</xmi:XMI>`, entryName: entry.name, entryCount: entries.length };
+      const close = /<\/(?:[\w.-]+:)?(?:XMI|Model)>\s*$/i.exec(modelXml);
+      if (close) return { xml: `${modelXml.slice(0, close.index)}${fragments.join('')}\n${modelXml.slice(close.index)}`, entryName: entry.name, entryCount: entries.length };
+      const emptyRoot = /<((?:[\w.-]+:)?(?:XMI|Model))\b([^<>]*?)\/>\s*$/i.exec(modelXml);
+      if (emptyRoot) return { xml: `${modelXml.slice(0, emptyRoot.index)}<${emptyRoot[1]}${emptyRoot[2]}>${fragments.join('')}</${emptyRoot[1]}>`, entryName: entry.name, entryCount: entries.length };
     }
   }
   return { xml: modelXml, entryName: entry.name, entryCount: entries.length };
+}
+
+function escapeXmlAttribute(value: string): string {
+  return value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
 function readEntry(data: Buffer, entry: { method: number; compressed: number; localOffset: number }): Buffer {

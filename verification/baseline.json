@@ -1,0 +1,149 @@
+{
+  "source": "../sysml-parser/src/input.ts (unmodified original parser)",
+  "normalization": "Only generated ParsedModel IDs are excluded; all semantic IDs and all other fields are compared.",
+  "cases": [
+    {
+      "path": "examples/clean-xmi-semantics.sysml.xml",
+      "inputSha256": "bd3afd392007d90050db3ee318c7b3e893c7af74c59b2f2255048359ec47ad5f",
+      "outputSha256": "65810d5357994e6e17c2a657ba6bd2a9e41cf82f5fde5b034c5fe2dc2f820ae0",
+      "statistics": {
+        "elements": 41,
+        "relations": 5,
+        "diagrams": 0,
+        "views": 0,
+        "danglingReferences": 0,
+        "duplicateIds": 0
+      }
+    },
+    {
+      "path": "examples/internal-resources.sysml.xml",
+      "inputSha256": "7da49fd6880273cd5412255f73717d4b98d3c3c0d4f991fbca258a578d594b15",
+      "outputSha256": "abb5ca55f9b4e3d6bbcc2880d1b8f13d4eb70bdbe24a57479cf5b0829d2bba5d",
+      "statistics": {
+        "elements": 4,
+        "relations": 0,
+        "diagrams": 0,
+        "views": 0,
+        "danglingReferences": 0,
+        "duplicateIds": 0
+      }
+    },
+    {
+      "path": "examples/nine-diagrams.sysml.xml",
+      "inputSha256": "f029f156e756f010697108561474d907cf05a7d9078c0fc2a4130f7defefc306",
+      "outputSha256": "19d82e060dcbc96445a5a71d48a654fa0722306d47a9aa23809f0ebf3de352d9",
+      "statistics": {
+        "elements": 44,
+        "relations": 12,
+        "diagrams": 9,
+        "views": 4,
+        "danglingReferences": 0,
+        "duplicateIds": 0
+      }
+    },
+    {
+      "path": "examples/sample.sysml.xml",
+      "inputSha256": "31d22972e62d22885d11761e0639fefa91355297c0cb98df5202860b6e923168",
+      "outputSha256": "201fb48f4bba4b21a5d1638c664150c60495d1299385de182f45932f43def5c6",
+      "statistics": {
+        "elements": 4,
+        "relations": 1,
+        "diagrams": 1,
+        "views": 1,
+        "danglingReferences": 0,
+        "duplicateIds": 0
+      }
+    },
+    {
+      "path": "examples/semantic-details.sysml.xml",
+      "inputSha256": "0424858d01cdcd582da404da2df1918bac14188f539e1bbddda32415408b1c46",
+      "outputSha256": "c985b805a6ee07c403585e4d4658481dd76b2142f62790772f60e7207fff4f8d",
+      "statistics": {
+        "elements": 36,
+        "relations": 6,
+        "diagrams": 0,
+        "views": 0,
+        "danglingReferences": 0,
+        "duplicateIds": 0
+      }
+    },
+    {
+      "path": "verification/fixtures/latin1.xml",
+      "inputSha256": "c9ce3e15d175d705fbf17f8b8f3a4bf26c2e1c91ac06792822ab91ee1e9eb454",
+      "outputSha256": "f17dd225afc0724820c836b7a08b4190fad23e2152a38fa2e657ff6fb5823d26",
+      "statistics": {
+        "elements": 1,
+        "relations": 0,
+        "diagrams": 0,
+        "views": 0,
+        "danglingReferences": 0,
+        "duplicateIds": 0
+      }
+    },
+    {
+      "path": "verification/fixtures/resources-deflated.mdzip",
+      "inputSha256": "12f1a7725c239b5dd8bf889283f6869be9f550594d14df10a2bbc1eaf2aed231",
+      "outputSha256": "c3ab608802d54673b16bb87b29c9333ad4932386b0b92837c05c0b400a6cbb08",
+      "statistics": {
+        "elements": 2,
+        "relations": 0,
+        "diagrams": 0,
+        "views": 0,
+        "danglingReferences": 0,
+        "duplicateIds": 0
+      }
+    },
+    {
+      "path": "verification/fixtures/resources-stored.mdzip",
+      "inputSha256": "28cad4f67fd1efc46a23b0582db4b98d8bd31354aad82219b8fdfdc3ec96632e",
+      "outputSha256": "86eda8371564fdc7570ee00bbd5669a976aad8558d76999b519cc627ca1195fb",
+      "statistics": {
+        "elements": 2,
+        "relations": 0,
+        "diagrams": 0,
+        "views": 0,
+        "danglingReferences": 0,
+        "duplicateIds": 0
+      }
+    },
+    {
+      "path": "verification/fixtures/sample.xmi",
+      "inputSha256": "31d22972e62d22885d11761e0639fefa91355297c0cb98df5202860b6e923168",
+      "outputSha256": "7a7603bda7e6d64f48b108a63f57c0cc6f087ae9bccef35fd3664f4a94a7565c",
+      "statistics": {
+        "elements": 4,
+        "relations": 1,
+        "diagrams": 1,
+        "views": 1,
+        "danglingReferences": 0,
+        "duplicateIds": 0
+      }
+    },
+    {
+      "path": "verification/fixtures/utf16be.xml",
+      "inputSha256": "d4d45dbc542facd681ec98cfc6566a87a8854d4395890db75c4924b8699fbb6d",
+      "outputSha256": "d71a93b16e3b20cc7e58ce80d5c2b6325330ae080fff7b0deed5d87bfc5a6b38",
+      "statistics": {
+        "elements": 4,
+        "relations": 1,
+        "diagrams": 1,
+        "views": 1,
+        "danglingReferences": 0,
+        "duplicateIds": 0
+      }
+    },
+    {
+      "path": "verification/fixtures/utf16le.xml",
+      "inputSha256": "70a3e58fb641ed44c83d50a505671d118df8f57d2d45f1c4330b02894f5bc6a1",
+      "outputSha256": "471b9dd131749efafba47a63da19f72d618265c56a548685513d9ffd3a72f03c",
+      "statistics": {
+        "elements": 4,
+        "relations": 1,
+        "diagrams": 1,
+        "views": 1,
+        "danglingReferences": 0,
+        "duplicateIds": 0
+      }
+    }
+  ]
+}

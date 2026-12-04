@@ -1,6 +1,5 @@
-import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
-import { readFile } from 'node:fs/promises';
-import { basename, extname, join } from 'node:path';
+import { createServer, type IncomingMessage, type ServerResponse } from 'http';
+import { basename } from 'path';
 import { modelStore } from './store.js';
 import { buildModelTree } from './model-tree.js';
 import { serializeParsedModelModule } from './exporter.js';
@@ -10,15 +9,9 @@ function send(res: ServerResponse, code: number, body: unknown): void { res.writ
 function sendModule(res: ServerResponse, model: ReturnType<typeof modelStore.get>): void {
   if (!model) return send(res, 404, { message: 'Model not found' });
   const originalName = basename(model.source.fileName).replace(/[^A-Za-z0-9._-]/g, '_');
-  const fileName = `${originalName.replace(/\.(xml|xmi)$/i, '') || 'model'}.parsed.js`;
+  const fileName = `${originalName.replace(/\.(xml|xmi|mdzip)$/i, '') || 'model'}.parsed.js`;
   res.writeHead(200, { 'content-type': 'text/javascript; charset=utf-8', 'content-disposition': `attachment; filename="${fileName}"`, 'cache-control': 'no-store' });
   res.end(serializeParsedModelModule(model));
-}
-async function sendStatic(res: ServerResponse, path: string): Promise<void> {
-  const file = await readFile(join(process.cwd(), 'public', path));
-  const type = extname(path) === '.js' ? 'text/javascript' : 'text/html';
-  res.writeHead(200, { 'content-type': `${type}; charset=utf-8`, 'cache-control': 'no-store' });
-  res.end(file);
 }
 const MAX_BODY = 100 * 1024 * 1024;
 async function body(req: IncomingMessage): Promise<Buffer> {
@@ -31,8 +24,6 @@ async function body(req: IncomingMessage): Promise<Buffer> {
 const server = createServer(async (req, res) => {
   const url = new URL(req.url ?? '/', `http://${req.headers.host ?? 'localhost'}`); const parts = url.pathname.split('/').filter(Boolean);
   try {
-    if (req.method === 'GET' && (url.pathname === '/' || url.pathname === '/index.html')) return sendStatic(res, 'index.html');
-    if (req.method === 'GET' && (url.pathname === '/app.js' || url.pathname === '/app-enhanced.js' || url.pathname === '/diagram-renderer.js')) return sendStatic(res, url.pathname.slice(1));
     if (req.method === 'GET' && url.pathname === '/health') return send(res, 200, { status: 'ok' });
     if (req.method === 'POST' && url.pathname === '/api/models/import') { const input = await body(req); const model = modelStore.put(parseModelInput(input, req.headers['x-file-name']?.toString() ?? 'model.xml')); return send(res, 201, model); }
     if (req.method === 'GET' && parts[0] === 'api' && parts[1] === 'models' && parts[3] === 'export.js') return sendModule(res, modelStore.get(parts[2]));
@@ -42,4 +33,5 @@ const server = createServer(async (req, res) => {
     return send(res, 404, { message: 'Route not found' });
   } catch (error) { return send(res, 400, { message: error instanceof Error ? error.message : 'Import failed' }); }
 });
-server.listen(3000, () => console.log('SysML parser listening on http://localhost:3000'));
+const port = Number(process.env.PORT ?? 3000);
+server.listen(port, '127.0.0.1', () => console.log(`SysML parser listening on http://127.0.0.1:${(server.address() as { port: number }).port}`));

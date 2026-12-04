@@ -16,6 +16,13 @@ test('parses elements, relations, diagrams and views', async () => {
   assert.equal(result.issues.filter(x => x.code === 'DANGLING_REFERENCE').length, 0);
 });
 
+test('extracts exporter versions from formatted and unqualified documentation tags', () => {
+  const result = parseSysmlXml(`<xmi:XMI><xmi:Documentation>
+    <xmi:ExporterVersion> 2022x  </xmi:ExporterVersion>
+  </xmi:Documentation><packagedElement xmi:id="c" xmi:type="uml:Class" name="C"/></xmi:XMI>`);
+  assert.equal(result.source.productVersion, '2022x');
+});
+
 test('reports unresolved references', () => {
   const result = parseSysmlXml('<xmi:XMI><node xmi:id="a" xmi:type="Connector" source="missing" /></xmi:XMI>');
   assert.equal(result.statistics.danglingReferences, 1);

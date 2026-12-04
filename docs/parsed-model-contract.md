@@ -55,6 +55,8 @@ interface ExtensionNode {
 interface Indexes {
   idsByFilePart: Record<string, string[]>;
   externalReferences: Array<{ href: string; file?: string; id: string }>;
+  resourceBindings?: ResourceBinding[];
+  resourceModels?: ResourceModel[];
 }
 
 interface ParseIssue {
@@ -121,5 +123,42 @@ v1.2.0 在原有对象中增加可选 `references`、`textValues`，不删除原
 本轮对应的 XML 片段和九大图逐项说明见 [九大图解析完善说明](parser-improvements-20261016.md)，可运行样例见 `examples/nine-diagrams.sysml.xml`。
 
 `indexes.idsByFilePart` 按 MagicDraw filePart 名称列出导出 XML ID。`indexes.externalReferences` 记录外部 `href`、关系端点、视图模型引用和已提取语义特征引用的原始 URI、文件部分及规范化片段 ID；多值引用按每个 token 单独记录，不包含本地 `#id`，不代表外部文件已经加载。二者仅是辅助索引，不改变主数组的语义。
+
+### 2026-11-22：内部资源绑定与按需加载
+
+在 v1.2.0 的可选 `indexes` 中增加 `resourceBindings`、`resourceModels`，主数组及已有字段的含义保持不变；使用严格 Schema 的消费者应同步本仓库 Schema。原始 `references` 中的完整 URI 不改写为片段 ID。
+
+```ts
+interface ResourceBinding {
+  href: string;
+  sourceFilePart?: string; // 缺省表示主模型中的引用
+  file: string;
+  id: string;
+  status: 'resolved' | 'missing-resource' | 'missing-object' | 'ambiguous'
+    | 'unsupported-object' | 'invalid-resource';
+  candidates: string[];
+  target?: { filePart: string; id: string; collection: 'element' | 'relation' | 'diagram' };
+}
+interface ResourceModel {
+  filePart: string;
+  elements: ModelElement[];
+  relations: Relation[];
+  diagrams: Diagram[];
+  views: View[];
+  extensions?: ExtensionNode[];
+  issues: ParseIssue[];
+}
+```
+
+- `resolved`：唯一资源中找到唯一的语义对象，只有此状态带 `target`。目标地址是 `filePart + collection + id`，不能只用 ID 查找主数组。
+- `missing-resource`：输入中没有与完整 URI 对应的资源；`missing-object`：资源存在但没有该 ID 的定义；`unsupported-object`：已索引该 XML ID，但没有相应的语义元素、关系或图输出。
+- `ambiguous`：完整 URI 对应多个资源条目，或目标资源内存在重复 ID；不任取一个绑定。`invalid-resource`：资源语义解析失败；不伪造目标。
+- 精确匹配 filePart 名、显式 `filePart/@uri`、已识别的 MagicDraw `proxy.local__…_resource_…$dsnapshot` 完整 URI 别名；普通相对 URI 按请求资源的目录解析。支持百分号编码，不按文件名末段或同名 ID 猜测资源。未知快照转义不推断。
+- 从主模型实际出现的外部引用出发，按资源解析并缓存；继续跟踪已加载资源的外部依赖，用作用域和 URI 请求去重终止循环。未被请求的资源不进行语义解析。
+- `resourceModels` 中各资源拥有独立 ID 作用域、归属及问题列表，库中的同名 ID 不覆盖主模型或其他库。主模型 `statistics`、`issues` 和集合不包含这些资源的计数和诊断。
+- 本地 `#id` 仍只按所属模型解析；不因库中同名对象存在而消除本地悬空诊断。`View.modelElementScope` 保留已有分类，库引用继续标为 `external`，其加载和绑定状态查询 `resourceBindings`。
+- 不读取磁盘外部库或网络资源，不从缺失输入补造对象；没有足够来源信息的裸 ID、未知厂商 URI 映射仍可能无法绑定。此功能不表示业务校验或所有工具版本已验证。
+
+脱敏示例：`examples/internal-resources.sysml.xml` 和 `examples/internal-resources.parsed-model.sample.json`；回归：`test/resource-resolver.test.ts`、`test/archive-resources.test.ts`。
 
 View 显式使用 `file#id` 时优先标记为 `external`，不会绑定到同名本地对象；显式 `#id` 不会因外部索引同名而跳过断链诊断。为兼容 MagicDraw 的裸 ID 库引用，裸 ID 在本地找不到对象时仍允许匹配外部索引；这类无文件来源的引用仍存在歧义。所有 `unresolved` View 均产生悬空诊断，包括 filePart 中的视图；`external` View 不产生本地悬空诊断。

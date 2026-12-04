@@ -1,10 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { parseSysmlXml } from '../src/parser.js';
 
-test('adapts MagicDraw 2026 XMI semantic model and diagrams', async () => {
-  const xml = await readFile(new URL('../../模型/export/test1.xml', import.meta.url), 'utf8');
+const fixtureRoot = process.env.SYSML_MODEL_FIXTURE_ROOT;
+const fixture = (name: string): string | undefined => fixtureRoot ? resolve(fixtureRoot, 'export', name) : undefined;
+const available = (path?: string): boolean => Boolean(path && existsSync(path));
+
+test('adapts MagicDraw 2026 XMI semantic model and diagrams', { skip: !available(fixture('test1.xml')) && 'Private fixture unavailable; set SYSML_MODEL_FIXTURE_ROOT.' }, async () => {
+  const xml = await readFile(fixture('test1.xml')!, 'utf8');
   const result = parseSysmlXml(xml, 'test1.xml');
   assert.equal(result.source.productVersion, '2026x v2');
   assert.ok(result.elements.some(x => x.metaClass === 'uml:Package'));
@@ -39,8 +45,8 @@ test('adapts MagicDraw 2026 XMI semantic model and diagrams', async () => {
   assert.deepEqual(formula.textValues?.language, ['English']);
 });
 
-test('adapts MagicDraw requirement-diagram containment links', async () => {
-  const xml = await readFile(new URL('../../模型/export/test2.xml', import.meta.url), 'utf8');
+test('adapts MagicDraw requirement-diagram containment links', { skip: !available(fixture('test2.xml')) && 'Private fixture unavailable; set SYSML_MODEL_FIXTURE_ROOT.' }, async () => {
+  const xml = await readFile(fixture('test2.xml')!, 'utf8');
   const result = parseSysmlXml(xml, 'test2.xml');
   const containmentLinks = result.relations.filter(x => x.kind === 'ContainmentLink');
   assert.ok(containmentLinks.length > 0);

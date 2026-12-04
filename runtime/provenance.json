@@ -1,0 +1,10 @@
+{
+  "version": "12.22.12",
+  "architecture": "win32-x64",
+  "source": "https://registry.npmjs.org/node-win-x64/-/node-win-x64-12.22.12.tgz",
+  "integrity": "sha512-+GWw29oc3r4AEmXKjIRA9Ek1jO1gK4GJ+rBFaPaE+6gvJl3ifzbdItnvYsvIvW8Ho/S3fjJOmClMRjY0QMYoWA==",
+  "executableSha256": "b014e4ec5ca810b2fb54cdbf6ab8d6acc488285c98469606efb8b412472bec2a",
+  "officialLicense": "https://raw.githubusercontent.com/nodejs/node/v12.22.12/LICENSE",
+  "platformSupport": "https://raw.githubusercontent.com/nodejs/node/v12.22.12/BUILDING.md",
+  "note": "Obtained via npm node-bin distribution; nodejs.org DNS was unavailable. npm archive integrity verified."
+}

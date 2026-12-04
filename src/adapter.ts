@@ -21,7 +21,7 @@ export function attribute(attrs: Record<string, string>, ...names: string[]): st
   for (const name of names) if (attrs[name] !== undefined) return attrs[name];
 }
 export function metaClass(tag: string, attrs: Record<string, string>): string {
-  const explicit = attribute(attrs, 'xmi:type', 'xmiType', 'metaClass', 'metaclass');
+  const explicit = attribute(attrs, 'xmi:type', 'xsi:type', 'xmiType', 'metaClass', 'metaclass');
   if (explicit) return explicit;
   const inferred = FEATURE_TYPES[localName(tag)];
   // A Property's unqualified type attribute references its classifier; it is
